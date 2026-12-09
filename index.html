@@ -465,6 +465,28 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 .fdpt{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;font-weight:600;padding:0 0 10px;margin-top:-4px}.fdpt svg{transition:transform .2s}.fdpt.on svg{transform:rotate(180deg)}
 .fdparts{margin:0 0 10px;padding:2px 0 2px 12px;border-left:2px solid var(--bd)}.fdparts div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}.fdparts div span:last-child{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 .fdktot{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.fdov{position:fixed;inset:0;background:rgba(15,18,22,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center}.fdov[hidden]{display:none}
+.fdsheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));animation:fdup .22s ease;box-sizing:border-box}
+@keyframes fdup{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}html.fdlock,html.fdlock body{overflow:hidden}
+.fdshh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 12px}.fdshh b{font-size:18px}
+.fdx{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+.fdname{font-size:17px;font-weight:600;height:48px}.fdvh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.fdsec{margin-top:18px}.fdsech{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;min-height:30px}.fdsech>span{font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.seg.sm{margin:0;padding:2px;width:auto;flex:none}.seg.sm button{padding:5px 10px;font-size:13px;white-space:nowrap}
+.fdnv input{text-align:center;font-size:17px;font-weight:600;height:46px;margin:0}.fdnv label{margin:5px 0 0;text-align:center;font-size:11.5px;color:var(--mut)}
+.fdstep{display:flex;align-items:center;gap:8px}.fdstep input{flex:1;min-width:0;text-align:center;font-size:18px;font-weight:600;height:46px;margin:0}.fdstep .fdkx{width:46px;height:46px;font-size:22px;flex:none}.fdunit{font-size:13px;color:var(--mut);min-width:70px;text-align:center}
+.fdpsl{display:block;margin-top:10px;font-size:13px}
+.fdres{margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;gap:2px}.fdres b{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}.fdres span{font-size:13px;color:var(--mut)}.fdres.err{color:#ea580c;font-size:14px}
+.fdresk{gap:10px}.fdresk .fdpf{margin:0}#fdkt{display:flex;flex-direction:column;gap:2px;padding-top:10px;border-top:1px solid var(--bd)}
+.fdkvt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--mut);text-align:left}.fdkvt em{font-style:normal;color:var(--acc);font-weight:600;white-space:nowrap}
+.fdki .fdkv{display:none}.fdki.open .fdkv{display:grid}.fdki.open .fdkvt em{opacity:.55}
+.fdkopt{display:flex;gap:8px}.fdkopt>*{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}.fdkopt svg{width:20px;height:20px}
+.fdpk{margin:4px 0 0}#fdf .fdsec .fdi{border-top:1px solid var(--bd)}#fdf .fdsech+.fdi{border-top:0}
+.fdmeal.empty{padding-bottom:4px}
+.fdamt{display:flex;gap:6px;align-items:stretch}.fdamt input{flex:1;min-width:0}.fdamt .seg{flex:none;margin:0;width:auto}.fdamt .seg button{padding:0 10px;white-space:nowrap}
+.fdps{display:flex;align-items:center;gap:8px;margin-top:8px}.fdps label{margin:0;white-space:nowrap;font-size:13px;color:var(--mut)}.fdps input{width:90px;flex:none}.fdps span{color:var(--mut);font-size:13px}
+.fdkv{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fdkv label{margin:0;display:flex;flex-direction:column;gap:2px}.fdkv input{margin:0;min-width:0;height:36px;padding:0 8px;font-size:14px}.fdkv span{font-size:11px;color:var(--mut);text-align:center}
+.fdpf{display:flex;align-items:center;gap:8px;margin-top:10px}.fdpf span{flex:1;font-weight:600}.fdpf input{width:64px;text-align:center;margin:0}.fdpf .fdkx{width:40px;font-size:18px}.fdpfh{margin:0 0 4px;font-size:12px;color:var(--mut)}
 .fdi small{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:2px;color:var(--mut);font-size:12px}.fdi small em{font-style:normal}.fdi small u{text-decoration:none;font-size:10.5px;font-weight:650;padding:1px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--bd)}
 .fdmc{display:inline-flex;gap:3px;align-items:center;font-variant-numeric:tabular-nums}.fdmc i{font-style:normal;font-size:10px;font-weight:700;width:14px;height:14px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;margin-left:4px}.fdmc i:first-child{margin-left:0}.fdmc i.p{background:#16a34a}.fdmc i.c{background:#d97706}.fdmc i.f{background:#2563eb}
 .fdik{display:flex;flex-direction:column;align-items:flex-end;font-size:16px;line-height:1.1}.fdik small{font-size:11px;font-weight:400;color:var(--mut);display:block;margin:0}
@@ -585,7 +607,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
  </div>
  <div class="card" id="fdqn" hidden></div>
  <div class="fdadd fdday"><button class="btn fdpri" type="button" data-fda="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>KI schätzen</button><button class="btn" type="button" data-fda="bc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg>Barcode</button><button class="btn" type="button" data-fda="man"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Eintragen</button></div>
- <div class="card" id="fdf" hidden></div>
+ <div class="fdov" id="fdov" hidden><div class="fdsheet" role="dialog" aria-modal="true"><div class="hz-grab"></div><div id="fdf" hidden></div></div></div>
  <div class="sech fdday fdsh">Mahlzeiten</div>
  <div id="fdl" class="fdday"></div>
  <div id="fdsum" hidden></div>
@@ -784,7 +806,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 154</p>
+ <p class="ver" id="ver">Version 156</p>
 </section>
 </main>
 
@@ -3246,17 +3268,22 @@ $('#rnundo').onclick=()=>{if(!rnUndo)return;const D=JSON.parse(rnUndo.d),T=JSON.
 // ---------- Ernährung (Tab „Essen“, Schalter cfg.fEss) ----------
 // Daten: ktr_food {Datum:{u,m:[{id,t,n,g,k,p,c,f,mt,s,code?}]}} = Summen je Eintrag; ktr_flib {Schlüssel:{n,code?,k,p,c,f je 100 g,g,t,s}} = bekannte Lebensmittel.
 // Der API-Schlüssel liegt nur unter ktr_ak (nicht im Backup, nicht synchronisiert).
-const FMT={f:'Frühstück',m:'Mittag',a:'Abend',s:'Snacks'},FMI={s:'claude-sonnet-5-5',h:'claude-haiku-5-5'};
-let fExp=new Set(),fView='d',fGoalEd=false,fDay=null,fMode=null,fDraft=null,fKi=null,fCam=null,fArm=null,fMsg='';
+const FMT={f:'Frühstück',m:'Mittag',a:'Abend',s:'Snacks'},FIC={ki:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>',bc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg>',man:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'},FMI={s:'claude-sonnet-5-5',h:'claude-haiku-5-5'};
+let fPickMt=null,fExp=new Set(),fView='d',fGoalEd=false,fDay=null,fMode=null,fDraft=null,fKi=null,fCam=null,fArm=null,fMsg='';
 const fdR=x=>Math.round((+x||0)*10)/10,fdN=x=>Math.round(+x||0).toLocaleString('de-DE'),fdG=x=>fdR(x).toLocaleString('de-DE',{maximumFractionDigits:1});
 function fdLoad(k){try{const v=JSON.parse(localStorage.getItem(k)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return{}}}
+// Portionen: pn = Anzahl Portionen, ps = Gramm pro Portion, pu = 'p' (Menge in Portionen) oder 'g', pf = Portionsfaktor eines Gerichts
+function fSanQ(x){const o={},pn=num(x.pn),ps=num(x.ps),pf=num(x.pf);if(pn>0)o.pn=fdR(Math.min(pn,99));if(ps>0)o.ps=fdR(Math.min(ps,5000));if(x.pu==='p')o.pu='p';if(pf>0&&pf!==1)o.pf=Math.round(Math.min(pf,20)*100)/100;return o}
+const fPorT=n=>n===1?'1 Portion':fdG(n)+' Portionen';
+// Mengenangabe eines Eintrags für die Liste
+function fAmtTxt(x){if(x.parts&&x.pf)return fPorT(x.pf)+(x.g>0?' · '+fdG(x.g)+' g':'');if(x.pu==='p')return fPorT(x.pn||1)+(x.g>0?' · '+fdG(x.g)+' g':'');return x.g>0?fdG(x.g)+' g':''}
 function fSanP(a){return(Array.isArray(a)?a:[]).filter(p=>p&&typeof p==='object').slice(0,15).map(p=>({n:String(p.n||'Bestandteil').slice(0,80),g:Math.max(0,fdR(num(p.g))),k:Math.max(0,Math.round(num(p.k))),p:Math.max(0,fdR(num(p.p))),c:Math.max(0,fdR(num(p.c))),f:Math.max(0,fdR(num(p.f)))}))}
-function fSanE(x){const P=fSanP(x.parts);return{id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)).slice(0,24),t:+x.t||0,n:String(x.n==null||x.n===''?'Essen':x.n).slice(0,80),g:Math.max(0,fdR(num(x.g))),k:Math.max(0,Math.round(num(x.k))),p:Math.max(0,fdR(num(x.p))),c:Math.max(0,fdR(num(x.c))),f:Math.max(0,fdR(num(x.f))),mt:FMT[x.mt]?x.mt:'s',s:['ki','bc','man','lib'].includes(x.s)?x.s:'man',...(x.code?{code:String(x.code).replace(/\D/g,'').slice(0,14)}:{}),...(x.h&&typeof x.h==='object'&&num(x.g)>0?{h:{k:Math.max(0,fdR(num(x.h.k))),p:Math.max(0,fdR(num(x.h.p))),c:Math.max(0,fdR(num(x.h.c))),f:Math.max(0,fdR(num(x.h.f)))}}:{}),...(P.length>1?{parts:P}:{})}}
+function fSanE(x){const P=fSanP(x.parts);return{id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)).slice(0,24),t:+x.t||0,n:String(x.n==null||x.n===''?'Essen':x.n).slice(0,80),g:Math.max(0,fdR(num(x.g))),k:Math.max(0,Math.round(num(x.k))),p:Math.max(0,fdR(num(x.p))),c:Math.max(0,fdR(num(x.c))),f:Math.max(0,fdR(num(x.f))),mt:FMT[x.mt]?x.mt:'s',s:['ki','bc','man','lib'].includes(x.s)?x.s:'man',...(x.code?{code:String(x.code).replace(/\D/g,'').slice(0,14)}:{}),...(x.h&&typeof x.h==='object'&&num(x.g)>0?{h:{k:Math.max(0,fdR(num(x.h.k))),p:Math.max(0,fdR(num(x.h.p))),c:Math.max(0,fdR(num(x.h.c))),f:Math.max(0,fdR(num(x.h.f)))}}:{}),...(P.length>1?{parts:P}:{}),...fSanQ(x)}}
 function fSan(){
   Object.keys(food).forEach(k=>{const d=food[k];if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!d||typeof d!=='object'||Array.isArray(d)){delete food[k];return}
     d.m=(Array.isArray(d.m)?d.m:[]).filter(x=>x&&typeof x==='object').map(fSanE);d.u=+d.u||0});
   Object.keys(flib).forEach(k=>{const x=flib[k];if(!x||typeof x!=='object'||!x.n){delete flib[k];return}
-    flib[k]={n:String(x.n).slice(0,80),...(x.code?{code:String(x.code).replace(/\D/g,'').slice(0,14)}:{}),k:Math.max(0,fdR(num(x.k))),p:Math.max(0,fdR(num(x.p))),c:Math.max(0,fdR(num(x.c))),f:Math.max(0,fdR(num(x.f))),g:Math.max(0,fdR(num(x.g))),t:+x.t||0,s:['ki','bc','man'].includes(x.s)?x.s:'man',...(x.fav?{fav:1}:{})}});
+    flib[k]={n:String(x.n).slice(0,80),...(x.code?{code:String(x.code).replace(/\D/g,'').slice(0,14)}:{}),k:Math.max(0,fdR(num(x.k))),p:Math.max(0,fdR(num(x.p))),c:Math.max(0,fdR(num(x.c))),f:Math.max(0,fdR(num(x.f))),g:Math.max(0,fdR(num(x.g))),t:+x.t||0,s:['ki','bc','man'].includes(x.s)?x.s:'man',...(x.fav?{fav:1}:{}),...fSanQ(x)}});
   const ks=Object.keys(flib).filter(k=>!flib[k].fav).sort((a,b)=>flib[b].t-flib[a].t);ks.slice(200).forEach(k=>delete flib[k]);   // „Meine Lebensmittel“ werden nie automatisch entfernt
   const n=cfg.nut&&typeof cfg.nut==='object'?cfg.nut:{},g=n.g||{},c=n.cl||{};
   cfg.nut={g:{k:Math.max(0,Math.round(num(g.k))),p:Math.max(0,Math.round(num(g.p))),c:Math.max(0,Math.round(num(g.c))),f:Math.max(0,Math.round(num(g.f)))},
@@ -3266,7 +3293,8 @@ function saveFood(k){const d=food[k];if(!d)return;d.u=Date.now();fL();if(db&&uid
 function saveLib(){fL();if(db&&uid)db.collection('data/users/'+uid).doc('Flib').set({u:Date.now(),L:JSON.parse(JSON.stringify(flib))}).catch(()=>{})}
 const fLibKey=(n,code)=>code?String(code):'n:'+String(n).trim().toLowerCase();
 // fav: true = in „Meine Lebensmittel“, false = raus, undefined = unverändert
-function fLibPut(n,code,per,g,s,fav){if(!n)return;const key=fLibKey(n,code),o=flib[key],F=fav===undefined?!!(o&&o.fav):!!fav;flib[key]={n:String(n).slice(0,80),...(code?{code:String(code)}:{}),k:fdR(per.k),p:fdR(per.p),c:fdR(per.c),f:fdR(per.f),g:fdR(g),t:Date.now(),s,...(F?{fav:1}:{})};return key}
+// per = Werte pro 100 g (g > 0) oder pro Portion (g = 0); q = {ps,pn,pu}
+function fLibPut(n,code,per,g,s,fav,q){if(!n)return;const key=fLibKey(n,code),o=flib[key],F=fav===undefined?!!(o&&o.fav):!!fav;flib[key]={n:String(n).slice(0,80),...(code?{code:String(code)}:{}),k:fdR(per.k),p:fdR(per.p),c:fdR(per.c),f:fdR(per.f),g:fdR(g),t:Date.now(),s,...(F?{fav:1}:{}),...fSanQ(q||{})};return key}
 const fIsFav=(n,code)=>{const x=flib[fLibKey(n,code)];return!!(x&&x.fav)};
 function fAdd(k,e){food[k]=food[k]||{u:0,m:[]};food[k].m.push(fSanE({...e,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now()}));saveFood(k)}
 const fTot=k=>{const o={k:0,p:0,c:0,f:0};((food[k]||{}).m||[]).forEach(x=>{o.k+=x.k;o.p+=x.p;o.c+=x.c;o.f+=x.f});return o};
@@ -3287,7 +3315,7 @@ function renderFood(){
   // zuletzt genutzt
   const MY=Object.keys(flib).filter(q=>flib[q].fav).sort((a,b)=>flib[a].n.localeCompare(flib[b].n,'de'));
   $('#fdmyn').textContent=MY.length?String(MY.length):'';
-  $('#fdmyl').innerHTML=MY.length?MY.map(q=>{const x=flib[q],m=x.g>0?x.g/100:1;return'<button type="button" class="fdi" data-fdy="'+esc(q)+'"><span><b>'+esc(x.n)+'</b><small class="mut">'+(x.g>0?fdG(x.g)+' g':'1 Portion')+' · E '+fdG(x.p*m)+' · K '+fdG(x.c*m)+' · F '+fdG(x.f*m)+'</small></span><b>'+fdN(x.k*m)+'</b></button>'}).join(''):'<p class="mut sm" style="margin:0 0 4px">Noch leer. Leg Lebensmittel an, die du oft isst, oder schalte beim Eintragen „Zu ‚Meine Lebensmittel‘“ ein.</p>';
+  $('#fdmyl').innerHTML=MY.length?MY.map(q=>{const x=flib[q],m=x.g>0?x.g/100:(x.pn||1);return'<button type="button" class="fdi" data-fdy="'+esc(q)+'"><span><b>'+esc(x.n)+'</b><small class="mut">'+(x.g>0?(x.pu==='p'&&x.ps?fPorT(x.pn||1)+' · ':'')+fdG(x.g)+' g':fPorT(x.pn||1))+' · E '+fdG(x.p*m)+' · K '+fdG(x.c*m)+' · F '+fdG(x.f*m)+'</small></span><b>'+fdN(x.k*m)+'</b></button>'}).join(''):'<p class="mut sm" style="margin:0 0 4px">Noch leer. Leg Lebensmittel an, die du oft isst, oder schalte beim Eintragen „Zu ‚Meine Lebensmittel‘“ ein.</p>';
   // Hinweis zu nachträglich ausgewerteten Fotos
   const qe=fQ.find(x=>x.err);$('#fdqn').hidden=!(fQNote||qe||(fQ.length&&fQMiss));
   $('#fdqn').innerHTML='<div class="fdqh"><span>'+esc(fQNote||(qe?'Ein wartender Eintrag konnte nicht geschätzt werden: '+qe.err:fQMiss))+'</span><button type="button" class="fdkx" data-fdqd="1" aria-label="Schließen">✕</button></div>'+(fQ.length?'<button class="btn" type="button" data-fdqr="1" style="width:100%;margin:8px 0 0">'+(fQBusy?'Wird ausgewertet …':'Wartende jetzt schätzen ('+fQ.length+')')+'</button>':'');
@@ -3295,11 +3323,11 @@ function renderFood(){
   const M=(food[k]||{}).m||[],PQ=fQ.filter(x=>x.day===k);
   const mc=x=>'<span>E '+fdG(x.p)+' · K '+fdG(x.c)+' · F '+fdG(x.f)+'</span>',CHV='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   $('#fdl').innerHTML=Object.keys(FMT).map(mt=>{const L=M.filter(x=>x.mt===mt),P=PQ.filter(x=>x.mt===mt),s=sum(L.map(x=>x.k));
-    return'<div class="card fdmeal"><div class="fdmh"><b>'+FMT[mt]+'</b><span class="fdmk">'+(L.length?fdN(s)+' kcal':'')+'</span><button type="button" class="fdplus" data-fdpm="'+mt+'" aria-label="'+FMT[mt]+' eintragen">+</button></div>'
+    return'<div class="card fdmeal'+(!L.length&&!P.length?' empty':'')+'"><div class="fdmh"><b>'+FMT[mt]+'</b><span class="fdmk">'+(L.length?fdN(s)+' kcal':'')+'</span><button type="button" class="fdplus" data-fdpm="'+mt+'" aria-label="'+FMT[mt]+' eintragen">+</button></div>'
       +P.map(x=>'<div class="fde"><div class="fdi fdpq"><span><b>'+(x.txt?'„'+esc(x.txt)+'“ wartet':'Foto wartet')+'</b><small class="mut">'+esc(x.err||(fQBusy?'Wird gerade ausgewertet …':'Wird ausgewertet, sobald du online bist'))+'</small></span><button type="button" class="fdkx'+(fQArm===x.id?' arm':'')+'" data-fdqx="'+esc(x.id)+'" aria-label="Verwerfen">'+(fQArm===x.id?'Weg?':'✕')+'</button></div></div>').join('')
-      +L.map(x=>{const pt=x.parts&&x.parts.length>1,op=pt&&fExp.has(x.id);return'<div class="fde"><button type="button" class="fdi" data-fde="'+esc(x.id)+'"><span><b>'+esc(x.n)+'</b><small>'+(x.g>0?'<em>'+fdG(x.g)+' g</em>':'')+mc(x)+(x.s==='ki'?'<u>KI</u>':x.s==='bc'?'<u>Barcode</u>':'')+'</small></span><b class="fdik">'+fdN(x.k)+'<small>kcal</small></b></button>'
-        +(pt?'<button type="button" class="fdpt'+(op?' on':'')+'" data-fdex="'+esc(x.id)+'" aria-expanded="'+op+'">'+x.parts.length+' Bestandteile'+CHV+'</button>'+(op?'<div class="fdparts">'+x.parts.map(p=>'<div><span>'+esc(p.n)+'</span><span>'+(p.g>0?fdG(p.g)+' g · ':'')+fdN(p.k)+' kcal</span></div>').join('')+'</div>':''):'')+'</div>'}).join('')
-      +(!L.length&&!P.length?'<p class="fdmt">Noch nichts</p>':'')+'</div>'}).join('');
+      +L.map(x=>{const pt=x.parts&&x.parts.length>1,op=pt&&fExp.has(x.id);return'<div class="fde"><button type="button" class="fdi" data-fde="'+esc(x.id)+'"><span><b>'+esc(x.n)+'</b><small>'+(fAmtTxt(x)?'<em>'+fAmtTxt(x)+'</em>':'')+mc(x)+(x.s==='ki'?'<u>KI</u>':x.s==='bc'?'<u>Barcode</u>':'')+'</small></span><b class="fdik">'+fdN(x.k)+'<small>kcal</small></b></button>'
+        +(pt?'<button type="button" class="fdpt'+(op?' on':'')+'" data-fdex="'+esc(x.id)+'" aria-expanded="'+op+'">'+x.parts.length+' Bestandteile'+CHV+'</button>'+(op?'<div class="fdparts">'+(x.pf?'<p class="fdpfh">pro Portion · ×'+fdG(x.pf)+'</p>':'')+x.parts.map(p=>'<div><span>'+esc(p.n)+'</span><span>'+(p.g>0?fdG(p.g)+' g · ':'')+fdN(p.k)+' kcal</span></div>').join('')+'</div>':''):'')+'</div>'}).join('')
+      +'</div>'}).join('');
   fGoalUI();fKiUI()}
 // Zeitraum zu einem Tag: Tag, Woche (Mo–So) oder Monat
 const FMON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -3333,56 +3361,77 @@ function fSumView(R0){const t=today(),G=cfg.nut.g,D=[];for(let x=R0.a;x<=R0.b;x=
   const ne=k=>{const n=((food[k]||{}).m||[]).length;return n+(n===1?' Eintrag':' Einträge')};
   $('#fdsum').innerHTML=L.length?'<details class="card dsec fddl"'+(wk?' open':'')+'><summary><b>Alle Tage</b><span class="mut sm">'+L.length+' erfasst</span>'+'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'+L.slice().reverse().map(v=>'<button type="button" class="fdi" data-fdw="'+v.k+'"><span><b>'+fDayTxt(v.k)+(v.tr?' <em class="fdtr">Training</em>':'')+'</b><small>'+ne(v.k)+' · E '+fdN(v.T.p)+' · K '+fdN(v.T.c)+' · F '+fdN(v.T.f)+'</small></span><b class="fdik'+(G.k>0&&v.T.k>G.k*1.1?' ov':'')+'">'+fdN(v.T.k)+'<small>kcal</small></b></button>').join('')+'</details>':''}
 // Formular (manuell, Barcode-Ergebnis, Bearbeiten) – wird nur bei Wechsel neu gebaut, damit Eingaben erhalten bleiben
-function fForm(){const box=$('#fdf');if(fCam&&fMode!=='bc')fCamStop();box.hidden=!fMode;if(!fMode){box.innerHTML='';return}
-  const seg=(a,o,v)=>'<div class="seg">'+Object.keys(o).map(x=>'<button type="button" '+a+'="'+x+'" class="'+(x===v?'on':'')+'">'+o[x]+'</button>').join('')+'</div>';
-  if(fMode==='bc'){box.innerHTML='<b>Barcode scannen</b><div class="fdcam" id="fdcw"><video id="fdv" playsinline muted></video><i></i></div><p class="mut sm" id="fdcs" style="margin:8px 0">Kamera wird gestartet …</p>'
-    +'<div class="fdrow"><input id="fdcode" inputmode="numeric" placeholder="Nummer unter dem Strichcode" autocomplete="off"><button class="btn" type="button" id="fdcgo" style="margin:0">Suchen</button></div>'
-    +'<label class="btn fdfile" style="margin:8px 0 0">Foto vom Strichcode<input type="file" accept="image/*" id="fdcf" hidden></label>'
-    +'<button class="end" type="button" data-fdq="1">Abbrechen</button>'+(fMsg?'<p class="sm fdmsg">'+esc(fMsg)+'</p>':'');fMsg='';fCamStart();return}
+// Formulare öffnen als Fenster von unten (Sheet), damit die Seite ruhig bleibt
+const fHead=t=>'<div class="fdshh"><b>'+t+'</b><button type="button" class="fdx" data-fdq="1" aria-label="Schließen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+const fSeg=(a,o,v,c)=>'<div class="seg'+(c?' '+c:'')+'">'+Object.keys(o).map(x=>'<button type="button" '+a+'="'+x+'" class="'+(x===v?'on':'')+'">'+o[x]+'</button>').join('')+'</div>';
+const fV=v=>v!==''&&v!=null?String(v).replace('.',','):'';
+function fForm(){const box=$('#fdf'),ov=$('#fdov');if(fCam&&fMode!=='bc')fCamStop();box.hidden=!fMode;if(ov)ov.hidden=!fMode;document.documentElement.classList.toggle('fdlock',!!fMode);if(!fMode){box.innerHTML='';fPickMt=null;return}
+  if(fMode==='pick'){fPickForm();return}
+  if(fMode==='bc'){box.innerHTML=fHead('Barcode scannen')+'<div class="fdcam" id="fdcw"><video id="fdv" playsinline muted></video><i></i></div><p class="mut sm" id="fdcs" style="margin:8px 0">Kamera wird gestartet …</p>'
+    +'<div class="fdsec"><div class="fdsech"><span>Oder Nummer eintippen</span></div><div class="fdrow"><input id="fdcode" inputmode="numeric" placeholder="Zahlen unter dem Strichcode" autocomplete="off"><button class="btn" type="button" id="fdcgo" style="margin:0">Suchen</button></div>'
+    +'<label class="btn fdfile" style="margin:8px 0 0">Foto vom Strichcode wählen<input type="file" accept="image/*" id="fdcf" hidden></label></div>'+(fMsg?'<p class="sm fdmsg">'+esc(fMsg)+'</p>':'');fMsg='';fCamStart();return}
   if(fMode==='ki'){fKiForm();return}
-  const d=fDraft;
-  const lk=d.lk;
-  box.innerHTML='<b>'+(lk==='new'?'Neues Lebensmittel':lk?'Meine Lebensmittel':d.id?'Eintrag bearbeiten':d.code?'Produkt':'Eintragen')+'</b>'+(d.code?'<span class="mut sm"> · EAN '+esc(d.code)+'</span>':'')+(d.msg?'<p class="sm fdmsg">'+esc(d.msg)+'</p>':'')
-    +'<label for="fdn">Name</label><input id="fdn" autocomplete="off" value="'+esc(d.n||'')+'" placeholder="z. B. Haferflocken">'
-    +'<label for="fdg">Menge (g oder ml)</label><input id="fdg" inputmode="decimal" value="'+(d.g>0?String(d.g).replace('.',','):'')+'" placeholder="z. B. 80">'
-    +'<label>Werte</label>'+seg('data-fdb',{h:'pro 100 g',a:'gesamt'},d.b)
-    +'<div class="fdin"><div><label for="fdk">kcal</label><input id="fdk" inputmode="decimal" value="'+(d.k!==''&&d.k!=null?String(d.k).replace('.',','):'')+'"></div><div><label for="fdp">Eiweiß</label><input id="fdp" inputmode="decimal" value="'+(d.p!==''&&d.p!=null?String(d.p).replace('.',','):'')+'"></div><div><label for="fdc">KH</label><input id="fdc" inputmode="decimal" value="'+(d.c!==''&&d.c!=null?String(d.c).replace('.',','):'')+'"></div><div><label for="fdfa">Fett</label><input id="fdfa" inputmode="decimal" value="'+(d.f!==''&&d.f!=null?String(d.f).replace('.',','):'')+'"></div></div>'
-    +'<p class="mut sm" id="fdsumx" style="margin:6px 0 0"></p>'
-    +(lk?'':'<label class="tgl fdfv"><span><b>Zu „Meine Lebensmittel“</b></span><input type="checkbox" id="fdfav"'+(d.fav?' checked':'')+'></label>')
-    +'<label>Mahlzeit</label>'+seg('data-fdmt',FMT,d.mt)
+  const d=fDraft,lk=d.lk,ps=+d.ps||0,showPs=ps>0||d.u==='p'||d.b==='p'||d.psOpen;
+  box.innerHTML=fHead(lk==='new'?'Neues Lebensmittel':lk?'Meine Lebensmittel':d.id?'Eintrag bearbeiten':d.code?'Produkt':'Eintragen')
+    +(d.code?'<p class="mut sm" style="margin:-6px 0 8px">EAN '+esc(d.code)+'</p>':'')+(d.msg?'<p class="sm fdmsg" style="margin:0 0 8px">'+esc(d.msg)+'</p>':'')
+    +'<label for="fdn" class="fdvh">Name</label><input id="fdn" class="fdname" autocomplete="off" value="'+esc(d.n||'')+'" placeholder="Was hast du gegessen?">'
+    +'<div class="fdsec"><div class="fdsech"><span>Nährwerte</span>'+fSeg('data-fdb',{h:'pro 100 g',p:'pro Portion'},d.b,'sm')+'</div>'
+    +'<div class="fdin fdnv"><div><input id="fdk" inputmode="decimal" value="'+fV(d.k)+'" placeholder="0"><label for="fdk">kcal</label></div><div><input id="fdp" inputmode="decimal" value="'+fV(d.p)+'" placeholder="0"><label for="fdp">Eiweiß g</label></div><div><input id="fdc" inputmode="decimal" value="'+fV(d.c)+'" placeholder="0"><label for="fdc">KH g</label></div><div><input id="fdfa" inputmode="decimal" value="'+fV(d.f)+'" placeholder="0"><label for="fdfa">Fett g</label></div></div></div>'
+    +'<div class="fdsec"><div class="fdsech"><span>Menge</span>'+fSeg('data-fdu',{g:'g / ml',p:'Portionen'},d.u,'sm')+'</div>'
+    +'<div class="fdstep"><button type="button" class="fdkx" data-fdst="-1" aria-label="Weniger">−</button><input id="fdg" inputmode="decimal" value="'+fV(d.amt)+'" placeholder="'+(d.u==='p'?'1':'0')+'" aria-label="Menge"><span class="fdunit">'+(d.u==='p'?'Portion(en)':'g')+'</span><button type="button" class="fdkx" data-fdst="1" aria-label="Mehr">+</button></div>'
+    +(showPs?'<div class="fdps"><label for="fdps">1 Portion =</label><input id="fdps" inputmode="decimal" value="'+(ps>0?fV(ps):'')+'" placeholder="optional"><span>g</span></div>':'<input id="fdps" type="hidden" value=""><button type="button" class="fdlink fdpsl" data-fdpso="1">Portionsgröße angeben</button>')+'</div>'
+    +'<div class="fdres" id="fdsumx"></div>'
+    +'<div class="fdsec"><div class="fdsech"><span>Mahlzeit</span></div>'+fSeg('data-fdmt',FMT,d.mt)+'</div>'
+    +(lk?'':'<label class="tgl fdfv"><span><b>In „Meine Lebensmittel“ merken</b></span><input type="checkbox" id="fdfav"'+(d.fav?' checked':'')+'></label>')
     +'<button class="big" type="button" id="fdsv">'+(d.id?'Speichern':'Hinzufügen'+(lk?' zu '+(fDay===today()?'heute':dd(fDay).slice(0,6)):''))+'</button>'
     +(lk?'<button class="btn" type="button" id="fdlsv" style="width:100%;margin:8px 0 0">Nur in der Liste speichern</button>':'')
     +(lk&&lk!=='new'?'<button class="btn fddel'+(fArm===lk?' arm':'')+'" type="button" id="fdldl" style="width:100%;margin:8px 0 0">'+(fArm===lk?'Wirklich aus der Liste entfernen?':'Aus der Liste entfernen')+'</button>':'')
-    +(d.id?'<button class="btn fddel'+(fArm===d.id?' arm':'')+'" type="button" id="fddl" style="width:100%;margin:8px 0 0">'+(fArm===d.id?'Wirklich löschen?':'Löschen')+'</button>':'')
-    +'<button class="end" type="button" data-fdq="1">Abbrechen</button>';
+    +(d.id?'<button class="btn fddel'+(fArm===d.id?' arm':'')+'" type="button" id="fddl" style="width:100%;margin:8px 0 0">'+(fArm===d.id?'Wirklich löschen?':'Löschen')+'</button>':'');
   fSumX();if(!d.n)setTimeout(()=>{const i=$('#fdn');if(i&&fMode&&!('ontouchstart' in window))i.focus()},0)}
-function fRead(){const d=fDraft;if(!d)return;const v=id=>{const x=$('#'+id);return x?x.value:''};d.n=v('fdn').trim();d.g=fdR(num(v('fdg')));['k','p','c'].forEach(q=>{d[q]=v('fd'+q).trim()===''?'':num(v('fd'+q))});d.f=v('fdfa').trim()===''?'':num(v('fdfa'));const fv=$('#fdfav');if(fv)d.fav=fv.checked}
-// Summen des Formulars (bei „pro 100 g“ auf die Menge umgerechnet)
-function fDraftTot(){const d=fDraft,m=d.b==='h'?(d.g>0?d.g/100:0):1;return{k:Math.round(num(d.k)*m),p:fdR(num(d.p)*m),c:fdR(num(d.c)*m),f:fdR(num(d.f)*m)}}
-function fSumX(){const el=$('#fdsumx');if(!el||!fDraft)return;fRead();const d=fDraft;if(d.b==='h'&&!(d.g>0)){el.textContent='Menge eintragen, dann wird umgerechnet.';return}const t=fDraftTot();el.textContent=d.b==='h'?'= '+fdN(t.k)+' kcal · E '+fdG(t.p)+' · K '+fdG(t.c)+' · F '+fdG(t.f)+' g':''}
-function fSave(){fRead();const d=fDraft,t=fDraftTot();
-  if(!d.n&&!(t.k>0)){const el=$('#fdsumx');if(el)el.textContent='Bitte Name oder kcal eintragen.';return}
-  if(d.b==='h'&&!(d.g>0)){const el=$('#fdsumx');if(el)el.textContent='Bei „pro 100 g“ bitte die Menge eintragen.';return}
-  const per=d.b==='h'?{k:num(d.k),p:num(d.p),c:num(d.c),f:num(d.f)}:(d.g>0?{k:t.k*100/d.g,p:t.p*100/d.g,c:t.c*100/d.g,f:t.f*100/d.g}:null);
-  const e={n:d.n||'Essen',g:d.g,...t,mt:d.mt,s:d.s||'man',...(d.code?{code:d.code}:{}),...(per&&d.g>0?{h:per}:{})};
-  if(d.id){const L=(food[d.k0]||{}).m||[],i=L.findIndex(x=>x.id===d.id);if(i>=0){const o={...L[i],...e};if(!e.h)delete o.h;L[i]=fSanE(o);saveFood(d.k0)}}else fAdd(fDay,e);
-  fLibFromDraft(d,per,t);
+// Auswahl beim + einer Mahlzeit: alle Wege + Meine Lebensmittel
+function fPickForm(){const mt=fPickMt||fMtNow(),MY=Object.keys(flib).filter(q=>flib[q].fav).sort((a,b)=>flib[a].n.localeCompare(flib[b].n,'de'));
+  $('#fdf').innerHTML=fHead(FMT[mt]+' eintragen')
+    +'<div class="fdadd fdpk"><button class="btn fdpri" type="button" data-fda="ki">'+FIC.ki+'KI schätzen</button><button class="btn" type="button" data-fda="bc">'+FIC.bc+'Barcode</button><button class="btn" type="button" data-fda="man">'+FIC.man+'Eintragen</button></div>'
+    +(MY.length?'<div class="fdsec"><div class="fdsech"><span>Meine Lebensmittel</span></div>'+MY.map(q=>{const x=flib[q],m=x.g>0?x.g/100:(x.pn||1);return'<button type="button" class="fdi" data-fdy="'+esc(q)+'"><span><b>'+esc(x.n)+'</b><small>'+(x.g>0?(x.pu==='p'&&x.ps?fPorT(x.pn||1)+' · ':'')+fdG(x.g)+' g':fPorT(x.pn||1))+'</small></span><b class="fdik">'+fdN(x.k*m)+'<small>kcal</small></b></button>'}).join('')+'</div>':'')}
+function fRead(){const d=fDraft;if(!d)return;const v=id=>{const x=$('#'+id);return x?x.value:''};if(!$('#fdn'))return;d.n=v('fdn').trim();d.amt=v('fdg').trim()===''?'':fdR(num(v('fdg')));d.ps=fdR(num(v('fdps')));['k','p','c'].forEach(q=>{d[q]=v('fd'+q).trim()===''?'':num(v('fd'+q))});d.f=v('fdfa').trim()===''?'':num(v('fdfa'));const fv=$('#fdfav');if(fv)d.fav=fv.checked}
+// Menge → Gramm (G) und Portionen (N); Werte pro 100 g oder pro Portion → Summen
+function fQty(d){const a=d.amt===''||d.amt==null?(d.u==='p'?1:0):+d.amt,ps=+d.ps||0;
+  const G=d.u==='g'?a:(ps>0?a*ps:0),N=d.u==='p'?a:(ps>0?a/ps:(d.b==='p'?null:0));
+  if(d.b==='h'&&!(G>0))return{err:d.u==='p'?'Für „pro 100 g“ mit Portionen bitte „1 Portion = … g“ eintragen.':'Bitte die Menge eintragen.'};
+  if(d.b==='p'&&N==null)return{err:'Für „pro Portion“ mit Gramm bitte „1 Portion = … g“ eintragen.'};
+  if(d.b==='p'&&!(N>0))return{err:'Bitte die Menge eintragen.'};
+  const m=d.b==='h'?G/100:N,t={k:Math.round(num(d.k)*m),p:fdR(num(d.p)*m),c:fdR(num(d.c)*m),f:fdR(num(d.f)*m)};
+  const per=d.b==='h'?{k:num(d.k),p:num(d.p),c:num(d.c),f:num(d.f)}:(ps>0?{k:num(d.k)*100/ps,p:num(d.p)*100/ps,c:num(d.c)*100/ps,f:num(d.f)*100/ps}:null);
+  return{G:fdR(G),N:N==null?null:fdR(N),t,per,ps}}
+function fDraftTot(){const q=fQty(fDraft);return q.err?{k:0,p:0,c:0,f:0}:q.t}
+function fSumX(){const el=$('#fdsumx');if(!el||!fDraft)return;fRead();const q=fQty(fDraft);el.classList.toggle('err',!!q.err);if(q.err){el.textContent=q.err;return}const t=q.t;
+  el.innerHTML='<b>'+fdN(t.k)+' kcal</b><span>E '+fdG(t.p)+' · K '+fdG(t.c)+' · F '+fdG(t.f)+' g'+(fDraft.u==='p'&&q.G>0?' · '+fdG(q.G)+' g':fDraft.u==='g'&&q.N>0&&q.ps>0?' · '+fPorT(q.N):'')+'</span>'}
+function fQEntry(d,q){return{g:q.G,...q.t,...(q.per&&q.G>0?{h:q.per}:{}),...fSanQ({ps:q.ps,pn:d.u==='p'||d.b==='p'?q.N:0,pu:d.u})}}
+function fSave(){fRead();const d=fDraft,q=fQty(d),el=$('#fdsumx');
+  if(q.err){if(el){el.classList.add('err');el.textContent=q.err}return}
+  if(!d.n&&!(q.t.k>0)){if(el){el.classList.add('err');el.textContent='Bitte Name oder kcal eintragen.'}return}
+  const e={n:d.n||'Essen',...fQEntry(d,q),mt:d.mt,s:d.s||'man',...(d.code?{code:d.code}:{})};
+  if(d.id){const L=(food[d.k0]||{}).m||[],i=L.findIndex(x=>x.id===d.id);if(i>=0){const o={...L[i],...e};['h','pn','ps','pu'].forEach(f=>{if(e[f]===undefined)delete o[f]});L[i]=fSanE(o);saveFood(d.k0)}}else fAdd(fDay,e);
+  fLibFromDraft(d,q);
   fMode=null;fDraft=null;fArm=null;fForm();render()}
 // Formular → eigene Liste (bei „Meine Lebensmittel“ immer als Favorit, Umbenennen ersetzt den alten Eintrag)
-function fLibFromDraft(d,per,t){const fav=d.lk?true:d.fav===undefined?undefined:!!d.fav;let key=null;
-  if(per&&(d.n||d.code))key=fLibPut(d.n||'Essen',d.code,per,d.g,d.s==='bc'?'bc':d.s==='ki'?'ki':'man',fav);
-  else if(d.n)key=fLibPut(d.n,d.code,{k:t.k,p:t.p,c:t.c,f:t.f},0,'man',fav);
+function fLibFromDraft(d,q){const fav=d.lk?true:d.fav===undefined?undefined:!!d.fav;let key=null;const qq={ps:q.ps,pn:d.u==='p'?q.N:0,pu:d.u};
+  if(q.per&&q.G>0&&(d.n||d.code))key=fLibPut(d.n||'Essen',d.code,q.per,q.G,d.s==='bc'?'bc':d.s==='ki'?'ki':'man',fav,qq);
+  else if(d.n){const N=q.N>0?q.N:1;key=fLibPut(d.n,d.code,{k:q.t.k/N,p:q.t.p/N,c:q.t.c/N,f:q.t.f/N},0,'man',fav,{pn:N,pu:'p'})}
   if(d.lk&&d.lk!=='new'&&key&&key!==d.lk)delete flib[d.lk];
   if(key)saveLib()}
-function fLibOnly(){fRead();const d=fDraft,t=fDraftTot(),el=$('#fdsumx');
-  if(!d.n){if(el)el.textContent='Bitte einen Namen eintragen.';return}
-  if(d.b==='h'&&!(d.g>0)){if(el)el.textContent='Bei „pro 100 g“ bitte die Portion (Menge) eintragen.';return}
-  const per=d.b==='h'?{k:num(d.k),p:num(d.p),c:num(d.c),f:num(d.f)}:(d.g>0?{k:t.k*100/d.g,p:t.p*100/d.g,c:t.c*100/d.g,f:t.f*100/d.g}:null);
-  fLibFromDraft(d,per,t);fMode=null;fDraft=null;fArm=null;fForm();render()}
+function fLibOnly(){fRead();const d=fDraft,q=fQty(d),el=$('#fdsumx');
+  if(!d.n){if(el){el.classList.add('err');el.textContent='Bitte einen Namen eintragen.'}return}
+  if(q.err){if(el){el.classList.add('err');el.textContent=q.err}return}
+  fLibFromDraft(d,q);fMode=null;fDraft=null;fArm=null;fForm();render()}
+// Entwurf aus gespeicherten Werten (Lebensmittel oder Eintrag)
+function fDraftOf(x,o){const ps=+x.ps||0;
+  if(x.g>0){const H=x.h||(x.k!=null&&o&&o.tot?{k:x.k*100/x.g,p:x.p*100/x.g,c:x.c*100/x.g,f:x.f*100/x.g}:x),u=x.pu==='p'&&ps>0?'p':'g';return{b:'h',u,amt:u==='p'?(x.pn||fdR(x.g/ps)):x.g,ps,k:fdR(H.k),p:fdR(H.p),c:fdR(H.c),f:fdR(H.f)}}
+  const N=x.pn||1,dv=o&&o.tot?N:1;return{b:'p',u:'p',amt:N,ps,k:fdR(x.k/dv),p:fdR(x.p/dv),c:fdR(x.c/dv),f:fdR(x.f/dv)}}
 function fLibOpen(q){const x=q==='new'?null:flib[q];if(q!=='new'&&!x)return;
-  if(!x){fNew({lk:'new',b:'h'});return}
-  fNew({lk:q,n:x.n,code:x.code,g:x.g||'',b:x.g>0?'h':'a',k:x.k,p:x.p,c:x.c,f:x.f,s:x.s==='bc'?'bc':'man'})}
-function fNew(o){fDraft={n:'',g:'',b:'a',k:'',p:'',c:'',f:'',mt:fMtNow(),s:'man',...o};fMode='man';fArm=null;fForm();setTimeout(()=>{const b=$('#fdf');if(b&&b.scrollIntoView)b.scrollIntoView({block:'start',behavior:'smooth'})},0)}
+  if(!x){fNew({lk:'new',b:'h',u:'g'});return}
+  fNew({lk:q,n:x.n,code:x.code,...fDraftOf(x),s:x.s==='bc'?'bc':'man'})}
+function fNew(o){fDraft={n:'',amt:'',u:'p',ps:'',b:'p',k:'',p:'',c:'',f:'',mt:fPickMt||fMtNow(),s:'man',...o};fMode='man';fArm=null;fForm();setTimeout(()=>{const b=$('#fdf');if(b&&b.scrollIntoView)b.scrollIntoView({block:'start',behavior:'smooth'})},0)}
 // ---- Barcode ----
 // EAN-13 / EAN-8 / UPC-A aus Graustufenbild lesen (Scanlinien, beide Richtungen, quer und längs). Ohne Bibliothek.
 const EAN=(()=>{
@@ -3466,7 +3515,7 @@ const fEanOk=c=>{if(!/^\d{8}$|^\d{12,13}$/.test(c))return false;const d=[...c].m
 async function fLookup(code){code=String(code).replace(/\D/g,'');const st=$('#fdcs');
   if(!fEanOk(code)){if(st)st.textContent='Die Nummer ist kein gültiger Strichcode. Bitte prüfen.';return}
   const mine=Object.values(flib).find(x=>x.code===code||(x.code&&x.code.replace(/^0/,'')===code.replace(/^0/,'')));
-  if(mine){fNew({n:mine.n,g:mine.g||100,b:'h',k:mine.k,p:mine.p,c:mine.c,f:mine.f,code,s:'bc',fav:!!mine.fav});return}
+  if(mine){fNew({n:mine.n,...fDraftOf(mine),code,s:'bc',fav:!!mine.fav});return}
   if(st)st.textContent='Suche Produkt '+code+' …';
   let p=null,err=false;
   try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
@@ -3474,14 +3523,14 @@ async function fLookup(code){code=String(code).replace(/\D/g,'');const st=$('#fd
     if(r.ok||r.status===404){const j=await r.json();if(j&&j.status===1&&j.product)p=j.product}else err=true}catch(e){err=true}
   if(fMode!=='bc')return;
   if(p){const N=p.nutriments||{},kc=num(N['energy-kcal_100g'])||(num(N['energy_100g'])?num(N['energy_100g'])/4.184:0),nm=String(p.product_name_de||p.product_name||'').trim(),br=String(p.brands||'').split(',')[0].trim();
-    fNew({n:(nm||'Produkt')+(br&&!nm.toLowerCase().includes(br.toLowerCase())?' ('+br+')':''),g:num(p.serving_quantity)>0?fdR(num(p.serving_quantity)):100,b:'h',k:fdR(kc),p:fdR(num(N.proteins_100g)),c:fdR(num(N.carbohydrates_100g)),f:fdR(num(N.fat_100g)),code,s:'bc',msg:kc>0?'':'Die Datenbank hat keine Nährwerte für dieses Produkt. Bitte von der Packung eintragen.'})}
-  else fNew({n:'',g:100,b:'h',code,s:'bc',msg:err?'Keine Verbindung zur Produktdatenbank (Open Food Facts). Trag die Werte von der Packung ein.':'Produkt nicht gefunden. Trag die Werte von der Packung ein – beim nächsten Scan kennt die App es.'})}
+    fNew({n:(nm||'Produkt')+(br&&!nm.toLowerCase().includes(br.toLowerCase())?' ('+br+')':''),...(num(p.serving_quantity)>0?{u:'p',amt:1,ps:fdR(num(p.serving_quantity))}:{u:'g',amt:100}),b:'h',k:fdR(kc),p:fdR(num(N.proteins_100g)),c:fdR(num(N.carbohydrates_100g)),f:fdR(num(N.fat_100g)),code,s:'bc',msg:kc>0?'':'Die Datenbank hat keine Nährwerte für dieses Produkt. Bitte von der Packung eintragen.'})}
+  else fNew({n:'',u:'g',amt:100,b:'h',code,s:'bc',msg:err?'Keine Verbindung zur Produktdatenbank (Open Food Facts). Trag die Werte von der Packung ein.':'Produkt nicht gefunden. Trag die Werte von der Packung ein – beim nächsten Scan kennt die App es.'})}
 // ---- KI-Foto ----
 const fKiItems=j=>(Array.isArray(j&&j.items)?j.items:[]).filter(x=>x&&typeof x==='object').slice(0,15).map(x=>{const g=Math.max(0,fdR(num(x.g)));return{n:String(x.n||'Essen').slice(0,80),g,g0:g,k0:Math.max(0,num(x.kcal!=null?x.kcal:x.k)),p0:Math.max(0,num(x.p)),c0:Math.max(0,num(x.c)),f0:Math.max(0,num(x.f))}});
 const fKiName=(j,it)=>{const n=String(j&&j.name||'').trim();return(n||(it.length===1?it[0].n:it.slice(0,2).map(x=>x.n.split(',')[0]).join(' mit ')+(it.length>2?' …':''))).slice(0,80)};
 // Ein Gericht = ein Eintrag; Bestandteile bleiben aufklappbar gespeichert
-function fMkDish(name,res){const P=res.map(x=>{const m=x.g0>0?x.g/x.g0:1;return{n:x.n,g:x.g,k:Math.round(x.k0*m),p:fdR(x.p0*m),c:fdR(x.c0*m),f:fdR(x.f0*m)}}),T={g:0,k:0,p:0,c:0,f:0};P.forEach(p=>{T.g+=p.g;T.k+=p.k;T.p+=p.p;T.c+=p.c;T.f+=p.f});
-  const e={n:name||'Gericht',g:fdR(T.g),k:T.k,p:fdR(T.p),c:fdR(T.c),f:fdR(T.f)};if(P.length>1)e.parts=P;else if(T.g>0)e.h={k:T.k*100/T.g,p:T.p*100/T.g,c:T.c*100/T.g,f:T.f*100/T.g};return e}
+function fMkDish(name,res,pf){pf=pf>0?pf:1;const P=res.map(x=>{const m=x.g0>0?x.g/x.g0:1;return{n:x.n,g:x.g,k:Math.round(x.k0*m),p:fdR(x.p0*m),c:fdR(x.c0*m),f:fdR(x.f0*m)}}),T={g:0,k:0,p:0,c:0,f:0};P.forEach(p=>{T.g+=p.g;T.k+=p.k;T.p+=p.p;T.c+=p.c;T.f+=p.f});
+  const e={n:name||'Gericht',g:fdR(T.g*pf),k:Math.round(T.k*pf),p:fdR(T.p*pf),c:fdR(T.c*pf),f:fdR(T.f*pf)};if(P.length>1){e.parts=P;if(pf!==1)e.pf=pf}else if(T.g>0)e.h={k:T.k*100/T.g,p:T.p*100/T.g,c:T.c*100/T.g,f:T.f*100/T.g};return e}
 let fSmp;
 async function fSample(){if(fSmp!==undefined)return fSmp;fSmp=null;try{if(window.claude&&claude.use){const s=await claude.use('sample');if(s){const l=await s.limits().catch(()=>null);if(l&&l.images)fSmp=s}}}catch(e){}return fSmp}
 const fKey=()=>{try{return localStorage.getItem('ktr_ak')||''}catch(e){return''}};
@@ -3510,22 +3559,26 @@ async function fKiAsk(blob,b64,h,signal){const S=await fSample(),mid=FMI[cfg.nut
 async function fPrep(file){const i=await fImg(file),sc=Math.min(1,1280/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=Math.round(i.width*sc);cv.height=Math.round(i.height*sc);cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));const u=cv.toDataURL('image/jpeg',.85);return{blob,b64:u.slice(u.indexOf(',')+1),url:u}}
 function fKiForm(){const box=$('#fdf'),K=fKi;
-  if(K.res){const one=K.res.length<2;box.innerHTML='<b>'+(K.edit?'Gericht bearbeiten':'Erkannt')+'</b>'+(K.url?'<img class="fdph" src="'+K.url+'" alt="">':'')+(K.hint?'<p class="mut sm" style="margin:6px 0">'+esc(K.hint)+'</p>':'')
-    +(K.res.length?'<label for="fdkdn">Gericht</label><input id="fdkdn" autocomplete="off" value="'+esc(K.dn||'')+'">'
-      +'<label>Bestandteile</label><div id="fdkl">'+K.res.map((x,i)=>'<div class="fdki"><input data-fdkn="'+i+'" value="'+esc(x.n)+'" aria-label="Name"><input data-fdkg="'+i+'" inputmode="decimal" value="'+String(x.g).replace('.',',')+'" aria-label="Gramm"><span>g</span>'+(one?'<span></span>':'<button type="button" class="fdkx" data-fdkx="'+i+'" aria-label="Entfernen">✕</button>')+'<small class="mut" data-fdks="'+i+'"></small></div>').join('')+'</div><p class="sm fdktot" id="fdkt"></p>'
-      +(K.edit?'':'<label class="tgl fdfv"><span><b>Zu „Meine Lebensmittel“</b></span><input type="checkbox" id="fdkfav"></label>')
-      +'<label>Mahlzeit</label><div class="seg">'+Object.keys(FMT).map(x=>'<button type="button" data-fdkm="'+x+'" class="'+(x===K.mt?'on':'')+'">'+FMT[x]+'</button>').join('')+'</div><button class="big" type="button" id="fdks">'+(K.edit?'Speichern':'Hinzufügen')+'</button>'
+  if(K.res){const one=K.res.length<2;box.innerHTML=fHead(K.edit?'Gericht bearbeiten':'Erkannt')+(K.url?'<img class="fdph" src="'+K.url+'" alt="">':'')+(K.hint?'<p class="mut sm" style="margin:0 0 8px">'+esc(K.hint)+'</p>':'')
+    +(K.res.length?'<label for="fdkdn" class="fdvh">Gericht</label><input id="fdkdn" class="fdname" autocomplete="off" value="'+esc(K.dn||'')+'" placeholder="Name des Gerichts">'
+      +'<div class="fdsec"><div class="fdsech"><span>Bestandteile</span><small class="mut">pro Portion</small></div><div id="fdkl">'+K.res.map((x,i)=>'<div class="fdki"><input data-fdkn="'+i+'" value="'+esc(x.n)+'" aria-label="Name"><input data-fdkg="'+i+'" inputmode="decimal" value="'+String(x.g).replace('.',',')+'" aria-label="Gramm"><span>g</span>'+(one?'<span></span>':'<button type="button" class="fdkx" data-fdkx="'+i+'" aria-label="Entfernen">✕</button>')
+        +'<button type="button" class="fdkvt" data-fdkvt="'+i+'"><span data-fdks="'+i+'"></span><em>Werte ändern</em></button>'
+        +'<div class="fdkv">'+[['k','kcal'],['p','Eiweiß'],['c','KH'],['f','Fett']].map(q=>'<label><input data-fdkv="'+i+':'+q[0]+'" inputmode="decimal" aria-label="'+q[1]+'"><span>'+q[1]+'</span></label>').join('')+'</div></div>').join('')+'</div></div>'
+      +'<div class="fdres fdresk"><div class="fdpf"><span>Portionen</span><button type="button" class="fdkx" data-fdpf="-1" aria-label="Weniger">−</button><input id="fdkpf" inputmode="decimal" value="'+String(K.pf||1).replace('.',',')+'" aria-label="Portionen"><button type="button" class="fdkx" data-fdpf="1" aria-label="Mehr">+</button></div><div id="fdkt"></div></div>'
+      +'<div class="fdsec"><div class="fdsech"><span>Mahlzeit</span></div><div class="seg">'+Object.keys(FMT).map(x=>'<button type="button" data-fdkm="'+x+'" class="'+(x===K.mt?'on':'')+'">'+FMT[x]+'</button>').join('')+'</div></div>'
+      +(K.edit?'':'<label class="tgl fdfv"><span><b>In „Meine Lebensmittel“ merken</b></span><input type="checkbox" id="fdkfav"></label>')
+      +'<button class="big" type="button" id="fdks">'+(K.edit?'Speichern':'Hinzufügen')+'</button>'
       +(K.edit?'<button class="btn fddel'+(fArm===K.edit?' arm':'')+'" type="button" id="fdkdl" style="width:100%;margin:8px 0 0">'+(fArm===K.edit?'Wirklich löschen?':'Löschen')+'</button>':'')
       :'<p class="sm">Nichts erkannt. Versuch ein anderes Foto oder trag es von Hand ein.</p>')
-    +(K.edit?'':'<p class="mut sm xi" style="margin:8px 0 0">Schätzung der KI – Mengen prüfen. Ändere die Gramm, die Werte rechnen sich mit. Gespeichert wird ein Eintrag, die Bestandteile kannst du in der Liste aufklappen.</p>')+'<button class="end" type="button" data-fdq="1">'+(K.edit?'Abbrechen':'Verwerfen')+'</button>';fKiTot();return}
-  box.innerHTML='<b>Mit KI schätzen</b><p class="mut sm xi" style="margin:4px 0 0">Foto machen oder einfach beschreiben, was du gegessen hast – oder beides.</p>'+(K.url?'<img class="fdph" src="'+K.url+'" alt="">':'')
-    +'<label class="btn fdfile" style="margin:10px 0 0;width:100%">'+(K.url?'Anderes Foto':'Foto aufnehmen oder wählen')+'<input type="file" accept="image/*" id="fdkf" hidden></label>'
-    +(K.url?'<button class="btn" type="button" id="fdkrm" style="width:100%;margin:6px 0 0">Foto entfernen</button>':'')
+    +(K.edit?'':'<p class="mut sm xi" style="margin:10px 0 0">Schätzung der KI – bitte Mengen prüfen. Gespeichert wird ein Eintrag, die Bestandteile kannst du in der Liste aufklappen.</p>');fKiTot();return}
+  box.innerHTML=fHead('Mit KI schätzen')+'<p class="mut sm xi" style="margin:0 0 10px">Foto machen oder beschreiben, was du gegessen hast – oder beides.</p>'+(K.url?'<img class="fdph" src="'+K.url+'" alt="">':'')
+    +'<div class="fdkopt"><label class="btn fdfile" style="margin:0">'+FIC.cam+(K.url?'Anderes Foto':'Foto')+'<input type="file" accept="image/*" id="fdkf" hidden></label>'+(K.url?'<button class="btn" type="button" id="fdkrm" style="margin:0">Foto entfernen</button>':'')+'</div>'
     +'<label for="fdkh">'+(K.url?'Hinweis zum Foto (optional)':'Was hast du gegessen?')+'</label><input id="fdkh" autocomplete="off" value="'+esc(K.h||'')+'" placeholder="'+(K.url?'z. B. 200 g Reis, in Öl gebraten':'z. B. Döner mit Knoblauchsoße')+'">'
-    +(K.busy?'<p class="sm" style="margin:10px 0 0">KI wertet aus …</p><button class="btn" type="button" id="fdkstop" style="width:100%;margin:8px 0 0">Stopp</button>':'<button class="big" type="button" id="fdkgo">Schätzen</button>')
-    +(K.err?'<p class="sm fdmsg">'+esc(K.err)+'</p>':'')+(K.nokey?'<p class="sm fdmsg">Für die Foto-Erkennung brauchst du einen API-Schlüssel. Trag ihn unten unter „KI und Scanner“ ein.</p><button class="btn" type="button" id="fdkopen" style="width:100%;margin:8px 0 0">Zu „KI und Scanner“</button>':'')
-    +'<button class="end" type="button" data-fdq="1">Abbrechen</button>'}
-function fKiTot(){if(!fKi||!fKi.res)return;let T={k:0,p:0,c:0,f:0};fKi.res.forEach((x,i)=>{const m=x.g0>0?x.g/x.g0:1,v={k:x.k0*m,p:x.p0*m,c:x.c0*m,f:x.f0*m};T.k+=v.k;T.p+=v.p;T.c+=v.c;T.f+=v.f;const el=$('[data-fdks="'+i+'"]');if(el)el.textContent=fdN(v.k)+' kcal · E '+fdG(v.p)+' · K '+fdG(v.c)+' · F '+fdG(v.f)});const el=$('#fdkt');if(el)el.innerHTML='<b>'+fdN(T.k)+' kcal</b> · E '+fdG(T.p)+' · K '+fdG(T.c)+' · F '+fdG(T.f)+' g'}
+    +(K.busy?'<p class="sm" style="margin:12px 0 0">KI schätzt …</p><button class="btn" type="button" id="fdkstop" style="width:100%;margin:8px 0 0">Stopp</button>':'<button class="big" type="button" id="fdkgo">Schätzen</button>')
+    +(K.err?'<p class="sm fdmsg">'+esc(K.err)+'</p>':'')+(K.nokey?'<p class="sm fdmsg">Für die KI brauchst du einen API-Schlüssel. Trag ihn unter „KI und Scanner“ ein.</p><button class="btn" type="button" id="fdkopen" style="width:100%;margin:8px 0 0">Zu „KI und Scanner“</button>':'')}
+function fKiTot(){if(!fKi||!fKi.res)return;const pf=fKi.pf>0?fKi.pf:1;let T={k:0,p:0,c:0,f:0};fKi.res.forEach((x,i)=>{const m=x.g0>0?x.g/x.g0:1,v={k:x.k0*m,p:x.p0*m,c:x.c0*m,f:x.f0*m};T.k+=v.k;T.p+=v.p;T.c+=v.c;T.f+=v.f;
+    ['k','p','c','f'].forEach(q=>{const el=$('[data-fdkv="'+i+':'+q+'"]');if(el&&document.activeElement!==el)el.value=String(q==='k'?Math.round(v[q]):fdR(v[q])).replace('.',',')});const sm=$('[data-fdks="'+i+'"]');if(sm)sm.textContent=fdN(v.k)+' kcal · E '+fdG(v.p)+' · K '+fdG(v.c)+' · F '+fdG(v.f)});
+  const el=$('#fdkt');if(el)el.innerHTML='<b>'+fdN(T.k*pf)+' kcal</b><span>'+(pf!==1?fPorT(pf)+' · ':'')+'E '+fdG(T.p*pf)+' · K '+fdG(T.c*pf)+' · F '+fdG(T.f*pf)+' g</span>'}
 async function fKiGo(){const K=fKi;if(!K||K.busy)return;const h=$('#fdkh');K.h=h?h.value.trim():'';K.err='';K.nokey=0;
   if(!K.file&&!K.h){K.err='Mach ein Foto oder beschreib kurz, was du gegessen hast.';fForm();return}K.busy=true;K.ac=new AbortController();fForm();
   const canQ=()=>!!(fSmp||fKey());
@@ -3533,7 +3586,7 @@ async function fKiGo(){const K=fKi;if(!K||K.busy)return;const h=$('#fdkh');K.h=h
     if(navigator.onLine===false&&canQ()){await fQAdd(K);return}
     const j=await fKiAsk(K.prep?K.prep.blob:null,K.prep?K.prep.b64:'',K.h,K.ac.signal);if(fKi!==K)return;
     const it=fKiItems(j);
-    K.res=it;K.dn=fKiName(j,it);K.hint=String(j.hint||'').slice(0,200);K.mt=fMtNow()}
+    K.res=it;K.dn=fKiName(j,it);K.hint=String(j.hint||'').slice(0,200);K.mt=K.mt||fMtNow()}
   catch(e){if(fKi!==K)return;if(e&&e.net&&canQ()&&(K.prep||K.h)){try{await fQAdd(K);return}catch(x){}}K.err=e&&e.m||'';K.nokey=e&&e.nokey?1:0}
   K.busy=false;if(fKi===K&&fMode==='ki')fForm()}
 // ---- Fotos ohne Internet: in IndexedDB merken, später automatisch auswerten und eintragen ----
@@ -3560,10 +3613,11 @@ async function fQRun(force){if(fQBusy||!fQ.length||(navigator.onLine===false&&!f
   render()}
 function fQInit(){try{if(!window.indexedDB)return;fQDB.all().then(a=>{fQ=(a||[]).map(fQMeta).sort((x,y)=>x.t-y.t);if(fQ.length){render();setTimeout(()=>fQRun(),1500)}}).catch(()=>{})}catch(e){}}
 function fKiSave(){const K=fKi;if(!K||!K.res||!K.res.length)return;K.res.forEach((x,i)=>{const ni=$('[data-fdkn="'+i+'"]');if(ni)x.n=ni.value.trim()||x.n});
-  const dn=$('#fdkdn');K.dn=(dn&&dn.value.trim())||fKiName(null,K.res);const e=fMkDish(K.dn,K.res);
-  if(K.edit){const L=(food[K.k0]||{}).m||[],i=L.findIndex(x=>x.id===K.edit);if(i>=0){const o={...L[i],...e,mt:K.mt};if(!e.parts)delete o.parts;if(!e.h)delete o.h;L[i]=fSanE(o);saveFood(K.k0)}}
-  else{fAdd(fDay,{...e,mt:K.mt,s:'ki'});const fv=$('#fdkfav');if(fv&&fv.checked){const g=e.g>0?e.g:0,m=g>0?100/g:1;fLibPut(e.n,null,{k:e.k*m,p:e.p*m,c:e.c*m,f:e.f*m},g,'ki',true);saveLib()}}
+  const dn=$('#fdkdn');K.dn=(dn&&dn.value.trim())||fKiName(null,K.res);const e=fMkDish(K.dn,K.res,K.pf);
+  if(K.edit){const L=(food[K.k0]||{}).m||[],i=L.findIndex(x=>x.id===K.edit);if(i>=0){const o={...L[i],...e,mt:K.mt};if(!e.parts)delete o.parts;if(!e.h)delete o.h;if(!e.pf)delete o.pf;L[i]=fSanE(o);saveFood(K.k0)}}
+  else{fAdd(fDay,{...e,mt:K.mt,s:'ki'});const fv=$('#fdkfav');if(fv&&fv.checked){const pf=K.pf>0?K.pf:1,g=e.g>0?e.g:0,m=g>0?100/g:1/pf;fLibPut(e.n,null,{k:e.k*m,p:e.p*m,c:e.c*m,f:e.f*m},g,'ki',true,g>0?{ps:g/pf,pn:pf,pu:'p'}:{pn:pf,pu:'p'});saveLib()}}
   fMode=null;fKi=null;fArm=null;fForm();render()}
+function fClose(){if(fKi&&fKi.ac)try{fKi.ac.abort()}catch(x){}fMode=null;fDraft=null;fKi=null;fArm=null;fPickMt=null;fForm()}
 // ---- Einstellungen im Tab ----
 function fCalcRead(){const C=cfg.nut.cl,v=id=>{const x=$('#'+id);return x?x.value:''};C.a=Math.round(num(v('fdca')));C.cm=Math.round(num(v('fdcm')));C.act=[1.2,1.375,1.55,1.725,1.9].includes(+v('fdcact'))?+v('fdcact'):1.55;C.pp=fdR(num(v('fdcpp')))||2;C.fp=fdR(num(v('fdcfp')))||1;const kg=fdR(num(v('fdckg')));C.kg=kg>0&&kg!==fdR(+cfg.bw||0)?kg:0}
 function fGoalUI(){const G=cfg.nut.g,C=cfg.nut.cl,ed=fGoalEd||!(G.k>0),v=$('#fdgv'),e=$('#fdge');if(!v||!e)return;
@@ -3574,26 +3628,33 @@ function fGoalUI(){const G=cfg.nut.g,C=cfg.nut.cl,ed=fGoalEd||!(G.k>0),v=$('#fdg
   $('#fdzs').textContent=G.k>0?fdN(G.k)+' kcal':'nicht festgelegt'}
 function fKiUI(){$$('[data-fdmo]').forEach(b=>b.classList.toggle('on',b.dataset.fdmo===cfg.nut.m));const k=fKey();$('#fdakx').hidden=!k;$('#fdaks').textContent=k?'Schlüssel gespeichert (endet auf …'+k.slice(-4)+'), nur auf diesem Gerät.':'Kein Schlüssel gespeichert.';
   $('#fdkis').textContent=k?'Schlüssel gespeichert':'kein Schlüssel';if(fSmp)$('#fdkis').textContent='über Claude';$('#fdclx').hidden=!fSmp}
-$('#e').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+$('#e').addEventListener('click',e=>{if(e.target&&e.target.id==='fdov'){fClose();return}const b=e.target.closest('button');if(!b)return;const D=b.dataset;
   if(D.fdd){const t=today(),k=fDay||t,dir=+D.fdd;let n;
     if(fView==='w')n=addD(k,7*dir);else if(fView==='m'){const y=+k.slice(0,4),m=+k.slice(5,7)-1+dir,dm=new Date(y,m+1,0).getDate();n=fmt(new Date(y,m,Math.min(+k.slice(8,10),dm)))}else n=addD(k,dir);
     if(n>t)n=fPer(fView,n).a<=t?t:null;if(n){fDay=n;fArm=null;render()}return}
   if(D.fdtd!=null&&b.id==='fdtd'){fDay=today();render();return}
   if(D.fdv){if(D.fdv!==fView){fView=D.fdv;if(fView!=='d'&&fMode){if(fKi&&fKi.ac)try{fKi.ac.abort()}catch(x){}fMode=null;fDraft=null;fKi=null;fForm()}render()}return}
   if(D.fdw){fDay=D.fdw;fView='d';render();setTimeout(()=>{const h=$('#fdhd');if(h&&h.scrollIntoView)h.scrollIntoView({block:'center'})},0);return}
-  if(D.fdpm){fNew({mt:D.fdpm});return}
+  if(D.fdpm){fPickMt=D.fdpm;fMode='pick';fForm();return}
   if(D.fdgo){const x=$('#fdgd');fGoalEd=true;if(x){x.open=true;fGoalUI();x.scrollIntoView&&x.scrollIntoView({block:'start',behavior:'smooth'})}return}
-  if(D.fda){if(D.fda==='bc'){fMode='bc';fForm()}else if(D.fda==='ki'){fKi={mt:fMtNow()};fMode='ki';fForm()}else fNew({});setTimeout(()=>{const x=$('#fdf');if(x&&x.scrollIntoView)x.scrollIntoView({block:'start',behavior:'smooth'})},0);return}
-  if(D.fdy){fLibOpen(D.fdy);return}
+  if(D.fda){const mt=fMode==='pick'&&fPickMt?fPickMt:fMtNow();if(fMode!=='pick')fPickMt=null;if(D.fda==='bc'){fMode='bc';fForm()}else if(D.fda==='ki'){fKi={mt};fMode='ki';fForm()}else fNew({mt});setTimeout(()=>{const x=$('#fdf');if(x&&x.scrollIntoView)x.scrollIntoView({block:'start',behavior:'smooth'})},0);return}
+  if(D.fdy){fLibOpen(D.fdy);if(fPickMt&&fDraft)fDraft.mt=fPickMt,fForm();return}
   if(D.fdqd){fQNote='';fQMiss='';fQ.forEach(x=>{if(x.err){delete x.err;fQDB.get(x.id).then(f=>{if(f){delete f.err;fQDB.put(f)}}).catch(()=>{})}});render();return}
   if(D.fdqr){fQ.forEach(x=>delete x.err);fQRun(true);return}
   if(D.fdqx){if(fQArm!==D.fdqx){fQArm=D.fdqx;render();return}fQArm=null;fQDB.del(D.fdqx).catch(()=>{});fQ=fQ.filter(x=>x.id!==D.fdqx);render();return}
   if(D.fdex){fExp.has(D.fdex)?fExp.delete(D.fdex):fExp.add(D.fdex);render();return}
   if(D.fde){const k=fDay,x=((food[k]||{}).m||[]).find(y=>y.id===D.fde);if(!x)return;
-    if(x.parts&&x.parts.length>1){fKi={edit:x.id,k0:k,mt:x.mt,dn:x.n,hint:'',res:x.parts.map(p=>({n:p.n,g:p.g,g0:p.g,k0:p.k,p0:p.p,c0:p.c,f0:p.f}))};fMode='ki';fArm=null;fForm();setTimeout(()=>{const y=$('#fdf');if(y&&y.scrollIntoView)y.scrollIntoView({block:'start',behavior:'smooth'})},0);return}const h=x.g>0,H=h?(x.h||{k:x.k*100/x.g,p:x.p*100/x.g,c:x.c*100/x.g,f:x.f*100/x.g}):x;fDraft={id:x.id,k0:k,n:x.n,g:x.g||'',b:h?'h':'a',k:fdR(H.k),p:fdR(H.p),c:fdR(H.c),f:fdR(H.f),mt:x.mt,s:x.s,code:x.code,fav:fIsFav(x.n,x.code)};fMode='man';fArm=null;fForm();setTimeout(()=>{const y=$('#fdf');if(y&&y.scrollIntoView)y.scrollIntoView({block:'start',behavior:'smooth'})},0);return}
-  if(D.fdq){if(fKi&&fKi.ac)try{fKi.ac.abort()}catch(x){}fMode=null;fDraft=null;fKi=null;fArm=null;fForm();return}
-  if(D.fdb&&fDraft){fRead();const d=fDraft;if(d.b!==D.fdb&&d.g>0){const m=D.fdb==='a'?d.g/100:100/d.g;['k','p','c','f'].forEach(q=>{if(d[q]!=='')d[q]=q==='k'?Math.round(num(d[q])*m):fdR(num(d[q])*m)})}d.b=D.fdb;fForm();return}
+    if(x.parts&&x.parts.length>1){fKi={edit:x.id,k0:k,mt:x.mt,dn:x.n,hint:'',pf:x.pf||1,res:x.parts.map(p=>({n:p.n,g:p.g,g0:p.g,k0:p.k,p0:p.p,c0:p.c,f0:p.f}))};fMode='ki';fArm=null;fForm();setTimeout(()=>{const y=$('#fdf');if(y&&y.scrollIntoView)y.scrollIntoView({block:'start',behavior:'smooth'})},0);return}fDraft={id:x.id,k0:k,n:x.n,...fDraftOf(x,{tot:1}),mt:x.mt,s:x.s,code:x.code,fav:fIsFav(x.n,x.code)};fMode='man';fArm=null;fForm();setTimeout(()=>{const y=$('#fdf');if(y&&y.scrollIntoView)y.scrollIntoView({block:'start',behavior:'smooth'})},0);return}
+  if(D.fdq){fClose();return}
+  if(D.fdkvt){const r=b.closest('.fdki');if(r)r.classList.toggle('open');return}
+  if(D.fdpso&&fDraft){fRead();fDraft.psOpen=1;fForm();const i=$('#fdps');if(i)i.focus();return}
+  if(D.fdst&&fDraft){fRead();const d=fDraft,st=d.u==='p'?0.5:10,a=d.amt===''||d.amt==null?(d.u==='p'?1:0):+d.amt;d.amt=Math.max(0,fdR(Math.round((a+st*(+D.fdst))/st)*st));const i=$('#fdg');if(i)i.value=fV(d.amt);fSumX();return}
+  if(D.fdb&&fDraft){fRead();const d=fDraft;if(d.b!==D.fdb){const ps=+d.ps||0,G=d.u==='g'?+d.amt||0:0;let m=null;
+      if(D.fdb==='p'){if(ps>0)m=ps/100;else if(G>0){d.ps=G;d.u='p';d.amt=1;m=G/100}}else{if(ps>0)m=100/ps;d.u=ps>0?d.u:'g'}
+      if(m!=null)['k','p','c','f'].forEach(q=>{if(d[q]!=='')d[q]=q==='k'?Math.round(num(d[q])*m):fdR(num(d[q])*m)});d.b=D.fdb}fForm();return}
+  if(D.fdu&&fDraft){fRead();const d=fDraft;if(d.u!==D.fdu){const ps=+d.ps||0,a=d.amt===''?'':+d.amt;if(a!==''&&ps>0)d.amt=D.fdu==='p'?fdR(a/ps):fdR(a*ps);else if(a!==''&&D.fdu==='p'&&!(ps>0)){d.ps=a;d.amt=1}else if(D.fdu==='g'&&!(ps>0))d.amt='';d.u=D.fdu}fForm();return}
   if(D.fdmt&&fDraft){fRead();fDraft.mt=D.fdmt;$$('[data-fdmt]').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(D.fdpf&&fKi){const v=Math.max(0.5,Math.min(20,Math.round(((fKi.pf||1)+0.5*(+D.fdpf))*2)/2));fKi.pf=v;const i=$('#fdkpf');if(i)i.value=String(v).replace('.',',');fKiTot();return}
   if(D.fdkm&&fKi){fKi.mt=D.fdkm;$$('[data-fdkm]').forEach(x=>x.classList.toggle('on',x===b));return}
   if(D.fdkx&&fKi&&fKi.res){fKi.res.forEach((x,i)=>{const ni=$('[data-fdkn="'+i+'"]');if(ni)x.n=ni.value.trim()||x.n});fKi.res.splice(+D.fdkx,1);fForm();return}
   if(D.fdmo){cfg.nut.m=D.fdmo;saveC();fKiUI();return}
@@ -3611,7 +3672,7 @@ $('#e').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
     case'fdkstop':if(fKi&&fKi.ac)fKi.ac.abort();break;
     case'fdks':fKiSave();break;
     case'fdkdl':{const K=fKi;if(!K||!K.edit)break;if(fArm!==K.edit){fArm=K.edit;b.textContent='Wirklich löschen?';b.classList.add('arm');break}const L=(food[K.k0]||{}).m||[],i=L.findIndex(x=>x.id===K.edit);if(i>=0){L.splice(i,1);saveFood(K.k0)}fMode=null;fKi=null;fArm=null;fForm();render();break}
-    case'fdkopen':{const x=$('#fdkd');if(x){x.open=true;x.scrollIntoView&&x.scrollIntoView({block:'start',behavior:'smooth'})}break}
+    case'fdkopen':{fClose();const x=$('#fdkd');if(x){x.open=true;x.scrollIntoView&&x.scrollIntoView({block:'start',behavior:'smooth'})}break}
     case'fdcalc':{fCalcRead();const C=cfg.nut.cl,kg=C.kg||fdR(+cfg.bw||0);
       const r=fCalc(C,kg);saveC();if(!r){$('#fdcmsg').textContent='Bitte Alter, Größe und Gewicht eintragen.';break}['k','p','c','f'].forEach(q=>{$('#fdz'+q).value=String(r[q])});$('#fdcmsg').textContent='Vorschlag eingetragen. Prüfen und oben „Speichern“ tippen.';break}
     case'fdzed':fGoalEd=true;fGoalUI();break;
@@ -3622,15 +3683,17 @@ $('#e').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
     case'fdakx':try{localStorage.removeItem('ktr_ak')}catch(x){}fKiUI();break}
 });
 $('#e').addEventListener('input',e=>{const t=e.target;if(!t)return;
-  if(['fdg','fdk','fdp','fdc','fdfa','fdn'].includes(t.id)){fSumX();return}
+  if(['fdg','fdk','fdp','fdc','fdfa','fdn','fdps'].includes(t.id)){fSumX();return}
   if(t.dataset.fdkg!=null&&fKi&&fKi.res){const x=fKi.res[+t.dataset.fdkg];if(x){x.g=Math.max(0,fdR(num(t.value)));fKiTot()}return}
+  if(t.dataset.fdkv&&fKi&&fKi.res){const[i,q]=t.dataset.fdkv.split(':'),x=fKi.res[+i];if(x){const m=x.g0>0?x.g/x.g0:1;x.k0*=m;x.p0*=m;x.c0*=m;x.f0*=m;x.g0=x.g;x[q+'0']=Math.max(0,num(t.value));fKiTot()}return}
+  if(t.id==='fdkpf'&&fKi){const v=num(t.value);if(v>0){fKi.pf=Math.min(20,v);fKiTot()}return}
   if(['fdca','fdcm','fdckg','fdcpp','fdcfp'].includes(t.id)){fCalcRead();saveC();return}
 });
 $('#e').addEventListener('change',e=>{const t=e.target;if(!t)return;
   if(t.id==='fdcact'){fCalcRead();saveC();return}
   if(t.id==='fdcf'&&t.files&&t.files[0]){fScanFile(t.files[0]);t.value=''}
   if(t.id==='fdkf'&&t.files&&t.files[0]&&fKi){const f=t.files[0];t.value='';fKi.file=f;fKi.prep=null;fKi.err='';fKi.nokey=0;fPrep(f).then(p=>{if(fKi&&fKi.file===f){fKi.prep=p;fKi.url=p.url;fForm()}}).catch(()=>{if(fKi){fKi.err='Das Foto konnte nicht geöffnet werden.';fForm()}})}});
-$('#e').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='fdcode'){e.preventDefault();fLookup(e.target.value)}});
+$('#e').addEventListener('keydown',e=>{if(e.key==='Escape'&&fMode){fClose();return}if(e.key==='Enter'&&e.target&&e.target.id==='fdcode'){e.preventDefault();fLookup(e.target.value)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&fCam){fCamStop();const s=$('#fdcs');if(s)s.textContent='Kamera pausiert.';const w=$('#fdcw');if(w)w.hidden=true}});
 $('#fEss').addEventListener('change',()=>{cfg.fEss=$('#fEss').checked;saveC();render()});
 fSample().then(()=>{if(fSmp&&curTab==='e')fKiUI()});
