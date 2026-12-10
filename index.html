@@ -806,7 +806,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 156</p>
+ <p class="ver" id="ver">Version 157</p>
 </section>
 </main>
 
@@ -3335,12 +3335,14 @@ function fPer(v,k){if(v==='w'){const dw=(dOf(k).getDay()+6)%7,a=addD(k,-dw),b=ad
   if(v==='m'){const a=k.slice(0,8)+'01',D=new Date(+k.slice(0,4),+k.slice(5,7),0).getDate(),b=k.slice(0,8)+pad(D);return{a,b,lbl:FMON[+k.slice(5,7)-1]+' '+k.slice(0,4)}}
   return{a:k,b:k,lbl:fDayTxt(k)}}
 // Tagesansicht: Kalorienring + Makros
-function fDayHead(k){const T=fTot(k),G=cfg.nut.g,hasG=G.k>0,rest=G.k-T.k,ov=(v,g)=>g>0&&v>g*1.03,pc=(v,g)=>g>0?Math.min(100,v/g*100):0;
+function fDayHead(k){$('#fds').innerHTML=fHead2(fTot(k),cfg.nut.g,'')}
+// Kalorienring + Makros für Summe T gegen Ziel G (Tag oder Ziel × Tage im Zeitraum)
+function fHead2(T,G,sub){const hasG=G.k>0,rest=G.k-T.k,ov=(v,g)=>g>0&&v>g*1.03,pc=(v,g)=>g>0?Math.min(100,v/g*100):0;
   const C=2*Math.PI*52,fr=hasG?Math.min(1,T.k/G.k):0;
   const ring='<div class="fdring'+(ov(T.k,G.k)?' ov':'')+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" stroke-dasharray="'+(C*fr).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div><b>'+(hasG?fdN(Math.abs(rest)):fdN(T.k))+'</b><span>'+(hasG?(rest>=0?'kcal übrig':'kcal drüber'):'kcal')+'</span></div></div>';
   const mac=(l,v,g,cl)=>'<div class="fdm"><div class="fdml"><span>'+l+'</span><b>'+fdN(v)+(g>0?'<small> / '+fdN(g)+' g</small>':'<small> g</small>')+'</b></div><div class="fdbar sm '+cl+(ov(v,g)?' ov':'')+'"><i style="width:'+pc(v,g)+'%"></i></div></div>';
-  $('#fds').innerHTML='<div class="fdtop">'+ring+'<div class="fdms">'+mac('Eiweiß',T.p,G.p,'p')+mac('Kohlenhydrate',T.c,G.c,'c')+mac('Fett',T.f,G.f,'f')+'</div></div>'
-    +'<p class="fdeat">'+(hasG?fdN(T.k)+' von '+fdN(G.k)+' kcal gegessen':'<span class="xi">Noch kein Tagesziel. </span><button type="button" class="fdlink" data-fdgo="1">Tagesziel festlegen</button>')+'</p>'}
+  return'<div class="fdtop">'+ring+'<div class="fdms">'+mac('Eiweiß',T.p,G.p,'p')+mac('Kohlenhydrate',T.c,G.c,'c')+mac('Fett',T.f,G.f,'f')+'</div></div>'
+    +'<p class="fdeat">'+(hasG?fdN(T.k)+' von '+fdN(G.k)+' kcal gegessen'+(sub?'<br>'+sub:''):'<span class="xi">Noch kein Tagesziel. </span><button type="button" class="fdlink" data-fdgo="1">Tagesziel festlegen</button>')+'</p>'}
 // Woche / Monat: große Zusammenfassung
 function fSumView(R0){const t=today(),G=cfg.nut.g,D=[];for(let x=R0.a;x<=R0.b;x=addD(x,1))D.push(x);
   const V=D.map(x=>({k:x,T:fTot(x),tr:fHasTr(x),fut:x>t})),L=V.filter(v=>v.T.k>0),av=f=>L.length?sum(L.map(f))/L.length:0;
@@ -3352,11 +3354,14 @@ function fSumView(R0){const t=today(),G=cfg.nut.g,D=[];for(let x=R0.a;x<=R0.b;x=
     +(G.k>0?'<s style="bottom:calc(26px + '+(G.k/mx*56).toFixed(1)+'px)"></s>':'')+'</div>';
   const tk=(v,l,sub)=>'<div><b>'+v+'</b><span>'+l+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>';
   const kc=Ap*4+Ac*4+Af*9,pp=x=>kc>0?Math.round(x/kc*100):0;
-  $('#fds').innerHTML=!L.length?'<p class="mut" style="text-align:center;margin:18px 0 8px">Keine Einträge in diesem Zeitraum.</p>'+bars
-    :'<div class="tst fdst">'+tk(fdN(Ak),'Ø kcal pro Tag',G.k>0?'Ziel '+fdN(G.k):'')+tk(fdN(Ap)+' g','Ø Eiweiß',G.p>0?'Ziel '+fdN(G.p)+' g':'')+tk(L.length+' / '+past,'Tage erfasst','')
+  const nD=V.length,TT={k:0,p:0,c:0,f:0};V.forEach(v=>{TT.k+=v.T.k;TT.p+=v.T.p;TT.c+=v.T.c;TT.f+=v.T.f});
+  const GG={k:G.k*nD,p:G.p*nD,c:G.c*nD,f:G.f*nD},left=V.filter(v=>v.k>=t).length,rest=GG.k-TT.k;
+  const sub='Ziel für '+nD+' Tage'+(G.k>0&&left>0&&left<nD+1&&R0.b>=t&&rest>0?' · noch '+left+' '+(left===1?'Tag':'Tage')+', Ø '+fdN(rest/left)+' kcal pro Tag':'');
+  $('#fds').innerHTML=fHead2(TT,GG,sub)+(!L.length?'<p class="mut" style="text-align:center;margin:14px 0 0">Keine Einträge in diesem Zeitraum.</p>'+bars
+    :'<div class="tst fdst" style="margin-top:14px">'+tk(fdN(Ak),'Ø kcal pro Tag',G.k>0?'Ziel '+fdN(G.k):'')+tk(fdN(Ap)+' g','Ø Eiweiß',G.p>0?'Ziel '+fdN(G.p)+' g':'')+tk(L.length+' / '+past,'Tage erfasst','')
       +tk(fdN(Ac)+' g','Ø KH',G.c>0?'Ziel '+fdN(G.c)+' g':'')+tk(fdN(Af)+' g','Ø Fett',G.f>0?'Ziel '+fdN(G.f)+' g':'')+(inG!=null?tk(inG+' '+(inG===1?'Tag':'Tage'),'im Ziel','± 10 %'):tk(fdN(sum(L.map(v=>v.T.k))),'kcal gesamt',''))+'</div>'
       +bars
-      +'<div class="fdsplit"><i class="p" style="width:'+pp(Ap*4)+'%"></i><i class="c" style="width:'+pp(Ac*4)+'%"></i><i class="f" style="width:'+pp(Af*9)+'%"></i></div><p class="mut sm fdlg" style="margin:6px 0 0"><span><i class="p"></i>Eiweiß '+pp(Ap*4)+' %</span><span><i class="c"></i>KH '+pp(Ac*4)+' %</span><span><i class="f"></i>Fett '+pp(Af*9)+' %</span></p>'
+      +'<div class="fdsplit"><i class="p" style="width:'+pp(Ap*4)+'%"></i><i class="c" style="width:'+pp(Ac*4)+'%"></i><i class="f" style="width:'+pp(Af*9)+'%"></i></div><p class="mut sm fdlg" style="margin:6px 0 0"><span><i class="p"></i>Eiweiß '+pp(Ap*4)+' %</span><span><i class="c"></i>KH '+pp(Ac*4)+' %</span><span><i class="f"></i>Fett '+pp(Af*9)+' %</span></p>')
       +(TR.length&&RU.length?'<p class="sm" style="margin:8px 0 0">Trainingstage Ø <b>'+fdN(avT(TR))+'</b> kcal · Ruhetage Ø <b>'+fdN(avT(RU))+'</b> kcal</p>':'');
   const ne=k=>{const n=((food[k]||{}).m||[]).length;return n+(n===1?' Eintrag':' Einträge')};
   $('#fdsum').innerHTML=L.length?'<details class="card dsec fddl"'+(wk?' open':'')+'><summary><b>Alle Tage</b><span class="mut sm">'+L.length+' erfasst</span>'+'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>'+L.slice().reverse().map(v=>'<button type="button" class="fdi" data-fdw="'+v.k+'"><span><b>'+fDayTxt(v.k)+(v.tr?' <em class="fdtr">Training</em>':'')+'</b><small>'+ne(v.k)+' · E '+fdN(v.T.p)+' · K '+fdN(v.T.c)+' · F '+fdN(v.T.f)+'</small></span><b class="fdik'+(G.k>0&&v.T.k>G.k*1.1?' ov':'')+'">'+fdN(v.T.k)+'<small>kcal</small></b></button>').join('')+'</details>':''}
