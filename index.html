@@ -223,7 +223,7 @@ body.srt-body,body.srt-body *{-webkit-user-select:none;user-select:none;-webkit-
 #rts:disabled{opacity:.45}.pdrop[hidden]{display:none!important}#mgdM,#mgdO{margin-top:10px}#mainc,#ownc{margin-top:10px}
 .xrow{display:flex;align-items:center;gap:10px;padding:11px 2px!important}.xrow>span{flex:1;min-width:0}.bwx{gap:6px}.bwx .bwv{width:64px;text-align:center;padding:8px 4px}.bwx .bwu{width:64px;padding:8px 4px}
 .sug .sg{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:10px 4px;margin:0;font:inherit;font-size:15px;color:var(--mut)}.sug .sg .sgt{color:var(--fg)}
-.msh{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;font-size:inherit;color:var(--fg);cursor:pointer;text-align:left}.msh svg{color:var(--mut);transition:transform .15s}.msh.on svg{transform:rotate(180deg)}
+
 .msc{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 0}
 .gpw{position:relative}.tfck{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}.tfck label{display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 11px 5px 9px;border-radius:999px;background:var(--bg);font-size:12.5px;font-weight:500;color:var(--mut);cursor:pointer;transition:color .15s,background .15s}.tfck label small{opacity:.7;font-weight:400}
 .tfck input{-webkit-appearance:none;appearance:none;width:10px;height:10px;min-width:0;min-height:0;padding:0;box-sizing:border-box;margin:0;border-radius:50%;border:2px solid var(--c);background:transparent;flex:0 0 10px;transition:background .15s}.tfck input:checked{background:var(--c)}.tfck label:has(input:checked){color:var(--fg)}
@@ -420,9 +420,9 @@ section#t::before{content:'Training'}section#k::before{content:'Kalender'}sectio
 #maddw.isfs .rlrw{display:none!important}
 /* Nichts darf die Seite breiter machen (seitliches Wischen) */
 html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
-.g,.zg,.ymg,.wgd{grid-template-columns:repeat(7,minmax(0,1fr))}.yrv,.zhd,.wrg,.hz-mx,.hz-fins{grid-template-columns:repeat(3,minmax(0,1fr))}.wtg,.kpi,.gzf,.hz-eff{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:620px){.yrv{grid-template-columns:repeat(4,minmax(0,1fr))}.wtg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.g>*,.zg>*,.ymg>*,.wgd>*,.yrv>*,.kpi>*,.wtg>*{min-width:0}.pill{overflow:hidden;text-overflow:clip}
+.g,.zg,.ymg,.wgd{grid-template-columns:repeat(7,minmax(0,1fr))}.yrv,.zhd,.hz-mx,.hz-fins{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi,.gzf,.hz-eff{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:620px){.yrv{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.g>*,.zg>*,.ymg>*,.wgd>*,.yrv>*,.kpi>*{min-width:0}.pill{overflow:hidden;text-overflow:clip}
 .etag{font-size:12px;font-weight:600;color:var(--mut);background:var(--fill);border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap}
 .ssd{min-width:28px;min-height:0;margin:0 6px 0 0;padding:3px 6px;border:0;border-radius:8px;background:rgba(var(--accR),.14);color:var(--acc);font-weight:700;font-size:13px}
 #eaxw .eaxb{display:flex;gap:8px;margin-top:10px}#eaxw .eaxb>button{flex:1}
@@ -442,11 +442,11 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 @keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(var(--accR),0)}50%{box-shadow:0 0 0 5px rgba(var(--accR),.5)}}.flash{animation:fl .5s ease 3}
 .ivgw{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.ivgr{display:flex;align-items:center;gap:10px}.ivgr label{flex:1;margin:0;font-weight:600}.ivgr select{flex:0 0 150px;min-width:0;margin:0}.ivgr input{flex:0 0 150px;margin:0;text-align:center}#irnw.ivgoff{display:none}
 #e .fdadd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}#e .fdadd .btn{margin:0;padding:12px 4px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fdsum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 8px}.fdkc{font-size:30px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.fdr{font-weight:650;color:var(--ok);white-space:nowrap}
-.fdbar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.fdbar i{display:block;height:100%;background:var(--acc);border-radius:6px}.fdbar.sm{height:6px;margin-top:5px}.fdbar.p i{background:var(--acc)}.fdbar.c i{background:var(--acc);opacity:.6}.fdbar.f i{background:var(--acc);opacity:.34}.fdbar.ov i{background:var(--fg);opacity:1}
+.fdsum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 8px}
+
 .fdms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.fdm{min-width:0}.fdm span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fdm b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.fdm small{font-weight:400;color:var(--mut);font-size:12px}
-.fdwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.fdwk button{border:0;background:none;color:var(--mut);font:inherit;font-size:11px;padding:4px 0 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:9px}.fdwk button.on{color:var(--fg);font-weight:700;background:var(--bg)}
-.fdwb{position:relative;width:56%;height:56px;display:flex;align-items:flex-end}.fdwb i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 2px 2px;min-height:2px;opacity:.85}.fdwb i.ov{background:var(--fg);opacity:1}.fdwb s{position:absolute;left:-18%;right:-18%;border-top:1.5px dashed var(--mut);height:0;text-decoration:none}.fdwk em{font-style:normal;font-size:8px;color:var(--acc);height:9px;line-height:9px}
+
+.fdwb{position:relative;width:56%;height:56px;display:flex;align-items:flex-end}.fdwb i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 2px 2px;min-height:2px;opacity:.85}.fdwb i.ov{background:var(--fg);opacity:1}.fdwb s{position:absolute;left:-18%;right:-18%;border-top:1.5px dashed var(--mut);height:0;text-decoration:none}
 .fdmeal{padding:10px 14px}.fdmh{display:flex;justify-content:space-between;gap:8px;margin:0 0 2px}.fdi{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;border-top:1px solid var(--bd);background:none;color:var(--fg);font:inherit;padding:8px 0}.fdmh+.fdi{border-top:0}.fdi>span{min-width:0}.fdi>span>b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fdi small{display:block;font-size:12px}.fdi>b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .fdin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fdin.f3{grid-template-columns:repeat(3,minmax(0,1fr))}.fdin.f2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.fdin input{min-width:0}.fdin label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fdrow{display:flex;gap:6px}.fdrow input{flex:1;min-width:0}.fdsub{display:block;margin:14px 0 6px}
@@ -458,7 +458,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 .fdhero{padding-bottom:14px}.fdnav{gap:8px;margin-bottom:12px}.fdnav b{flex:1;text-align:center;font-size:16px}#fdhd .fdtd{width:auto;height:32px;border:1px solid var(--bd);background:var(--bg);color:var(--acc);border-radius:20px;padding:0 12px;font:inherit;font-size:13px;font-weight:650}
 .fdtop{display:flex;align-items:center;gap:16px}.fdring{position:relative;width:118px;height:118px;flex:none}.fdring svg{width:100%;height:100%;transform:rotate(-90deg)}.fdring circle{fill:none;stroke-width:11}.fdring .bg{stroke:var(--bd)}.fdring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dasharray .4s}.fdring.ov .fg{stroke:var(--fg)}
 .fdring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.fdring b{font-size:24px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.fdring span{font-size:12px;color:var(--mut)}
-.fdtop .fdms{flex:1;display:flex;flex-direction:column;gap:10px;margin:0;min-width:0}.fdml{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.fdml span{font-size:13px;color:var(--mut)}.fdml b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fdtop .fdms{flex:1;display:flex;flex-direction:column;gap:10px;margin:0;min-width:0}
 .fdeat{margin:12px 0 0;font-size:13px;color:var(--mut);text-align:center}.fdlink{border:0;background:none;color:var(--acc);font:inherit;font-weight:650;padding:0;text-decoration:underline}
 #e .fdadd .btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 10px}#e .fdadd svg{width:22px;height:22px}#e .fdpri{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .fdsh{margin:18px 4px 8px}
@@ -467,7 +467,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 .fdmt{margin:0 0 6px;font-size:13px;color:var(--mut)}.fdmeal .fde{border-top:1px solid var(--bd)}.fdmeal .fdi{padding:10px 0;border-top:0}
 .fdpt{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;font-weight:600;padding:0 0 10px;margin-top:-4px}.fdpt svg{transition:transform .2s}.fdpt.on svg{transform:rotate(180deg)}
 .fdparts{margin:0 0 10px;padding:2px 0 2px 12px;border-left:2px solid var(--bd)}.fdparts div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}.fdparts div span:last-child{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
-.fdktot{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg)}
+
 .fdov{position:fixed;inset:0;background:rgba(15,18,22,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center}.fdov[hidden]{display:none}
 .fdsheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));animation:fdup .22s ease;box-sizing:border-box}
 @keyframes fdup{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}html.fdlock,html.fdlock body{overflow:hidden}
@@ -492,7 +492,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 #fds .fdms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 #fds .fdm{display:flex;align-items:center;gap:8px;padding:10px 8px;border-radius:14px;background:var(--bg);min-width:0}#fds .fdm svg{width:38px;height:38px;flex:none;transform:rotate(-90deg)}#fds .fdm circle{fill:none;stroke-width:14}#fds .fdm .bg{stroke:var(--bd)}#fds .fdm .fg{stroke:var(--acc);stroke-linecap:round}#fds .fdm.c .fg{opacity:.62}#fds .fdm.f .fg{opacity:.36}#fds .fdm.ov .fg{stroke:var(--fg);opacity:1}
 #fds .fdm>div{min-width:0;display:flex;flex-direction:column}#fds .fdm span{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fds .fdm b{font-size:14px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}#fds .fdm small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
-.fdav{width:34px;height:34px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:14px;color:var(--acc);background:var(--bg);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+
 .fdmeal .fdi{justify-content:flex-start}.fdmeal .fdi>span{flex:1}.fdmeal .fdpt,.fdmeal .fdparts{margin-left:0}
 .fdmk{font-size:12.5px;font-weight:650;padding:3px 9px;border-radius:20px;background:var(--bg)}.fdmeal.empty .fdmk{display:none}
 #e .fdadd .btn{border-radius:16px}.fdhero .seg{border-radius:12px}
@@ -506,12 +506,12 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 .fdmtg b{flex:0 1 auto!important}.fdmn{flex:1;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fdmch{display:flex;color:var(--mut);transition:transform .15s}.fdmeal.open .fdmch{transform:rotate(180deg)}
 .fdmeals .fdmeal,.fdmeals .fdmeal.empty{padding:4px 0}.fdmeals .fdmh{padding:0}.fdmeals .fdmeal.open{padding-bottom:6px}
 .fdcinfo{margin-top:12px;border-radius:14px;background:var(--bg);padding:6px 12px}.fdcr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}.fdcr:first-child{border-top:0}.fdcr span{display:flex;flex-direction:column;font-size:14px}.fdcr small{font-size:11.5px;color:var(--mut)}.fdcr b{white-space:nowrap;font-variant-numeric:tabular-nums}.fdcr.b b{color:var(--acc);font-size:16px}
-.fdamt{display:flex;gap:6px;align-items:stretch}.fdamt input{flex:1;min-width:0}.fdamt .seg{flex:none;margin:0;width:auto}.fdamt .seg button{padding:0 10px;white-space:nowrap}
+
 .fdps{display:flex;align-items:center;gap:8px;margin-top:8px}.fdps label{margin:0;white-space:nowrap;font-size:13px;color:var(--mut)}.fdps input{width:90px;flex:none}.fdps span{color:var(--mut);font-size:13px}
 .fdkv{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fdkv label{margin:0;display:flex;flex-direction:column;gap:2px}.fdkv input{margin:0;min-width:0;height:36px;padding:0 8px;font-size:14px}.fdkv span{font-size:11px;color:var(--mut);text-align:center}
 .fdpf{display:flex;align-items:center;gap:8px;margin-top:10px}.fdpf span{flex:1;font-weight:600}.fdpf input{width:64px;text-align:center;margin:0}.fdpf .fdkx{width:40px;font-size:18px}.fdpfh{margin:0 0 4px;font-size:12px;color:var(--mut)}
 .fdi small{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:2px;color:var(--mut);font-size:12px}.fdi small em{font-style:normal}.fdi small u{text-decoration:none;font-size:10.5px;font-weight:650;padding:1px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--bd)}
-.fdmc{display:inline-flex;gap:3px;align-items:center;font-variant-numeric:tabular-nums}.fdmc i{font-style:normal;font-size:10px;font-weight:700;width:14px;height:14px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;margin-left:4px}.fdmc i:first-child{margin-left:0}.fdmc i.p{background:#16a34a}.fdmc i.c{background:#d97706}.fdmc i.f{background:#2563eb}
+
 .fdik{display:flex;flex-direction:column;align-items:flex-end;font-size:16px;line-height:1.1}.fdik small{font-size:11px;font-weight:400;color:var(--mut);display:block;margin:0}
 .fdst{grid-template-columns:repeat(3,minmax(0,1fr))}#fdgvt .fdst{grid-template-columns:repeat(4,minmax(0,1fr))}.fdst>div{background:var(--bg)}
 .fdch{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 4px}.fdch.mo{grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}.fdch button{border:0;background:none;color:var(--mut);font:inherit;font-size:11px;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
@@ -538,6 +538,11 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 #fds .fdmb span{font-size:12.5px;color:var(--mut)}#fds .fdmb b{font-size:14px}#fds .fdmb small{display:inline;font-size:11.5px;font-weight:400;color:var(--mut)}
 .fdbr{display:block;height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin-top:4px}.fdbr>i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .4s}
 .fdmb.c .fdbr>i{opacity:.62}.fdmb.f .fdbr>i{opacity:.36}.fdmb.ov .fdbr>i{background:var(--fg);opacity:1}.fdmb.ov b{color:var(--fg)}
+.prol{margin:0 0 10px}.prol p{margin:4px 0;padding-left:22px;position:relative;font-size:14px}.prol p:before{content:'✓';position:absolute;left:2px;font-weight:700;color:var(--acc)}
+.probuy{display:grid;grid-template-columns:1fr 1fr;gap:8px}.probuy .btn{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px}.probuy .btn b{font-size:15px}.probuy .btn span{font-size:12px;opacity:.85;text-align:center}
+.probuy .btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.prorow{display:flex;gap:8px;align-items:center;margin:10px 0 0}.prorow .btn{flex:1;margin:0}
+#proL a{color:var(--fg);text-decoration:underline}.remwd{margin:0 0 8px}.remwd button{padding-left:0;padding-right:0;min-width:0}
 </style>
 </head>
 <body>
@@ -679,7 +684,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
  <details class="dsec" id="fdkd"><summary><b>KI und Scanner</b><span class="mut sm" id="fdkis"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <label style="margin-top:0">KI-Modell</label><div class="seg"><button type="button" data-fdmo="s">Sonnet · genauer</button><button type="button" data-fdmo="h">Haiku · günstiger</button></div>
   <p class="sm" id="fdclx" hidden style="margin:0 0 8px">Hier in Claude läuft die Foto-Erkennung über dein Claude-Konto, ohne Schlüssel.</p>
-  <label for="fdak">Anthropic API-Schlüssel</label><input id="fdak" type="password" autocomplete="off" placeholder="sk-ant-…"><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" type="button" id="fdaksv" style="margin:0;flex:1">Speichern</button><button class="btn" type="button" id="fdakx" style="margin:0" hidden>Entfernen</button></div><p class="mut sm" id="fdaks" style="margin:6px 0 0"></p>
+  <div id="fdpro" hidden><p class="sm" id="fdprot" style="margin:0 0 8px"></p><div class="seg" id="fdkisrc" style="margin:0 0 8px"><button type="button" data-kisrc="pro">Über Pro</button><button type="button" data-kisrc="own">Eigener Schlüssel</button></div></div><label for="fdak">Anthropic API-Schlüssel</label><input id="fdak" type="password" autocomplete="off" placeholder="sk-ant-…"><div style="display:flex;gap:6px;margin-top:8px"><button class="btn" type="button" id="fdaksv" style="margin:0;flex:1">Speichern</button><button class="btn" type="button" id="fdakx" style="margin:0" hidden>Entfernen</button></div><p class="mut sm" id="fdaks" style="margin:6px 0 0"></p>
   <p class="mut sm hint" style="margin:8px 0 0">Schlüssel bekommst du auf console.anthropic.com: Guthaben aufladen, unter „API Keys“ erstellen, hier einfügen. Ein Foto kostet etwa 1 Cent (Sonnet) bzw. unter 0,5 Cent (Haiku). Der Schlüssel bleibt nur auf diesem Gerät und ist nicht im Backup. Das Foto geht zur Auswertung an Anthropic, gespeichert werden nur die Zahlen. Ohne Internet merkt sich die App das Foto und wertet es aus, sobald du online bist.</p>
   <p class="mut sm hint" style="margin:8px 0 0">Barcodes: kostenlose Datenbank Open Food Facts. Unbekannte Produkte merkt sich die App, sobald du die Werte einmal einträgst.</p>
  </details>
@@ -744,6 +749,17 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 </section>
 
 <section id="d">
+ <details class="dsec dgrp" id="dgP"><summary><b>Pro</b><span class="mut sm" id="proS">KI-Scan &amp; Cloud-Backup</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="card" id="proC">
+ <p class="sm" style="margin:0 0 6px"><b>Pro</b> schaltet zwei Dinge frei, die einen Server brauchen:</p>
+ <div class="prol"><p><b>KI-Scan</b> beim Essen, ohne eigenen Schlüssel</p><p><b>Cloud-Backup</b>, täglich und mit deinem Passwort verschlüsselt</p></div>
+ <div id="proBuy" class="probuy"><button class="btn" id="proM" type="button"></button><button class="btn pri" id="proY" type="button"></button></div>
+ <p class="mut sm" id="proSt" style="margin:8px 0 0"></p>
+ <div class="prorow" id="proRw"><button class="btn" id="proR" type="button">Käufe wiederherstellen</button><button class="btn" id="proMg" type="button" hidden>Abo verwalten</button></div>
+ <p class="mut sm hint" style="margin:10px 0 0">Lieber alles selbst in der Hand? Das bleibt kostenlos: eigenen API-Schlüssel unter Essen › KI und Scanner eintragen und Backups als Datei speichern (Darstellung und Backup).</p>
+ <p class="sm" id="proL" style="margin:8px 0 0"></p>
+</div>
+</details>
  <details class="dsec dgrp" id="dgD"><summary><b>Profil und Rechner</b><span class="mut sm">Ziele, Gewicht, Übungen &amp; Rechner</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
 <details class="card dsec" id="wgsec"><summary><b>Wochenziele</b><span class="mut sm" id="dsG"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="mut sm hint" style="margin:0 0 8px">Die Ringe zeigen deinen Stand dieser Woche (Mo–So). Die Serie zählt Wochen in Folge mit allen Zielen. Leer = aus. Farbkreis = Ringfarbe.</p><div class="gzr"><input type="color" id="gc_n" aria-label="Farbe Trainings"><b>Trainings</b><input id="gv_n" inputmode="numeric" placeholder="aus" aria-label="Ziel Trainings"><span class="mut sm gzt">Anzahl, alle Arten</span></div><div class="gzr"><input type="color" id="gc_mk" aria-label="Farbe Kraft"><b>Kraft</b><input id="gv_mk" inputmode="numeric" placeholder="aus" aria-label="Ziel Kraft"><div class="seg gzu"><button data-gu="mk:m">Min.</button><button data-gu="mk:n">Anzahl</button></div></div><div class="gzr"><input type="color" id="gc_mm" aria-label="Farbe Mobility"><b>Mobility</b><input id="gv_mm" inputmode="numeric" placeholder="aus" aria-label="Ziel Mobility"><div class="seg gzu"><button data-gu="mm:m">Min.</button><button data-gu="mm:n">Anzahl</button></div></div><div class="gzr"><input type="color" id="gc_ms" aria-label="Farbe Sonstiges"><b>Sonstiges</b><input id="gv_ms" inputmode="numeric" placeholder="aus" aria-label="Ziel Sonstiges"><div class="seg gzu"><button data-gu="ms:m">Min.</button><button data-gu="ms:n">Anzahl</button></div></div><div class="gzr"><input type="color" id="gc_km" aria-label="Farbe Laufen"><b>Laufen</b><input id="gv_km" inputmode="decimal" placeholder="aus" aria-label="Ziel Laufen"><span class="mut sm gzt">km</span></div><p id="gfree" class="mut sm" style="margin:10px 0 0" hidden>✓ In dieser Woche zählt noch kein Training: Deine Änderungen gelten sofort.</p><div id="gpend" class="gpend" hidden><span id="gpt"></span><button class="btn" id="gpx">Änderung verwerfen</button></div><p class="mut sm hint" style="margin:8px 0 0">Neue Ziele gelten ab nächstem Montag, damit die Serie fair bleibt. Ohne Ziel oder als neuer Nutzer gelten sie sofort. „Trainings“ zählt jedes Training, Läufe zählen nur bei den Kilometern.</p><button class="btn" id="gcr" style="margin-top:10px">Standardfarben</button></details>
 <details class="card dsec"><summary><b>Körpergewicht</b><span class="mut sm" id="dsB"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><label for="bw" style="margin-top:0">Körpergewicht (kg)</label><input id="bw" inputmode="decimal" placeholder="z. B. 82"><label for="bwd">Datum</label><input type="date" id="bwd"><button class="btn" id="bwsave" style="width:100%;margin:10px 0 0">Gewicht speichern</button><p id="bwmsg" class="mut sm" style="margin:6px 0 0"></p><p class="mut sm hint" style="margin:4px 0 0">Jeder Eintrag landet im Verlauf. Im Tab „Daten“ › Verlauf findest du ihn unter „Körpergewicht“.</p><div id="bwlist" style="margin-top:6px"></div>
@@ -827,6 +843,22 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
    <p class="abw"><b>Wichtig:</b> Deine Daten liegen nur auf deinem Gerät, nach dem ersten Laden geht alles offline. Nach 14 Tagen ohne Backup erinnert dich die App. iPad: Safari → Teilen → <b>Zum Home-Bildschirm</b>.</p>
   </div>
  </details>
+ <details class="card dsec" id="remD"><summary><b>Erinnerungen</b><span class="mut sm">Mitteilungen</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div id="remw">
+  <p class="sm" id="remWeb" style="margin:0">Erinnerungen und Töne bei gesperrtem Display gibt es in der App aus dem App Store oder von Google Play.</p>
+  <div id="remNat" hidden>
+   <p class="sm" id="remP" hidden style="margin:0 0 8px">Mitteilungen sind nicht erlaubt. <button class="btn" type="button" id="remPB" style="margin:6px 0 0;width:100%">Mitteilungen erlauben</button></p>
+   <label class="tgl" style="margin-top:0"><span><b>Ans Training erinnern</b><small>Eine Mitteilung zur gewählten Uhrzeit.</small></span><input type="checkbox" id="remOn"></label>
+   <div id="remT">
+    <div class="seg" style="margin:0 0 8px"><button type="button" data-remm="pl">An geplanten Tagen</button><button type="button" data-remm="wd">Feste Wochentage</button></div>
+    <div class="seg remwd" id="remWd"><button type="button" data-remw="2">Mo</button><button type="button" data-remw="3">Di</button><button type="button" data-remw="4">Mi</button><button type="button" data-remw="5">Do</button><button type="button" data-remw="6">Fr</button><button type="button" data-remw="7">Sa</button><button type="button" data-remw="1">So</button></div>
+    <div class="prorow"><span class="sm" style="flex:1">Uhrzeit</span><input type="time" id="remH" style="width:120px;margin:0"></div>
+   </div>
+   <div id="remEw"><label class="tgl"><span><b>Ans Essen erinnern</b><small>Täglich, damit keine Mahlzeit fehlt.</small></span><input type="checkbox" id="remEon"></label>
+    <div class="prorow"><span class="sm" style="flex:1">Uhrzeit</span><input type="time" id="remEH" style="width:120px;margin:0"></div></div>
+   <p class="mut sm hint" style="margin:8px 0 0">Pausen- und Intervalltöne kommen auch bei gesperrtem Display als Mitteilung, Musik läuft dabei weiter.</p>
+  </div></div>
+ </details>
 </details>
 
  <details class="dsec dgrp" id="dgE"><summary><b>Darstellung und Backup</b><span class="mut sm">Aussehen, Export &amp; mehr</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -837,6 +869,20 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
   <button class="btn" id="ej">Backup (JSON)</button><button class="btn" id="ec2">Export (CSV)</button>
   <label style="margin-top:6px">Backup oder geteilte Trainings einlesen</label><input type="file" id="imp" accept=".json,application/json">
   <p id="msg" class="mut"></p>
+ </details>
+ <details class="card dsec" id="cbD"><summary><b>Cloud-Backup</b><span class="mut sm" id="cbS"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div id="cbOff"><p class="sm" id="cbOffT" style="margin:0"></p></div>
+  <div id="cbOn" hidden>
+   <label for="cbPw" style="margin-top:0">Backup-Passwort</label>
+   <div class="prorow" style="margin:0"><input id="cbPw" type="password" autocomplete="new-password" placeholder="mind. 8 Zeichen" style="flex:1;margin:0"><button class="btn" id="cbPwB" type="button" style="margin:0">Speichern</button></div>
+   <p class="mut sm" id="cbPwS2" style="margin:6px 0 0"></p>
+   <p class="mut sm hint" style="margin:4px 0 0">Verschlüsselt wird schon auf deinem Gerät. Ohne dein Passwort kann niemand das Backup lesen, auch wir nicht. Vergisst du es, ist das Backup nicht mehr zu öffnen.</p>
+   <label class="tgl"><span><b>Automatisch sichern</b><small>Einmal am Tag, wenn du die App öffnest oder verlässt.</small></span><input type="checkbox" id="cbAuto"></label>
+   <div class="prorow"><button class="btn" id="cbUp" type="button">Jetzt sichern</button><button class="btn" id="cbDn" type="button">Wiederherstellen</button></div>
+   <p class="mut sm xi" style="margin:4px 0 0">Wiederherstellen ergänzt die Daten auf diesem Gerät (nichts wird gelöscht). Auf einem neuen Gerät: Pro über „Käufe wiederherstellen“ holen, Passwort eingeben, Wiederherstellen.</p>
+   <p class="sm" id="cbM" style="margin:8px 0 0"></p>
+   <button class="btn" id="cbDel" type="button" style="width:100%;margin:10px 0 0">Cloud-Backup löschen</button>
+  </div>
  </details>
  <details class="card dsec"><summary><b>Löschen</b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <label for="dwhat" style="margin-top:0">Was möchtest du löschen?</label>
@@ -850,7 +896,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 165</p>
+ <p class="ver" id="ver">Version 168</p>
 </section>
 </main>
 
@@ -992,6 +1038,7 @@ function wavURL(n,len,f){
 }
 // Beim ersten Antippen werden alle Audio-Elemente einmal "freigeschaltet" (stumm angespielt), danach dürfen sie auch aus Timern heraus spielen
 function unlock(){
+  if(typeof NAT!=='undefined'&&NAT&&NP('Beeper'))return;
   try{
     if(!AUD.length)for(let i=0;i<4;i++){const a=new Audio();a.preload='auto';AUD.push(a)}
     AUD.forEach(a=>{if(a._u)return;a.src=wavURL(1,.1,0);const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a._u=true}).catch(()=>{})});
@@ -999,12 +1046,14 @@ function unlock(){
 }
 document.addEventListener('click',unlock,true);document.addEventListener('touchstart',unlock,true);
 function beep(n=1,len=.18,f=880){
+  if(typeof NAT!=='undefined'&&NAT){hap(n>=3?'warn':n===2?'heavy':'medium');if(cfg.fSnd!==false&&nBeep(n,len,f))return;if(cfg.fSnd===false)return}
   try{unlock();if(cfg.fSnd===false)return;const a=AUD[audI++%AUD.length];a.src=wavURL(n,len,f);const p=a.play();if(p&&p.catch)p.catch(()=>{});if(navigator.vibrate)navigator.vibrate(n*150)}catch(e){}
 }
 // Geplante Pausentöne: Timer, die den Ton zum richtigen Zeitpunkt auslösen
 let bpNodes=[],bpSch=false,bpBeeped=null,lpFor=null,htFor=null;
-function sched(at,n=3,len=.18,f=880){bpNodes.push(setTimeout(()=>{if(Date.now()-at<2000)beep(n,len,f)},Math.max(0,at-Date.now())));return true}
-function cancelSched(){bpNodes.forEach(id=>clearTimeout(id));bpNodes=[]}
+let schedAt=[];
+function sched(at,n=3,len=.18,f=880){schedAt.push(at);bpNodes.push(setTimeout(()=>{if(Date.now()-at<2000)beep(n,len,f)},Math.max(0,at-Date.now())));return true}
+function cancelSched(){bpNodes.forEach(id=>clearTimeout(id));bpNodes=[];schedAt=[]}
 // Freestyle: eine Übung frei üben (z. B. 10 Min. Handstand) – ein Zeitblock statt einzelner Sätze.
 // Gespeichert in d.fz; zählt zur Hälfte als Arbeitszeit, zur Hälfte als Pause. Kein Einfluss auf Rekorde oder Volumen.
 const fzSum=d=>sum(((d&&d.fz)||[]).map(z=>+z.s||0));
@@ -3087,6 +3136,7 @@ $('#esv').onclick=()=>{
 // Daten
 async function saveFile(name,data,mid){
   const msg=t=>{$(mid||'#msg').textContent=t};
+  if(typeof NAT!=='undefined'&&NAT){const Fs=NP('Filesystem'),Sh=NP('Share');if(Fs&&Sh){try{const w=await Fs.writeFile({path:name,data,directory:'CACHE',encoding:'utf8'});await Sh.share({title:name,files:[w.uri]});msg('Weitergegeben: '+name+' (z. B. „In Dateien sichern“).');return true}catch(e){msg(/cancel/i.test(String(e&&e.message||''))?'Abgebrochen.':'Speichern hat nicht geklappt.');return false}}}
   if(dl){try{await dl.save({filename:name,data});msg('Gespeichert: '+name);return true}catch(e){msg('Download abgebrochen.');return false}}
   const type=name.endsWith('.csv')?'text/csv':'application/json';
   try{const f=new File([data],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg('Weitergegeben: '+name+' (z. B. „In Dateien sichern“).');return true}}
@@ -3126,12 +3176,11 @@ $('#ec2').onclick=()=>{
   saveFile('training-'+today()+'.csv','\ufeff'+r.join('\n'));
 };
 const sig=d=>JSON.stringify([d.type||'kraft',d.title||'',(d.sets||[]).map(x=>[x.ex,num(x.kg),num(x.reps),num(x.secs)]),(d.mx||[]).map(x=>x.n)]);
-$('#imp').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
+$('#imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;let j=null;try{j=JSON.parse(await f.text())}catch(x){}await impBackup(j,e.target);e.target.value=''};
+async function impBackup(j,inp){
   try{
-    const j=JSON.parse(await f.text());
     if(!j||typeof j!=='object'||!(j.days||j.tpl||j.plans))throw new Error('kein Backup');
-    if(j.kind==='trainings'){importShared(j);e.target.value='';return}
+    if(j.kind==='trainings'){importShared(j);if(inp)inp.value='';return}
     const o=j.days&&typeof j.days==='object'?j.days:{};let nd=0,nt=0;BULK=true;
     Object.keys(o).forEach(k=>{
       const v=o[k];if(!v||typeof v!=='object'||!/^\d{4}-\d{2}-\d{2}/.test(k))return;
@@ -3154,8 +3203,7 @@ $('#imp').onchange=async e=>{
     let lch=0;if(j.flib&&typeof j.flib==='object'&&!Array.isArray(j.flib))Object.keys(j.flib).forEach(k=>{const v=j.flib[k];if(v&&typeof v==='object'&&(!flib[k]||(+v.t||0)>(+flib[k].t||0))){flib[k]=v;lch++}});
     BULK=false;migrate();fch.forEach(k=>saveFood(k));if(lch)saveLib();L();render();$('#msg').textContent='Backup eingelesen: '+nd+' Trainings, '+nt+' Vorlagen.'+(fch.length?' Ernährung: '+fch.length+' Tage.':'')+(j.cfg?' Übernommen: Einstellungen, Körpergewicht ('+(cfg.bwLog||[]).length+' Einträge), Hauptübungen ('+(cfg.main||[]).length+'), Meine Übungen ('+((cfg.own||[]).length+(cfg.ownM||[]).length)+'), Scheiben und Notizen.':'');
   }catch(x){if(BULK){BULK=false;L()}$('#msg').textContent='Datei konnte nicht gelesen werden. Ist es ein Backup (JSON) dieser App?'}
-  e.target.value='';
-};
+}
 // Verschieben per langem Drücken: Rekorde, Trainings (Plan), Übungen im Plan und im laufenden Training.
 // Wischen nach links (laufendes Training): Übung gleitet zur Seite, dahinter erscheint das X.
 const SORT=[
@@ -3397,7 +3445,6 @@ function fCalcInfo(){const el=$('#fdcinfo');if(!el)return;const C=cfg.nut.cl,r=f
   const row=(l,v,s,b)=>'<div class="fdcr'+(b?' b':'')+'"><span>'+l+(s?'<small>'+s+'</small>':'')+'</span><b>'+fdN(v)+' kcal</b></div>';
   el.innerHTML=row('Grundumsatz',r.bmr,'in Ruhe, ohne Bewegung')+row('Normaler Tag',r.rest,'Alltag ohne Training')+row('Trainingstag',r.trd,'+ '+fdN(r.trd-r.rest)+' kcal Ø pro Training (ca. '+r.tm+' min)')
     +row('Ø pro Tag',r.avg,'bei '+String(fdR(r.tw)).replace('.',',')+' Trainings pro Woche')+row('Vorschlag Ziel',r.k,({d:'Abnehmen · −500 kcal',h:'Halten',a:'Aufbauen · +300 kcal'})[C.z],1)}
-function fCalcOld(c,kg){if(!(kg>0&&c.a>0&&c.cm>0))return null;const bmr=10*kg+6.25*c.cm-5*c.a+(c.sx==='w'?-161:5),k=Math.round((bmr*c.act+({d:-500,h:0,a:300})[c.z])/10)*10,p=Math.round(kg*c.pp),f=Math.round(kg*c.fp),ch=Math.max(0,Math.round((k-p*4-f*9)/4));return{k,p,c:ch,f}}
 function renderFood(){
   const on=cfg.fEss===true,nb=$('nav [data-t="e"]');if(nb)nb.hidden=!on;
   if(!on){if(fCam)fCamStop();if(curTab==='e'){curTab='t';$$('nav button,section').forEach(x=>x.classList.remove('on'));$('nav [data-t="t"]').classList.add('on');$('#t').classList.add('on')}return}
@@ -3505,7 +3552,6 @@ function fQty(d){const a=d.amt===''||d.amt==null?(d.u==='p'?1:0):+d.amt,ps=+d.ps
   const m=d.b==='h'?G/100:N,t={k:Math.round(num(d.k)*m),p:fdR(num(d.p)*m),c:fdR(num(d.c)*m),f:fdR(num(d.f)*m)};
   const per=d.b==='h'?{k:num(d.k),p:num(d.p),c:num(d.c),f:num(d.f)}:(ps>0?{k:num(d.k)*100/ps,p:num(d.p)*100/ps,c:num(d.c)*100/ps,f:num(d.f)*100/ps}:null);
   return{G:fdR(G),N:N==null?null:fdR(N),t,per,ps}}
-function fDraftTot(){const q=fQty(fDraft);return q.err?{k:0,p:0,c:0,f:0}:q.t}
 function fSumX(){const el=$('#fdsumx');if(!el||!fDraft)return;fRead();const q=fQty(fDraft);el.classList.toggle('err',!!q.err);if(q.err){el.textContent=q.err;return}const t=q.t;
   el.innerHTML='<b>'+fdN(t.k)+' kcal</b><span>E '+fdG(t.p)+' · K '+fdG(t.c)+' · F '+fdG(t.f)+' g'+(fDraft.u==='p'&&q.G>0?' · '+fdG(q.G)+' g':fDraft.u==='g'&&q.N>0&&q.ps>0?' · '+fPorT(q.N):'')+'</span>'}
 function fQEntry(d,q){return{g:q.G,...q.t,...(q.per&&q.G>0?{h:q.per}:{}),...fSanQ({ps:q.ps,pn:d.u==='p'||d.b==='p'?q.N:0,pu:d.u})}}
@@ -3650,6 +3696,8 @@ function fKiParse(t){if(t&&typeof t==='object')return t;const s=String(t||''),a=
 async function fKiAsk(blob,b64,h,signal){const S=await fSample(),mid=FMI[cfg.nut.m]||FMI.s,P=fKiPrompt(h||'',!!b64);
   if(S){try{return fKiParse(await S.json(P,{...(blob?{images:[blob]}:{}),model:mid,signal,cache:false}))}catch(e){if(e&&e.m)throw e;const c=e&&e.code;
     throw{m:c==='cancelled'?'':c==='not_granted'?'Die Nutzung von Claude wurde nicht erlaubt.':c==='rate_limited'?'Gerade zu viele Anfragen. Bitte etwas später nochmal.':c==='image_rejected'?'Das Foto konnte nicht verwendet werden. Bitte ein anderes nehmen.':c==='invalid_json'?'Die Antwort der KI war unvollständig. Bitte nochmal versuchen.':'Die KI ist gerade nicht erreichbar. Bitte später nochmal.',...(c==='upstream_error'||c==='session_expired'?{net:1}:{})}}}
+  if(typeof kiConsent==='function'&&!kiConsent())throw{m:''};
+  if(typeof proKi==='function'&&proKi())return fKiParse(await proScan(mid,b64,P,signal));
   const key=fKey();if(!key)throw{m:'',nokey:1};
   let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
     body:JSON.stringify({model:mid,max_tokens:1500,messages:[{role:'user',content:[...(b64?[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}}]:[]),{type:'text',text:P}]}]})})}
@@ -3677,13 +3725,13 @@ function fKiForm(){const box=$('#fdf'),K=fKi;
     +'<div class="fdkopt"><label class="btn fdfile" style="margin:0">'+FIC.cam+(K.url?'Anderes Foto':'Foto')+'<input type="file" accept="image/*" id="fdkf" hidden></label>'+(K.url?'<button class="btn" type="button" id="fdkrm" style="margin:0">Foto entfernen</button>':'')+'</div>'
     +'<label for="fdkh">'+(K.url?'Hinweis zum Foto (optional)':'Was hast du gegessen?')+'</label><input id="fdkh" autocomplete="off" value="'+esc(K.h||'')+'" placeholder="'+(K.url?'z. B. 200 g Reis, in Öl gebraten':'z. B. Döner mit Knoblauchsoße')+'">'
     +(K.busy?'<p class="sm" style="margin:12px 0 0">KI schätzt …</p><button class="btn" type="button" id="fdkstop" style="width:100%;margin:8px 0 0">Stopp</button>':'<button class="big" type="button" id="fdkgo">Schätzen</button>')
-    +(K.err?'<p class="sm fdmsg">'+esc(K.err)+'</p>':'')+(K.nokey?'<p class="sm fdmsg">Für die KI brauchst du einen API-Schlüssel. Trag ihn unter „KI und Scanner“ ein.</p><button class="btn" type="button" id="fdkopen" style="width:100%;margin:8px 0 0">Zu „KI und Scanner“</button>':'')}
+    +(K.err?'<p class="sm fdmsg">'+esc(K.err)+'</p>':'')+(K.nokey?'<p class="sm fdmsg">'+(typeof NAT!=='undefined'&&NAT?'Für die KI brauchst du Pro (Einstellungen › Pro) oder einen eigenen API-Schlüssel unter „KI und Scanner“.':'Für die KI brauchst du einen API-Schlüssel. Trag ihn unter „KI und Scanner“ ein.')+'</p><button class="btn" type="button" id="fdkopen" style="width:100%;margin:8px 0 0">Zu „KI und Scanner“</button>':'')}
 function fKiTot(){if(!fKi||!fKi.res)return;const pf=fKi.pf>0?fKi.pf:1;let T={k:0,p:0,c:0,f:0};fKi.res.forEach((x,i)=>{const m=x.g0>0?x.g/x.g0:1,v={k:x.k0*m,p:x.p0*m,c:x.c0*m,f:x.f0*m};T.k+=v.k;T.p+=v.p;T.c+=v.c;T.f+=v.f;
     ['k','p','c','f'].forEach(q=>{const el=$('[data-fdkv="'+i+':'+q+'"]');if(el&&document.activeElement!==el)el.value=String(q==='k'?Math.round(v[q]):fdR(v[q])).replace('.',',')});const sm=$('[data-fdks="'+i+'"]');if(sm)sm.textContent=fdN(v.k)+' kcal · E '+fdG(v.p)+' · K '+fdG(v.c)+' · F '+fdG(v.f)});
   const el=$('#fdkt');if(el)el.innerHTML='<b>'+fdN(T.k*pf)+' kcal</b><span>'+(pf!==1?fPorT(pf)+' · ':'')+'E '+fdG(T.p*pf)+' · K '+fdG(T.c*pf)+' · F '+fdG(T.f*pf)+' g</span>'}
 async function fKiGo(){const K=fKi;if(!K||K.busy)return;const h=$('#fdkh');K.h=h?h.value.trim():'';K.err='';K.nokey=0;
   if(!K.file&&!K.h){K.err='Mach ein Foto oder beschreib kurz, was du gegessen hast.';fForm();return}K.busy=true;K.ac=new AbortController();fForm();
-  const canQ=()=>!!(fSmp||fKey());
+  const canQ=()=>!!(fSmp||fKey()||(typeof proKi==='function'&&proKi()));
   try{if(K.file&&!K.prep)K.prep=await fPrep(K.file);
     if(navigator.onLine===false&&canQ()){await fQAdd(K);return}
     const j=await fKiAsk(K.prep?K.prep.blob:null,K.prep?K.prep.b64:'',K.h,K.ac.signal);if(fKi!==K)return;
@@ -3701,7 +3749,7 @@ async function fQAdd(K){if(fQ.length>=20)throw{m:'Es warten schon 20 Fotos. Bitt
   await fQDB.put(x);fQ.push(fQMeta(x));fQNote='Kein Internet: '+(x.b64?'Foto':'Beschreibung')+' gemerkt. Wird automatisch geschätzt und eingetragen, sobald du online bist.';fMode=null;fKi=null;fForm();render()}
 function fQBlob(b64){const s=atob(b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
 async function fQRun(force){if(fQBusy||!fQ.length||(navigator.onLine===false&&!force))return;await fSample();
-  if(!fSmp&&!fKey()){fQMiss='Für wartende KI-Einträge fehlt der API-Schlüssel (unter „KI und Scanner“).';render();return}fQMiss='';
+  if(!fSmp&&!fKey()&&!(typeof proKi==='function'&&proKi())){fQMiss='Für wartende KI-Einträge fehlt der API-Schlüssel (unter „KI und Scanner“).';render();return}fQMiss='';
   fQBusy=true;if(curTab==='e')render();let done=0,none=0;const days0=new Set();
   for(const m of fQ.slice()){let full=null;try{full=await fQDB.get(m.id)}catch(e){}
     if(!full){fQ=fQ.filter(x=>x.id!==m.id);continue}
@@ -3731,7 +3779,8 @@ function fGoalUI(){const G=cfg.nut.g,C=cfg.nut.cl,ed=fGoalEd||!(G.k>0),v=$('#fdg
   const H=cfg.nut.gh||[],L=H[H.length-1],P=H[H.length-2];$('#fdgh').innerHTML=L&&L.d!=='0000-00-00'?'Gilt seit '+dd(L.d).slice(0,6)+(P?' · vorher '+fdN(P.g.k)+' kcal':''):'';
   if(ed)fCalcInfo()}
 function fKiUI(){$$('[data-fdmo]').forEach(b=>b.classList.toggle('on',b.dataset.fdmo===cfg.nut.m));const k=fKey();$('#fdakx').hidden=!k;$('#fdaks').textContent=k?'Schlüssel gespeichert (endet auf …'+k.slice(-4)+'), nur auf diesem Gerät.':'Kein Schlüssel gespeichert.';
-  $('#fdkis').textContent=k?'Schlüssel gespeichert':'kein Schlüssel';if(fSmp)$('#fdkis').textContent='über Claude';$('#fdclx').hidden=!fSmp}
+  $('#fdkis').textContent=k?'Schlüssel gespeichert':'kein Schlüssel';if(fSmp)$('#fdkis').textContent='über Claude';$('#fdclx').hidden=!fSmp;
+  const pw=$('#fdpro');if(pw&&typeof PRO!=='undefined'){pw.hidden=!PRO.on;if(PRO.on){const pk=proKi();$('#fdprot').textContent=pk?'Pro ist aktiv: Fotos werden ohne eigenen Schlüssel erkannt (bis '+NCFG.limit+' am Tag).':'Pro ist aktiv, gerade nutzt du deinen eigenen Schlüssel.';$('#fdkisrc').hidden=!k;$$('[data-kisrc]').forEach(b=>b.classList.toggle('on',b.dataset.kisrc===(pk?'pro':'own')));if(pk)$('#fdkis').textContent='über Pro'}}}
 $('#e').addEventListener('click',e=>{if(e.target&&e.target.id==='fdov'){fClose();return}const b=e.target.closest('button');if(!b)return;const D=b.dataset;
   if(D.fdd){const t=today(),k=fDay||t,dir=+D.fdd;let n;
     if(fView==='w')n=addD(k,7*dir);else if(fView==='m'){const y=+k.slice(0,4),m=+k.slice(5,7)-1+dir,dm=new Date(y,m+1,0).getDate();n=fmt(new Date(y,m,Math.min(+k.slice(8,10),dm)))}else n=addD(k,dir);
@@ -3817,12 +3866,215 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||!['erk','edm','ets
   else if((t.id==='edm'||t.id==='ets')&&st&&E2){const D=parseInt(g('edm'));if(D>0)E2.value=hm(mm(st)+D);else if(en&&t.id==='ets'&&dmI){let D2=mm(en)-mm(st);if(D2<=0)D2+=1440;dmI.value=D2}}
   const pc=$('#erp');if(pc){const km=num(g('erk')),dm=parseInt(g('edm')),s=+pc.dataset.s>0&&String(dm)===pc.dataset.m?+pc.dataset.s:dm>0?dm*60:0;pc.placeholder=km>0&&s>0?pcf(s/60/km):'m:ss';pc.classList.toggle('bad',!!g('erp')&&!fPace(g('erp')))}});
 
+// ---------- App aus dem Store (iOS/Android über Capacitor) ----------
+// Im Browser und in Claude ist NAT=false: dann ändert sich hier nichts, alles läuft wie bisher.
+// Einstellungen kommen beim Bauen der Store-App aus native/config.json (window.KTR_CFG). Keine Geheimnisse hier.
+var NCFG=Object.assign({api:'',iosM:'',iosY:'',andSub:'',andM:'',andY:'',priv:'',terms:'',imprint:'',limit:30},window.KTR_CFG||{});
+Object.keys(NCFG).forEach(k=>{if(typeof NCFG[k]==='string'&&/DEIN|HIER_/.test(NCFG[k]))NCFG[k]=''});   // Platzhalter aus config.json = nicht eingerichtet
+var NAT=(()=>{try{return!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}})();
+var NPLAT=(()=>{try{return NAT?Capacitor.getPlatform():'web'}catch(e){return'web'}})();
+const NP=n=>{try{return NAT&&Capacitor.Plugins&&Capacitor.Plugins[n]||null}catch(e){return null}};
+const nTry=p=>{try{return Promise.resolve(p).catch(()=>null)}catch(e){return Promise.resolve(null)}};
+
+// Haptik (Runden- und Pausenwechsel). Im Browser: Vibration, wenn das Gerät sie kann.
+function hap(k){const H=NP('Haptics');
+  if(H){nTry(k==='warn'?H.notification({type:'WARNING'}):k==='ok'?H.notification({type:'SUCCESS'}):H.impact({style:k==='heavy'?'HEAVY':k==='light'?'LIGHT':'MEDIUM'}));return}
+  try{navigator.vibrate&&navigator.vibrate(k==='heavy'?80:k==='warn'?[60,60,60]:40)}catch(e){}}
+// Ton über die App: mischt sich mit Musik (wird kurz leiser, stoppt nicht)
+function nBeep(n,len,f){const B=NP('Beeper');if(!B)return false;nTry(B.play({n,len,f}));return true}
+
+// ---------- Mitteilungen: Töne und Hinweise auch bei ausgeschaltetem Display ----------
+// Solange die App offen ist, piept sie selbst. Geht sie in den Hintergrund, plant sie die kommenden Töne als Mitteilungen ein;
+// kommt sie zurück, werden diese wieder gelöscht (keine doppelten Töne).
+const LN=()=>NP('LocalNotifications');
+const NB0=1000,NBN=60;
+function bgEvents(){const ev=[],now=Date.now(),k=curK(),d=k?days[k]:null;
+  const nx=()=>{const e=($('#ex')||{}).value;return e?'Nächster Satz: '+e:'Weiter geht’s!'};
+  (typeof schedAt!=='undefined'?schedAt:[]).forEach(t=>{if(t>now+500)ev.push({at:t,t:'Pause vorbei',b:mpause?'Weiter mit der nächsten Übung':nx()})});
+  if(d&&d.fr&&d.fr.t>0){const at=d.fr.st+d.fr.t*1000;if(at>now+500)ev.push({at,t:'Zeit erreicht',b:d.fr.n||'Freestyle'})}
+  if(iv){const cyc=iv.w+iv.r,pr=iv.pr||0,I=d?pItems(d):[],nm=id=>((I.find(e=>e.id===id)||{x:{n:''}}).x.n),L=iv.grp?iv.grp.length:0;
+    for(let r=0;r<iv.n;r++){const ws=iv.start+(pr+r*cyc)*1000,we=ws+iv.w*1000;
+      if(ws>now+500)ev.push({at:ws,t:(iv.mob?'Übung ':'Runde ')+(r+1)+' / '+iv.n,b:iv.grp?'Jetzt: '+nm(iv.grp[r%L]):'Arbeit'});
+      if(r<iv.n-1&&iv.r>0&&we>now+500)ev.push({at:we,t:'Pause',b:iv.grp?'Gleich: '+nm(iv.grp[(r+1)%L]):iv.r+' s Pause'});
+      if(r===iv.n-1&&we>now+500)ev.push({at:we,t:'Intervall fertig',b:'Alle '+iv.n+' Runden geschafft'})}}
+  return ev.sort((a,b)=>a.at-b.at).slice(0,NBN)}
+async function nBgOn(){const N=LN();if(!N)return;await nBgOff();const ev=bgEvents();if(!ev.length)return;const snd=cfg.fSnd!==false;
+  await nTry(N.schedule({notifications:ev.map((e,i)=>({id:NB0+i,title:e.t,body:e.b,schedule:{at:new Date(e.at),allowWhileIdle:true},sound:snd?'beep.wav':'silent.wav',channelId:snd?'timer':'timerq'}))}))}
+async function nBgOff(){const N=LN();if(!N)return;await nTry(N.cancel({notifications:Array.from({length:NBN},(_,i)=>({id:NB0+i}))}))}
+async function nPerm(ask){const N=LN();if(!N)return false;const p=await nTry(N.checkPermissions());if(p&&p.display==='granted')return true;if(!ask||(p&&p.display==='denied'))return false;const q=await nTry(N.requestPermissions());const g=!!(q&&q.display==='granted');
+  // Android 12+: genaue Zeitpunkte für Pausen-Töne brauchen die Erlaubnis „Wecker und Erinnerungen“
+  if(g&&NPLAT==='android'){const x=await nTry(N.checkExactNotificationSetting());if(x&&x.exact_alarm&&x.exact_alarm!=='granted')await nTry(N.changeExactNotificationSetting())}
+  return g}
+
+// ---------- Erinnerungen ----------
+// Training: an geplanten Tagen (aus dem Plan, die nächsten 3 Wochen) oder an festen Wochentagen. Essen: täglich.
+const REMD={on:false,tm:'pl',h:'17:00',wd:[2,4,6],eon:false,eh:'20:00'};
+const remC=()=>Object.assign({},REMD,cfg.rem||{});
+let nRemT=null,nRemSig='';
+// Nur neu planen, wenn sich Plan, erledigte Trainings oder Einstellungen geändert haben
+function nRemLater(){if(!NAT)return;clearTimeout(nRemT);nRemT=setTimeout(()=>{const t=today(),s=JSON.stringify([remC(),!!cfg.fEss,t,Object.keys(plan).filter(k=>k>=t).sort().map(k=>[k,plan[k]]),Object.keys(days).filter(k=>k>=t&&days[k].ended)]);if(s===nRemSig)return;nRemSig=s;nRemSched()},1500)}
+async function nRemSched(){const N=LN();if(!N)return;
+  const P=await nTry(N.getPending()),old=((P&&P.notifications)||[]).filter(x=>x.id>=2000&&x.id<3000).map(x=>({id:x.id}));if(old.length)await nTry(N.cancel({notifications:old}));
+  const R=remC(),L=[],hm=s=>{const[a,b]=String(s||'').split(':').map(Number);return[a>=0&&a<24?a:17,b>=0&&b<60?b:0]};
+  if(R.on){const[h,m]=hm(R.h);
+    if(R.tm==='wd')(R.wd||[]).forEach(w=>L.push({id:2000+w,title:'Zeit fürs Training',body:'Heute ist Trainingstag. Los geht’s!',schedule:{on:{weekday:w,hour:h,minute:m},allowWhileIdle:true},channelId:'remind'}));
+    else for(let i=0;i<21;i++){const t=addD(today(),i),pl=(plan[t]||[]).map(x=>tpl[x]&&tpl[x].name).filter(Boolean);if(!pl.length)continue;
+      if(Object.keys(days).some(k=>k.slice(0,10)===t&&days[k].ended))continue;const at=new Date(t+'T'+pad(h)+':'+pad(m)+':00');if(at.getTime()<=Date.now())continue;
+      L.push({id:2100+i,title:'Heute: '+pl.join(' · '),body:'Dein Training ist eingeplant.',schedule:{at,allowWhileIdle:true},channelId:'remind'})}}
+  if(R.eon&&cfg.fEss){const[h,m]=hm(R.eh);L.push({id:2050,title:'Essen eintragen',body:'Schon alle Mahlzeiten von heute erfasst?',schedule:{on:{hour:h,minute:m},allowWhileIdle:true},channelId:'remind'})}
+  if(L.length)await nTry(N.schedule({notifications:L}))}
+function remUI(){const w=$('#remw');if(!w)return;const R=remC();$('#remWeb').hidden=NAT;$('#remNat').hidden=!NAT;if(!NAT)return;
+  $('#remOn').checked=!!R.on;$('#remT').hidden=!R.on;$('#remH').value=R.h;$$('[data-remm]').forEach(b=>b.classList.toggle('on',b.dataset.remm===R.tm));$('#remWd').hidden=R.tm!=='wd';
+  $$('[data-remw]').forEach(b=>b.classList.toggle('on',(R.wd||[]).includes(+b.dataset.remw)));
+  $('#remEw').hidden=!cfg.fEss;$('#remEon').checked=!!R.eon;$('#remEH').value=R.eh;$('#remEH').disabled=!R.eon;
+  nPerm(false).then(ok=>{const s=$('#remP');if(s)s.hidden=ok||!(R.on||R.eon)})}
+function remSet(o){cfg.rem=Object.assign(remC(),o);saveC();remUI();nRemSched()}
+
+// ---------- Widget: Tagesziel auf dem Homescreen ----------
+let nWT=null;
+function nWidget(){const W=NP('WidgetBridge');if(!W)return;clearTimeout(nWT);nWT=setTimeout(()=>{try{
+  const t=today(),T=typeof fTot==='function'?fTot(t):{k:0,p:0,c:0,f:0},G=(typeof fGoalAt==='function'&&fGoalAt(t))||{},R=x=>Math.round(+x||0);
+  const pl=(plan[t]||[]).map(i=>tpl[i]&&tpl[i].name).filter(Boolean),dn=Object.keys(days).some(k=>k.slice(0,10)===t&&days[k].ended);
+  nTry(W.set({json:JSON.stringify({d:t,ess:!!cfg.fEss,k:R(T.k),gk:R(G.k),p:R(T.p),gp:R(G.p),c:R(T.c),gc:R(G.c),f:R(T.f),gf:R(G.f),tr:pl.join(' · '),trd:dn,live:!!curK(),u:Date.now()})}))}catch(e){}},800)}
+
+// ---------- Pro: Abo (monatlich/jährlich) für KI-Scan und Cloud-Backup ----------
+// Kauf direkt über Apple/Google (Plugin @capgo/native-purchases). Ob das Abo aktiv ist, prüft dein eigener Server
+// in Deutschland direkt bei Apple bzw. Google – ohne Drittanbieter dazwischen.
+var PRO={on:false,ready:false,proof:'',exp:null,will:false,pk:{},err:'',busy:false};
+function proKi(){return!!(PRO&&PRO.on&&NCFG.api&&PRO.proof&&(cfg.kiSrc!=='own'||!fKey()))}
+const NPU=()=>NP('NativePurchases');
+const proLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return''};
+function proAcct(){let a=proLS('ktr_acct');if(!a){a=(crypto.randomUUID&&crypto.randomUUID())||([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));proLS('ktr_acct',a)}return a}
+const proCfgOk=()=>!!(NCFG.api&&(NPLAT==='ios'?NCFG.iosM&&NCFG.iosY:NCFG.andSub&&NCFG.andM&&NCFG.andY));
+function proOf(t){if(!t)return'';const ios=NPLAT==='ios',id=ios?(t.transactionId||t.originalTransactionId):t.purchaseToken;if(!id)return'';
+  return btoa(JSON.stringify(ios?{p:'ios',id:String(id)}:{p:'android',id:String(id),prod:NCFG.andSub}))}
+async function proCheck(){if(!PRO.proof){PRO.on=false;return}
+  try{const r=await fetch(NCFG.api+'/v1/status',{headers:{'x-proof':PRO.proof}});const j=await r.json();if(!r.ok)throw 0;
+    PRO.on=!!j.active;PRO.exp=j.exp?new Date(j.exp).toISOString():null;PRO.will=!!j.will;proLS('ktr_prost',JSON.stringify({a:PRO.on,e:j.exp||0,w:PRO.will}))}
+  catch(e){const c=JSON.parse(proLS('ktr_prost')||'null');PRO.on=!!(c&&c.a&&(!c.e||c.e>Date.now()));PRO.exp=c&&c.e?new Date(c.e).toISOString():null;PRO.will=!!(c&&c.w)}}   // offline: letzter bekannter Stand bis Laufzeitende
+async function proFromStore(){const P=NPU();if(!P)return;const r=await nTry(P.getPurchases({productType:'subs'})),L=((r&&r.purchases)||[]).filter(t=>NPLAT==='ios'?t.isActive!==false:(t.purchaseState==null||t.purchaseState==='PURCHASED'||t.purchaseState===1||t.purchaseState==='1'));
+  const t=L.sort((a,b)=>(+new Date(b.purchaseDate||b.expirationDate||0))-(+new Date(a.purchaseDate||a.expirationDate||0)))[0];const pf=proOf(t);if(pf){PRO.proof=pf;proLS('ktr_proof',pf)}}
+async function proInit(){const P=NPU();if(!P||!proCfgOk()){proUI();return}
+  PRO.proof=proLS('ktr_proof');
+  try{const ios=NPLAT==='ios',r=await P.getProducts({productIdentifiers:ios?[NCFG.iosM,NCFG.iosY]:[NCFG.andSub],productType:'subs'}),L=(r&&r.products)||[];
+    const idOf=p=>p.identifier||p.productIdentifier||p.id,plOf=p=>p.planIdentifier||p.basePlanId||'';
+    PRO.pk=ios?{m:L.find(p=>idOf(p)===NCFG.iosM)||null,y:L.find(p=>idOf(p)===NCFG.iosY)||null}
+      :{m:L.find(p=>plOf(p)===NCFG.andM)||{identifier:NCFG.andSub,plan:NCFG.andM},y:L.find(p=>plOf(p)===NCFG.andY)||{identifier:NCFG.andSub,plan:NCFG.andY}};
+    PRO.ready=true}catch(e){PRO.err='Der Store ist gerade nicht erreichbar.'}
+  await proFromStore();await proCheck();proUI();if(PRO.on)cbAutoMaybe()}
+async function proRefresh(){if(!NPU()||!PRO.ready)return;await proCheck();proUI()}
+async function proBuy(w){const P=NPU(),pk=PRO.pk[w];if(!P||!pk||PRO.busy)return;PRO.busy=true;PRO.err='';proUI();const ios=NPLAT==='ios';
+  try{const t=await P.purchaseProduct({productIdentifier:ios?(w==='m'?NCFG.iosM:NCFG.iosY):NCFG.andSub,...(ios?{}:{planIdentifier:w==='m'?NCFG.andM:NCFG.andY}),productType:'subs',appAccountToken:proAcct()});
+    const pf=proOf(t);if(pf){PRO.proof=pf;proLS('ktr_proof',pf)}else await proFromStore();
+    await proCheck();if(PRO.on){PRO.err='';hap('ok');cbAutoMaybe()}else PRO.err='Der Kauf wird noch bestätigt. Schau gleich nochmal rein.'}
+  catch(e){PRO.err=/cancel/i.test(String((e&&(e.message||e.code))||''))||(e&&e.userCancelled)?'':'Der Kauf hat nicht geklappt. Bitte später nochmal versuchen.'}
+  PRO.busy=false;proUI()}
+async function proRestore(){const P=NPU();if(!P||PRO.busy)return;PRO.busy=true;proUI();
+  try{await nTry(P.restorePurchases());await proFromStore();await proCheck();PRO.err=PRO.on?'':'Kein aktives Abo gefunden.'}catch(e){PRO.err='Wiederherstellen hat nicht geklappt.'}
+  PRO.busy=false;proUI()}
+function proPrice(pk){return pk?(pk.priceString||(pk.product&&pk.product.priceString)||''):''}
+const proNum=pk=>pk?+(pk.price!=null?pk.price:pk.product&&pk.product.price)||0:0;
+function proUI(){const c=$('#proC');if(!c)return;const st=$('#proSt'),buy=$('#proBuy'),cfgOk=proCfgOk();
+  $('#proS').textContent=PRO.on?'aktiv':'KI-Scan & Cloud-Backup';
+  if(!NAT){buy.hidden=true;$('#proRw').hidden=true;st.textContent='Pro gibt es in der App aus dem App Store oder von Google Play. Hier im Browser nutzt du einfach deinen eigenen API-Schlüssel und Backups als Datei.'}
+  else if(!cfgOk){buy.hidden=true;$('#proRw').hidden=true;st.textContent='Pro ist in dieser Version noch nicht eingerichtet.'}
+  else{$('#proRw').hidden=false;$('#proMg').hidden=!PRO.on;buy.hidden=PRO.on||!PRO.ready||!(PRO.pk.m||PRO.pk.y);
+    const m=PRO.pk.m,y=PRO.pk.y,pm=proNum(m),py=proNum(y),sv=pm>0&&py>0?Math.round((1-py/(pm*12))*100):0;
+    $('#proM').hidden=!m;$('#proY').hidden=!y;
+    $('#proM').innerHTML='<b>Monatlich</b><span>'+(proPrice(m)?esc(proPrice(m))+' / Monat':'Preis im Store')+'</span>';
+    $('#proY').innerHTML='<b>Jährlich</b><span>'+(proPrice(y)?esc(proPrice(y))+' / Jahr':'Preis im Store')+(sv>0?' · '+sv+' % günstiger':'')+'</span>';
+    $('#proM').disabled=$('#proY').disabled=$('#proR').disabled=PRO.busy;
+    st.textContent=PRO.err||(PRO.busy?'Einen Moment …':PRO.on?'Pro ist aktiv'+(PRO.exp?(PRO.will?' · verlängert sich am ':' · läuft am ')+dd(PRO.exp.slice(0,10))+(PRO.will?'':' ab'):'')+'. Danke!':PRO.ready?'Abo jederzeit im Store kündbar. Es verlängert sich automatisch, bis du kündigst.':'Store wird geladen …')}
+  const L=[[NCFG.priv,'Datenschutz'],[NCFG.terms,'Nutzungsbedingungen'],[NCFG.imprint,'Impressum']].filter(x=>/^https:\/\//.test(x[0]||''));
+  $('#proL').innerHTML=L.map(x=>'<a href="'+esc(x[0])+'" data-ext="1">'+x[1]+'</a>').join(' · ');
+  cbUI();if(typeof fKiUI==='function'&&$('#fdkis'))fKiUI()}
+
+// ---------- Pro-KI über den eigenen Server (der Schlüssel liegt nur dort) ----------
+async function proScan(mid,b64,P,signal){let r;
+  try{r=await fetch(NCFG.api+'/v1/scan',{method:'POST',signal,headers:{'content-type':'application/json','x-proof':PRO.proof},body:JSON.stringify({model:mid,img:b64||null,text:P})})}
+  catch(e){throw e&&e.name==='AbortError'?{m:''}:{m:'Keine Verbindung zur KI. Bist du online?',net:1}}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw{m:r.status===402?'Dein Pro-Abo ist nicht aktiv. Unter Einstellungen › Pro kannst du es prüfen.':r.status===429?'Tageslimit erreicht ('+(j&&j.limit||NCFG.limit)+' Scans). Morgen geht es weiter, oder nutze deinen eigenen Schlüssel.':r.status>=500?'Die KI ist gerade überlastet. Bitte später nochmal.':'Die Anfrage wurde abgelehnt.',...(r.status>=500?{net:1}:{})};
+  return((j&&j.content)||[]).filter(c=>c&&c.type==='text').map(c=>c.text).join('')}
+// Vor der ersten KI-Nutzung in der App: Zustimmung, dass Foto/Text an Anthropic geht (Vorgabe der Stores)
+function kiConsent(){if(!NAT||cfg.kiOk)return true;
+  if(!confirm('Für die Erkennung wird dein Foto bzw. deine Beschreibung an Anthropic (Claude) gesendet und ausgewertet. Gespeichert werden nur die Nährwerte in der App. Einverstanden?'))return false;
+  cfg.kiOk=1;saveC();return true}
+
+// ---------- Cloud-Backup (Pro): auf dem Gerät verschlüsselt, der Server sieht nur Datensalat ----------
+const B64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
+const UB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const cbPw=()=>{try{return localStorage.getItem('ktr_bkpw')||''}catch(e){return''}};
+async function cbKey(pw,salt){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function cbZip(u8,on){if(typeof CompressionStream==='undefined')return null;const s=new Blob([u8]).stream().pipeThrough(on?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function cbEnc(obj,pw){let u=new TextEncoder().encode(JSON.stringify(obj)),z=0;const g=await nTry(cbZip(u,true));if(g){u=g;z=1}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await cbKey(pw,salt);
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,u);return{v:1,z,s:B64(salt),i:B64(iv),c:B64(ct),t:Date.now()}}
+async function cbDec(o,pw){const k=await cbKey(pw,UB64(o.s));let u;try{u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:UB64(o.i)},k,UB64(o.c)))}catch(e){throw{m:'Falsches Passwort – das Backup ließ sich nicht entschlüsseln.'}}
+  if(o.z)u=await cbZip(u,false);return JSON.parse(new TextDecoder().decode(u))}
+const CB={busy:false,msg:'',meta:null};
+const cbData=()=>({app:'krafttraining',v:2,days,tpl,plan,cfg,food,flib});
+async function cbReq(method,path,body){const r=await fetch(NCFG.api+path,{method,headers:{'x-proof':PRO.proof,...(body?{'content-type':'application/json'}:{})},...(body?{body}:{})});
+  let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw{st:r.status,m:r.status===402?'Pro ist nicht aktiv.':r.status===404?'Noch kein Cloud-Backup vorhanden.':r.status===413?'Das Backup ist zu groß.':'Der Server ist gerade nicht erreichbar.'};return j}
+async function cbUp(auto){const pw=cbPw();if(!PRO.on||!pw||CB.busy)return false;CB.busy=true;if(!auto){CB.msg='Wird gesichert …';cbUI()}
+  try{const o=await cbEnc(cbData(),pw);o.n=Object.keys(days).length;await cbReq('PUT','/v1/backup',JSON.stringify(o));cfg.cbLast=Date.now();cfg.lastBk=Date.now();saveC();CB.meta={t:o.t,n:o.n};CB.msg=auto?'':'Gesichert.';CB.busy=false;cbUI();return true}
+  catch(e){CB.busy=false;if(!auto){CB.msg=(e&&e.m)||'Sichern hat nicht geklappt.';cbUI()}return false}}
+async function cbDown(){const pw=(($('#cbPw')||{}).value||'').trim()||cbPw();if(!PRO.on||CB.busy)return;if(!pw){CB.msg='Bitte zuerst dein Backup-Passwort eingeben.';cbUI();return}
+  CB.busy=true;CB.msg='Wird geladen …';cbUI();
+  try{const o=await cbReq('GET','/v1/backup');const j=await cbDec(o,pw);try{localStorage.setItem('ktr_bkpw',pw)}catch(e){}
+    await impBackup(j,null);CB.msg='Wiederhergestellt aus dem Backup vom '+dd(fmt(new Date(o.t)))+'. '+(($('#msg')||{}).textContent||'')}
+  catch(e){CB.msg=(e&&e.m)||'Wiederherstellen hat nicht geklappt.'}
+  CB.busy=false;cbUI()}
+async function cbDel(){if(!PRO.proof||CB.busy)return;if(!confirm('Cloud-Backup endgültig löschen? Die Daten auf diesem Gerät bleiben erhalten.'))return;CB.busy=true;
+  try{await cbReq('DELETE','/v1/backup');CB.meta=null;cfg.cbLast=0;saveC();CB.msg='Cloud-Backup gelöscht.'}catch(e){CB.msg=(e&&e.m)||'Löschen hat nicht geklappt.'}CB.busy=false;cbUI()}
+async function cbMeta(){if(!PRO.on)return;try{const j=await cbReq('GET','/v1/backup/meta');CB.meta=j}catch(e){CB.meta=null}cbUI()}
+function cbAutoMaybe(){if(PRO.on&&cfg.cbAuto!==false&&cbPw()&&Date.now()-(cfg.cbLast||0)>20*3600e3)cbUp(true)}
+function cbUI(){const w=$('#cbD');if(!w)return;const on=NAT&&PRO.on;$('#cbOff').hidden=on;$('#cbOn').hidden=!on;
+  $('#cbOffT').textContent=NAT?'Teil von Pro: deine Daten werden täglich verschlüsselt in der Cloud gesichert und lassen sich auf einem neuen Gerät wiederherstellen.':'Cloud-Backup gibt es mit Pro in der App aus dem Store. Hier sicherst du deine Daten als Datei unter „Backup und Export“.';
+  $('#cbS').textContent=on?(cfg.cbLast?'zuletzt '+dd(fmt(new Date(cfg.cbLast))):'noch nicht gesichert'):'Pro';
+  if(!on)return;const pw=cbPw();$('#cbPwS2').textContent=pw?'Passwort ist auf diesem Gerät gespeichert.':'Noch kein Passwort – ohne Passwort wird nichts gesichert.';
+  $('#cbAuto').checked=cfg.cbAuto!==false;$('#cbUp').disabled=CB.busy||!pw;$('#cbDn').disabled=CB.busy;$('#cbDel').disabled=CB.busy;
+  $('#cbM').textContent=CB.msg||(CB.meta&&CB.meta.t?'In der Cloud: Backup vom '+dd(fmt(new Date(CB.meta.t)))+(CB.meta.n?' ('+CB.meta.n+(CB.meta.n===1?' Training)':' Trainings)'):'')+'.':'')}
+
+// ---------- Bedienung ----------
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a[data-ext]');if(!b)return;
+  if(b.matches('a[data-ext]')){if(NAT){e.preventDefault();const Br=NP('Browser');if(Br)nTry(Br.open({url:b.href}));else window.open(b.href,'_blank')}return}
+  const id=b.id;
+  if(id==='proM')proBuy('m');else if(id==='proY')proBuy('y');else if(id==='proR')proRestore();
+  else if(id==='proMg'){const P=NPU();if(P)nTry(P.manageSubscriptions())}
+  else if(id==='cbUp')cbUp(false);else if(id==='cbDn')cbDown();else if(id==='cbDel')cbDel();
+  else if(id==='cbPwB'){const v=$('#cbPw').value.trim();if(v.length<8){CB.msg='Bitte mindestens 8 Zeichen.';cbUI();return}try{localStorage.setItem('ktr_bkpw',v)}catch(x){}$('#cbPw').value='';CB.msg='Passwort gespeichert. Merk es dir gut: ohne Passwort lässt sich das Backup nicht öffnen.';cbUI();cbAutoMaybe()}
+  else if(b.dataset.remm){remSet({tm:b.dataset.remm})}
+  else if(b.dataset.remw){const w=+b.dataset.remw,R=remC(),s=new Set(R.wd||[]);s.has(w)?s.delete(w):s.add(w);remSet({wd:[...s].sort()})}
+  else if(id==='remPB'){nPerm(true).then(()=>remUI())}
+  else if(b.dataset.kisrc){cfg.kiSrc=b.dataset.kisrc;saveC();fKiUI()}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.id)return;
+  if(t.id==='remOn'){if(t.checked)nPerm(true).then(()=>remSet({on:true}));else remSet({on:false})}
+  else if(t.id==='remH'&&t.value)remSet({h:t.value});
+  else if(t.id==='remEon'){if(t.checked)nPerm(true).then(()=>remSet({eon:true}));else remSet({eon:false})}
+  else if(t.id==='remEH'&&t.value)remSet({eh:t.value});
+  else if(t.id==='cbAuto'){cfg.cbAuto=t.checked;saveC();cbUI()}});
+document.addEventListener('toggle',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='cbD'&&t.open)cbMeta();if(t.id==='remD'&&t.open)remUI();if(t.id==='dgP'&&t.open)proRefresh()},true);
+
+// ---------- Start in der App ----------
+if(NAT){document.documentElement.classList.add('nat');
+  const N=LN();if(N&&NPLAT==='android'){nTry(N.createChannel({id:'timer',name:'Timer und Pausen',importance:5,sound:'beep.wav',vibration:true,visibility:1}));nTry(N.createChannel({id:'timerq',name:'Timer (ohne Ton)',importance:4,sound:'silent.wav',vibration:true,visibility:1}));nTry(N.createChannel({id:'remind',name:'Erinnerungen',importance:3}))}
+  const pause=()=>{nBgOn();nWidget();cbAutoMaybe()},resume=()=>{nBgOff();proRefresh();nWidget();nRemLater()};
+  document.addEventListener('visibilitychange',()=>{document.hidden?pause():resume()});
+  const A=NP('App');if(A){nTry(A.addListener('pause',pause));nTry(A.addListener('resume',resume))}
+  // Beim ersten Training einmal nach Mitteilungen fragen (für Pausen- und Intervalltöne bei gesperrtem Display)
+  document.addEventListener('click',e=>{if(e.target&&e.target.id==='go'&&!cfg.nAsk){cfg.nAsk=1;saveC();nPerm(true)}},true);
+  {const r0=render;render=function(){const x=r0.apply(this,arguments);nWidget();nRemLater();return x}}
+  setTimeout(()=>{proInit();nRemSched();nWidget();nBgOff()},0)}
+else setTimeout(()=>{proUI();remUI()},0);
+
 // Start
 function status(){const b=cfg.lastBk?' Letztes Backup: '+dd(fmt(new Date(cfg.lastBk)))+'.':' Noch kein Backup angelegt.';$('#st').textContent=(db?'Speicherort: privat in deinem Claude-Konto, zusätzlich eine Kopie in diesem Browser.':'Speicherort: nur in diesem Browser auf diesem Gerät. Lege regelmäßig ein Backup an.')+b}
 migrate();L();render();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 try{whlInit()}catch(e){}
-if('serviceWorker' in navigator&&document.querySelector('link[rel="manifest"]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&!window.Capacitor&&document.querySelector('link[rel="manifest"]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{
   try{
     if(!window.claude)return;
