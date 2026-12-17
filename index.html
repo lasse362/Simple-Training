@@ -894,6 +894,20 @@ nav button[data-t].on::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.95),
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[data-t].on::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 1px rgba(255,255,255,.45),0 0 18px rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.4)}}
 :root[data-theme="dark"] nav button[data-t].on::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 1px rgba(255,255,255,.45),0 0 18px rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.4)}
 nav button[data-t]{overflow:visible}
+
+/* ===== v171: Tab-Markierung wie v170 (Form, Leuchten, Animation), aber ohne Spiegel-Streifen – reines Glas ===== */
+nav button[data-t]::after{display:none}
+nav button[data-t]::before{-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%);
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.62))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.09))}}
+:root[data-theme="dark"] nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.09))}
+/* v171: Leiste und Markierung etwas durchsichtiger */
+:root{--navbg:rgba(255,255,255,.4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navbg:rgba(30,30,32,.52)}}
+:root[data-theme="dark"]{--navbg:rgba(30,30,32,.52)}
+nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.48))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}}
+:root[data-theme="dark"] nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
 </style>
 </head>
 <body>
@@ -1247,7 +1261,7 @@ nav button[data-t]{overflow:visible}
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 170</p>
+ <p class="ver" id="ver">Version 171</p>
 </section>
 </main>
 
