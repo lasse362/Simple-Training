@@ -543,6 +543,357 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 .probuy .btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .prorow{display:flex;gap:8px;align-items:center;margin:10px 0 0}.prorow .btn{flex:1;margin:0}
 #proL a{color:var(--fg);text-decoration:underline}.remwd{margin:0 0 8px}.remwd button{padding-left:0;padding-right:0;min-width:0}
+
+/* ===== Design „Apple“ (v169) ===== */
+/* ===== Design-Vorschau „Apple“: gruppierte Listen, Glas-Leiste, klare Typo ===== */
+:root{--bg:#f2f2f7;--card:#fff;--fg:#000;--mut:rgba(60,60,67,.6);--bd:rgba(60,60,67,.18);--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.08);--sg:#fff;
+  --sw-on:#34c759;--navbg:rgba(250,250,252,.72);--glass-bd:rgba(255,255,255,.7);--sh:0 8px 30px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --r:22px;--r2:14px;--fr:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--fg:#fff;--mut:rgba(235,235,245,.6);--bd:rgba(84,84,88,.55);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.16);--sg:#636366;--navbg:rgba(30,30,32,.7);--glass-bd:rgba(255,255,255,.08);--sh:0 8px 30px rgba(0,0,0,.5);--sw-on:#30d158}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--fg:#fff;--mut:rgba(235,235,245,.6);--bd:rgba(84,84,88,.55);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.16);--sg:#636366;--navbg:rgba(30,30,32,.7);--glass-bd:rgba(255,255,255,.08);--sh:0 8px 30px rgba(0,0,0,.5);--sw-on:#30d158}
+
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;background:var(--bg)}
+main{padding:6px 16px calc(110px + env(safe-area-inset-bottom,0px))}
+
+/* Große Titel wie in iOS */
+section::before{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.12;margin:14px 2px 18px}
+
+/* Karten = gruppierte Listen */
+.card{background:var(--card);border-radius:var(--r);padding:16px 16px;margin-bottom:16px;box-shadow:none}
+.card h2,.card h3,.card>b:first-child{font-size:17px;font-weight:600;letter-spacing:-.02em}
+label{font-size:13px;color:var(--mut);margin:12px 2px 6px;font-weight:500}
+.mut{color:var(--mut)}
+
+/* Felder */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select{background-color:var(--fill2)!important;border-radius:12px;padding:12px 14px;min-height:46px}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(var(--accR),.55);outline-offset:0}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:18px!important;padding-right:38px}
+
+/* Knöpfe: Kapseln */
+.big{border-radius:999px;min-height:54px;font-size:17px;font-weight:600;letter-spacing:-.02em;box-shadow:0 6px 18px rgba(var(--accR),.28)}
+.big:active,.btn:active,.end:active{transform:scale(.97);transition:transform .08s}
+.btn,.end{background:var(--fill);border-radius:999px;font-weight:600;color:var(--acc)}
+.cm button,.step button{background:var(--fill);border-radius:50%;color:var(--acc)}
+.cm button{width:40px;height:40px}
+.tdy{background:rgba(var(--accR),.12)!important;color:var(--acc)!important;border-radius:999px}
+
+/* Segment-Steuerung */
+.seg{background:var(--fill);border-radius:999px;padding:3px;gap:2px}
+.seg button{border-radius:999px;font-weight:600;color:var(--fg);opacity:.62;padding:7px 4px;transition:background .2s,opacity .2s}
+.seg button.on{background:var(--sg);opacity:1;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04)}
+#gsub{overflow-x:auto;scrollbar-width:none;margin-bottom:16px}#gsub::-webkit-scrollbar{display:none}
+#gsub button{flex:1 0 auto;padding:7px 12px}
+
+/* Schalter wie iOS */
+.tgl{border-top:.5px solid var(--bd);padding:12px 0;font-size:16px}
+.tgl input{width:51px;height:31px;border-radius:999px;background:var(--fill)!important;min-height:0}
+.tgl input::after{top:2px;left:2px;width:27px;height:27px;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:left .22s cubic-bezier(.3,1.3,.5,1)}
+.tgl input:checked{background:var(--sw-on)!important}.tgl.dlt input:checked{background:var(--acc)!important}
+.tgl input:checked::after{left:22px}
+
+/* Listen mit Haarlinien */
+li,.kv,.whl{border-bottom:.5px solid var(--bd)}
+li:last-child,.kv:last-child{border-bottom:0}
+
+/* Untere Leiste: schwebendes Glas */
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:999px;max-width:560px;margin:0 auto;
+  background:var(--navbg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:var(--sh),inset 0 0 0 .5px var(--glass-bd);border:0}
+nav button{font-size:10px;font-weight:500;letter-spacing:0;color:var(--fg);opacity:.72;padding:6px 0 5px;border-radius:999px;gap:3px;transition:background .2s,color .2s}
+nav button svg{width:23px;height:23px}
+nav button.on{opacity:1;color:var(--acc);background:rgba(var(--accR),.12);font-weight:600}
+nav button[data-t=d]{flex:1}
+
+/* Wochenring / Kopfkarten */
+#wgc,#crc{padding:14px 16px}
+.wgks b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.wgks small{color:var(--mut)}
+.stk{border-radius:999px;font-weight:600}
+
+/* Heute-Karte */
+#today{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:2px 0 4px}
+
+/* Kalender: ruhige Tage, heute als Kreis */
+.g{gap:2px}
+.g b{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;padding-bottom:4px}
+:where(#cal.g)>.cd{background:transparent}#cal.g>.cd{border-radius:12px;min-height:58px;padding:4px 2px;align-items:center}
+#cal.g>.cd span{font-size:16px;font-weight:500;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;flex:none}
+#cal.g>.cd.td{outline:0!important}
+#cal.g>.cd.td span{background:var(--acc);color:var(--on);font-weight:700}
+#cal.g>.cd.sl{background:var(--fill)!important}
+#cal.g>.cd .pill{font-size:9.5px;padding:1px 5px;border-radius:999px;margin-top:2px;max-width:100%}
+.cm b,.cm span{font-size:17px;font-weight:600;letter-spacing:-.02em}
+
+/* Zahlen rund & kräftig (Fitness-Look) */
+.kpi b,.zhd b,.st b,.tst b,#timer,.tmr,.big-num,.wgks small b,.yrv b{font-family:var(--fr);letter-spacing:-.01em}
+.kpi>div{background:var(--fill2)!important;border:0!important;border-radius:16px}
+.kpi b{font-size:24px;font-weight:700}
+
+/* Einstellungen: Zeilen mit farbigen Symbolen */
+.dgrp{margin-bottom:10px}
+.dgrp>summary{border:0!important;box-shadow:none!important;border-radius:var(--r);padding:12px 14px 12px 60px;position:relative;min-height:56px;background:var(--card)}
+.dgrp>summary b{font-size:17px;font-weight:500;letter-spacing:-.02em}
+.dgrp>summary span{font-size:13px;text-align:right;color:var(--mut)}
+.dgrp>summary svg{width:18px;height:18px;color:var(--mut);opacity:.6;transition:transform .2s}
+.dgrp[open]>summary svg{transform:rotate(180deg)}
+.dgrp>summary::before{content:"";position:absolute;left:14px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:9px;background:var(--ic,#8e8e93);
+  -webkit-mask:none}
+.dgrp>summary::after{content:"";position:absolute;left:20px;top:50%;width:20px;height:20px;margin-top:-10px;background:#fff;-webkit-mask:var(--im) center/contain no-repeat;mask:var(--im) center/contain no-repeat}
+#dgP{--ic:linear-gradient(135deg,#ff9f0a,#ff375f);--im:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.9L22 9.6l-5.4 4.7L18.2 22 12 18.3 5.8 22l1.6-7.7L2 9.6l7.1-.7z'/%3E%3C/svg%3E")}
+#dgD{--ic:linear-gradient(135deg,#0a84ff,#5e5ce6);--im:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4.5'/%3E%3Cpath d='M3.5 21c.8-4.3 4.2-7 8.5-7s7.7 2.7 8.5 7z'/%3E%3C/svg%3E")}
+#dgS{--ic:linear-gradient(135deg,#30d158,#0fb59b);--im:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='8' height='8' rx='2'/%3E%3Crect x='13' y='3' width='8' height='8' rx='2'/%3E%3Crect x='3' y='13' width='8' height='8' rx='2'/%3E%3Crect x='13' y='13' width='8' height='8' rx='2'/%3E%3C/svg%3E")}
+#dgE{--ic:linear-gradient(135deg,#8e8e93,#636366);--im:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.3 2h3.4l.5 2.6 1.7.8 2.3-1.4 2.4 2.4-1.4 2.3.8 1.7 2.6.5v3.4l-2.6.5-.8 1.7 1.4 2.3-2.4 2.4-2.3-1.4-1.7.8-.5 2.6h-3.4l-.5-2.6-1.7-.8-2.3 1.4-2.4-2.4 1.4-2.3-.8-1.7L2 13.7v-3.4l2.6-.5.8-1.7L4 5.8l2.4-2.4 2.3 1.4 1.7-.8zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z'/%3E%3C/svg%3E")}
+.dgrp[open]>summary{margin-bottom:10px}
+.dsec:not(.dgrp)>summary{border-radius:var(--r2)}
+
+/* Chips & Pillen */
+.chip{background:var(--fill);border:0;border-radius:999px;font-weight:500}
+.chip.on{background:var(--acc);color:var(--on)}
+
+/* Infotexte zurückhaltender */
+.hint{color:var(--mut);font-size:13px;line-height:1.38}
+#k .card>.mut.sm:last-child,#clg{font-size:12px}
+
+/* Sanfte Übergänge beim Tab-Wechsel */
+section.on{animation:sIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.on{animation:none}}
+
+html{background:var(--bg)}
+.hd:has(#ac:not([hidden])) #ttl{background-color:transparent!important;box-shadow:none!important;min-height:0;padding:2px 0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+
+/* Timer als „Live-Aktivität“: dunkles Glas, Phase als Farbe */
+#tmwrap{padding:8px 12px 6px;margin:-6px -16px 10px}
+#tm.ph{--pc:#0a84ff;background:rgba(20,20,22,.9)!important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-radius:28px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)!important;color:#fff}
+#tm.ph.work{--pc:#30d158}#tm.ph.rest{--pc:#ff9f0a}#tm.ph.prep{--pc:#bf5af2}
+#tm .pl{color:var(--pc);font-size:13px;font-weight:700;letter-spacing:0;display:flex;align-items:center;gap:6px}
+#tm .pl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc);box-shadow:0 0 10px var(--pc)}
+#tm .pv{font:700 42px/1.05 var(--fr);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#tm .pv2{font-family:var(--fr)}
+#tm .ps{color:rgba(255,255,255,.7)}
+#tm .pb{background:rgba(255,255,255,.14);height:6px}#tm .pb i{background:var(--pc)}
+#tm .end{background:rgba(255,255,255,.14)!important;color:#fff!important;border:0!important;border-radius:999px}
+.tot{font:700 26px var(--fr);font-variant-numeric:tabular-nums}
+.endb{border:0!important;border-radius:999px;background:rgba(255,59,48,.12)!important;color:#ff3b30!important;padding:8px 14px}
+
+/* Einstellungen: Unterpunkte als eine gruppierte Liste */
+.dgrp>summary span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.dgrp>.dsec:not(.dgrp){border-radius:0;margin:0;border-top:.5px solid var(--bd);padding:14px 16px}
+.dgrp>summary+.dsec:not(.dgrp){border-radius:var(--r) var(--r) 0 0;border-top:0}
+.dgrp>.dsec:not(.dgrp):last-child{border-radius:0 0 var(--r) var(--r)}
+.dgrp>summary+.dsec:not(.dgrp):last-child{border-radius:var(--r)}
+.dsec:not(.dgrp)>summary b{font-size:17px;font-weight:400;letter-spacing:-.02em}
+.dsec:not(.dgrp)>summary svg{width:16px;height:16px;opacity:.5}
+
+/* ===== Vorschau 3: Mittelweg ===== */
+:root{--navbg:rgba(255,255,255,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navbg:rgba(30,30,32,.62)}}
+:root[data-theme="dark"]{--navbg:rgba(30,30,32,.62)}
+nav{-webkit-backdrop-filter:blur(18px) saturate(200%);backdrop-filter:blur(18px) saturate(200%)}
+/* Karten bleiben, innen aber ruhiger: kaum Kästen in Kästen */
+.card{padding:18px;margin-bottom:18px}
+:root{--fill2:rgba(118,118,128,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fill2:rgba(118,118,128,.18)}}
+:root[data-theme="dark"]{--fill2:rgba(118,118,128,.18)}
+.kpi>div,.zhd>div,.yrv>div{background:var(--fill2)!important}
+.seg{background:rgba(118,118,128,.09)}
+.tgl{border-top-color:transparent}
+.cm button{background:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tm.ph{background:rgba(44,44,46,.92)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.6)!important}}
+:root[data-theme="dark"] #tm.ph{background:rgba(44,44,46,.92)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.6)!important}
+
+/* ===== Vorschau 4: Glas überall, sanft ===== */
+:root{--bg:#eef0f5;--card:rgba(255,255,255,.55);--glass:blur(22px) saturate(170%);--gbd:rgba(255,255,255,.65);--fill2:rgba(255,255,255,.55);
+  --blob1:rgba(90,200,250,.32);--blob2:rgba(175,82,222,.20);--blob3:rgba(52,199,89,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050507;--card:rgba(44,44,48,.5);--gbd:rgba(255,255,255,.08);--fill2:rgba(255,255,255,.07);
+  --blob1:rgba(10,132,255,.28);--blob2:rgba(191,90,242,.20);--blob3:rgba(48,209,88,.12)}}
+:root[data-theme="dark"]{--bg:#050507;--card:rgba(44,44,48,.5);--gbd:rgba(255,255,255,.08);--fill2:rgba(255,255,255,.07);
+  --blob1:rgba(10,132,255,.28);--blob2:rgba(191,90,242,.20);--blob3:rgba(48,209,88,.12)}
+/* farbiger, weicher Grund – damit das Glas etwas zum Verwischen hat */
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 35% at 12% 8%,var(--blob1),transparent 70%),radial-gradient(45% 40% at 95% 45%,var(--blob2),transparent 70%),radial-gradient(45% 35% at 20% 95%,var(--blob3),transparent 70%),var(--bg)}
+body{background:transparent!important}
+/* Karten = Milchglas, kaum Kontrast zum Grund */
+.card,.dgrp>summary,.dgrp>.dsec:not(.dgrp),#wgc,#crc{background:var(--card)!important;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:inset 0 0 0 .5px var(--gbd),0 1px 2px rgba(0,0,0,.03)!important}
+.dgrp>.dsec:not(.dgrp){border-top:.5px solid var(--bd)}
+/* Felder und Kacheln: helles Glas in der Karte */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select,.kpi>div,.zhd>div,.yrv>div,.tst>div{background-color:var(--fill2)!important;box-shadow:inset 0 0 0 .5px var(--gbd)!important}
+.seg{background:rgba(118,118,128,.1);box-shadow:inset 0 0 0 .5px var(--gbd)}
+.seg button.on{background:rgba(255,255,255,.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:rgba(255,255,255,.16)}}
+:root[data-theme="dark"] .seg button.on{background:rgba(255,255,255,.16)}
+.btn,.end{background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--gbd)}
+/* Großer Titel wird beim Scrollen zur Glas-Kopfzeile */
+#tmwrap>#tm{-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+/* Leiste: etwas mehr Glanz */
+nav{box-shadow:0 10px 30px rgba(0,0,0,.10),inset 0 0 0 .5px var(--gbd),inset 0 1px 0 rgba(255,255,255,.5)}
+nav button.on{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 .5px var(--gbd),0 1px 3px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{background:rgba(255,255,255,.12)}:root:not([data-theme="light"]) nav{box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 .5px var(--gbd)}}
+:root[data-theme="dark"] nav button.on{background:rgba(255,255,255,.12)}
+/* Vorschau 5: Grund ohne Farben, nur ein ganz leichter neutraler Verlauf */
+:root{--blob1:transparent;--blob2:transparent;--blob3:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blob1:transparent;--blob2:transparent;--blob3:transparent}}
+:root[data-theme="dark"]{--blob1:transparent;--blob2:transparent;--blob3:transparent}
+body::before{background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 45%),var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 45%),var(--bg)}}
+:root[data-theme="dark"] body::before{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 45%),var(--bg)}
+
+/* ===== Vorschau 6: Legende hinter ⓘ, kompakte Heute-Karte ===== */
+.tdyw{position:relative;align-items:center}
+.lgi{position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;padding:0;border:0;border-radius:50%;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.lgi svg{width:20px;height:20px}
+.lgi.on{color:var(--acc);background:var(--fill2)}
+p.lgx{display:none!important}
+p.lgx.show{display:block!important;margin:10px 0 0!important;padding:10px 12px;border-radius:14px;background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--gbd);font-size:12.5px;line-height:1.6;color:var(--mut);animation:sIn .2s ease}
+/* Heute-Karte */
+#hc:not(.hcx):not(:has(#ac:not([hidden]))) .hd,#hc:not(.hcx):not(:has(#ac:not([hidden]))) #notew{display:none!important}
+#hc:has(#ac:not([hidden])) .hcm{display:none}
+.hcm{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:10px 2px;border:0;background:none;color:var(--mut);font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.hcm span{flex:1}
+.hcm em{font-style:normal;font-size:13px;color:var(--acc);font-weight:600}
+.hcm svg{width:16px;height:16px;opacity:.6;transition:transform .2s}
+.hcx .hcm svg{transform:rotate(90deg)}
+#hc #go{margin-top:14px}
+#today::before{content:"Heute";display:block;font-size:13px;font-weight:600;color:var(--acc);letter-spacing:0;margin-bottom:2px}
+
+/* ===== Vorschau 6b: Training während des Satzes & Essen ===== */
+body:has(#tmwrap:not([hidden])) section#t::before{display:none}
+#tmwrap{margin-bottom:14px}
+.big.gr,.gr.big{background:#34c759!important;color:#fff;box-shadow:0 6px 18px rgba(52,199,89,.3)}
+/* Anstrengung 1–10 als ein Segment */
+.rpe{gap:0;background:rgba(118,118,128,.1);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 .5px var(--gbd)}
+.rpe button{border:0!important;background:none!important;border-radius:999px;padding:7px 0;font-weight:600;color:var(--fg);opacity:.7;font-family:var(--fr)}
+.rpe button.on{background:var(--acc)!important;color:var(--on);opacity:1;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+/* Stepper wie iOS: eine Kapsel mit − Zahl + */
+.step{gap:0;background:var(--fill2);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 .5px var(--gbd)}
+.step button{width:40px;height:40px;flex:none;background:none!important;box-shadow:none!important;font-size:22px;font-weight:400;display:grid;place-items:center;padding:0}
+.step input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){background:transparent!important;background-color:transparent!important;box-shadow:none!important;min-height:40px;padding:0 2px;font:700 20px var(--fr);font-variant-numeric:tabular-nums}
+.last{background:var(--fill2);color:var(--mut);border-radius:12px;box-shadow:inset 0 0 0 .5px var(--gbd)}
+.exsel .exnm,#exnm{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.setb{color:var(--mut)!important}
+/* Essen */
+#e .big,#e .btn{border-radius:999px}
+
+/* Tag im Kalender: Aktionen ohne Kasten, als ruhige Kapseln */
+.abw{background:none!important;border:0!important;padding:0!important;margin:8px 0 0!important}
+.abad,.ntad{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:8px 0 0!important;padding:10px 16px;border:0!important;border-radius:999px!important;background:rgba(var(--accR),.08)!important;color:var(--acc)!important;font-size:15px;font-weight:600;box-shadow:none!important}
+.ntad{background:var(--acc)!important;color:var(--on)!important}
+.dbar{font-size:20px;font-weight:700;letter-spacing:-.02em;padding:0 0 4px}
+.trd{margin-top:10px}
+.trd{background:var(--fill2)!important;border:0!important;border-radius:18px;box-shadow:inset 0 0 0 .5px var(--gbd)}
+.fdhero{padding:14px 16px}
+
+/* ===== v170: Heute (Erholung/Belastung), Belastung pro Woche, Verlauf ===== */
+.hz-rc{padding-top:20px}
+.hz-rings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.hz-rg{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hz-rg svg{width:112px;height:112px}
+.hz-rg circle{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.hz-rv{position:absolute;top:0;left:0;right:0;height:112px;display:grid;place-items:center;pointer-events:none}
+.hz-rv b{font:700 24px/1 var(--fr);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hz-rl{font-size:13px;font-weight:600;margin-top:6px}
+.hz-rg small{font-size:12px}
+.hz-rc .hz-h{font-size:19px;line-height:1.3;margin:0 0 10px}
+.hz-rec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--gbd)}
+.hz-rec span{font-size:14px;color:var(--mut)}.hz-rec b{font:700 18px var(--fr)}
+.hz-ck{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 10px;width:100%;text-align:left;padding:12px 14px;margin:0 0 6px;border:0;border-radius:14px;background:rgba(var(--accR),.08);color:var(--fg);font:inherit;cursor:pointer}
+.hz-ck span{font-weight:600;font-size:15px}.hz-ck small{grid-column:1;font-size:12.5px;color:var(--mut)}.hz-ck em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:var(--acc);font-weight:600}
+.hz-ck.done{background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--gbd)}.hz-ck.done span{color:#34c759}
+.hz-cq{display:grid;gap:12px;padding:12px;border-radius:16px;background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--gbd);margin-bottom:6px}
+.hz-q .hz-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.hz-q small{font-size:12px}
+.hz-q .seg button{font-family:var(--fr)}
+/* Belastung pro Woche */
+.bwk-h{margin:6px 0 2px;font-size:15px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bwk-h b{font:700 26px var(--fr);letter-spacing:-.02em}
+.bwk-c{font-size:13px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:3px 10px;border-radius:999px}
+.bwk-l{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0}
+.bwk-l span{display:inline-flex;align-items:center;gap:5px}.bwk-l span::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+/* Verlauf: Übung als großes Menü, Werte als Segment, Vergleich eingeklappt */
+#gsel>.gsr:first-child{grid-template-columns:1fr}
+#gsel>.gsr:first-child>div:not(#gx1w){display:none}
+#gx1w label{display:none}
+#gx1{font-size:20px!important;font-weight:700;letter-spacing:-.02em;min-height:50px}
+.vm{margin:10px 0 2px}
+.vm button{font-size:13px;white-space:nowrap}
+.vcmp{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;padding:8px 2px 0;cursor:pointer}
+.vcmp::after{content:" ›";display:inline-block;transition:transform .2s}.vcmp.on::after{transform:rotate(90deg)}
+#gsel:not(.vopen) #gr2,#gsel:not(.vopen) ~ #gsep{display:none!important}
+#gfx>details{margin-bottom:16px}
+#cal.wkv>.cd.wr{border-radius:14px}
+
+/* ===== v170: Übersicht im Kalender – ruhiger, wie der Rest ===== */
+#ovc .ovh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#ovc .ovh b{font-size:20px;font-weight:700;letter-spacing:-.025em}
+#ovc .ovb{border:0;border-radius:999px;background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--gbd);color:var(--acc);font-weight:600;font-size:14px;padding:7px 14px}
+#ovc .ovsg button{font-size:12.5px;padding:7px 0}
+#ovc .cm{margin:8px 0 10px}
+#ovc .cm b{font-size:15px;font-weight:600}
+/* Große Kacheln: Zahl groß und rund, Beschriftung klein, ▾ nur dezent */
+#msum .kpi{gap:10px}
+#msum .kpi>div{border-radius:18px;padding:14px 14px 12px;min-height:0}
+#msum .kpi>div>b{display:block;font:700 clamp(19px,5.6vw,24px)/1.15 var(--fr);letter-spacing:-.02em;white-space:nowrap;padding-right:10px}
+#msum .kpi>div>span{display:block;font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.3}
+#msum .kpi>div>small{display:block;margin-top:4px}
+#msum .kpi>div>em{opacity:.35;font-size:10px;top:auto;bottom:10px;right:12px}
+#msum .kpi i.up,#msum .kpi .up{color:#34c759;font-style:normal;font-weight:600}
+#msum .kpi i.dn,#msum .kpi .dn{color:#ff3b30;font-style:normal;font-weight:600}
+/* Details: als Textzeile statt grauem Balken */
+#ovc .ovmore{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:12px 0 4px;padding:8px;border:0;background:none!important;color:var(--acc);font-size:14px;font-weight:600;box-shadow:none!important}
+#ovd .ovtb{margin:6px 0 14px}
+#ovd .msc{font-size:15px;font-weight:600;color:var(--fg);text-transform:none;letter-spacing:-.01em;margin:18px 0 8px}
+#ovd #rvc>div:first-child .msc{margin-top:4px}
+#ovd .wbar{height:10px;border-radius:999px;overflow:hidden;gap:2px}
+#ovd .wbar i{border-radius:0}
+#ovd .osg{gap:8px}
+#ovd .ost{background:var(--fill2)!important;box-shadow:inset 0 0 0 .5px var(--gbd);border:0!important;border-radius:14px;padding:10px 12px}
+#ovd .ost b{font:700 18px/1.2 var(--fr);letter-spacing:-.01em;white-space:nowrap}
+#ovd .ost span{font-size:12.5px;color:var(--mut)}
+#ovd .ost small{font-size:11.5px;color:var(--mut)}
+/* Wochentage: ruhige Säulen, stärkster Tag in Akzentfarbe */
+#ovd .owd i{border-radius:7px 7px 3px 3px}
+#ovd .owd i.lo{background:rgba(118,118,128,.28)!important}
+#ovd .owd span{font-size:11.5px;color:var(--mut)}
+/* Highlights: Liste wie in den iOS-Einstellungen */
+#ovd .whl{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-bottom:.5px solid var(--bd)}
+#ovd .whl:last-child{border-bottom:0}
+#ovd .wic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;background:var(--fill2);box-shadow:inset 0 0 0 .5px var(--gbd)}
+#ovd .whl>span:not(.wic){font-size:15px}
+#ovd .whl>b{font-size:15px;font-weight:600;text-align:right}
+
+.vmm{position:relative;overflow:hidden}
+.vmsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;min-height:0!important;-webkit-appearance:menulist;appearance:auto;background:none!important}
+
+/* ===== v170: Tab-Leiste – ovale Glas-Kapsel mit Reflexion, Namen passen ===== */
+nav{padding:5px;gap:0}
+nav button{flex:1 1 0;min-width:0;position:relative;isolation:isolate;border-radius:999px;padding:7px 0 6px;font-size:9.5px;letter-spacing:-.15px;white-space:nowrap;overflow:hidden;text-overflow:clip;background:none!important;box-shadow:none!important}
+nav button[data-t=d]{flex:1.35 1 0}
+nav button svg{width:22px;height:22px}
+nav button::before{content:"";position:absolute;inset:0;border-radius:999px;z-index:-1;opacity:0;transform:scale(.86);transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1);
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.4) 52%,rgba(255,255,255,.7) 100%);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.95),inset 0 1px 1.5px rgba(255,255,255,1),inset 0 -2px 4px rgba(0,0,0,.05),0 4px 14px rgba(var(--accR),.16),0 0 0 .5px rgba(0,0,0,.05)}
+nav button::after{content:"";position:absolute;left:14%;right:14%;top:2px;height:42%;border-radius:999px 999px 60% 60%/999px 999px 100% 100%;z-index:-1;opacity:0;transition:opacity .25s;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+nav button.on::before{opacity:1;transform:none}
+nav button.on::after{opacity:.75}
+nav button.on{color:var(--acc);opacity:1;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button::before{background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.07) 52%,rgba(255,255,255,.16) 100%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 1px rgba(255,255,255,.45),0 0 16px rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.4)}
+  :root:not([data-theme="light"]) nav button::after{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}}
+:root[data-theme="dark"] nav button::before{background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.07) 52%,rgba(255,255,255,.16) 100%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 1px rgba(255,255,255,.45),0 0 16px rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.4)}
+:root[data-theme="dark"] nav button::after{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+@media (prefers-reduced-motion:reduce){nav button::before{transition:none}}
+nav button[data-t]{width:auto;height:auto;margin:0;max-width:none}
+/* aktiver Tab wird breiter → ovale Kapsel; die anderen rücken zusammen */
+nav button[data-t]{transition:flex-grow .35s cubic-bezier(.3,1.2,.5,1),color .2s}
+nav button[data-t].on{flex-grow:1.6}
+nav button[data-t=d].on{flex-grow:1.8}
+nav button[data-t]::before{inset:0 1px}
+nav button[data-t] {letter-spacing:-.2px}
+@media (prefers-reduced-motion:reduce){nav button[data-t]{transition:none}}
+nav button[data-t=d]{flex-grow:1.5}
+nav button[data-t].on::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.95),inset 0 1px 1.5px #fff,inset 0 -2px 4px rgba(0,0,0,.05),0 0 14px rgba(255,255,255,.9),0 4px 16px rgba(var(--accR),.18),0 0 0 .5px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[data-t].on::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 1px rgba(255,255,255,.45),0 0 18px rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.4)}}
+:root[data-theme="dark"] nav button[data-t].on::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 1px rgba(255,255,255,.45),0 0 18px rgba(255,255,255,.16),0 4px 14px rgba(0,0,0,.4)}
+nav button[data-t]{overflow:visible}
 </style>
 </head>
 <body>
@@ -731,7 +1082,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
  <div id="gu"></div>
  <div id="gv" hidden>
  <div class="card" id="gcard">
-  <div id="gsel"><div class="gsr"><div id="gx1w"><label for="gx1">Übung</label><select id="gx1"></select></div><div><label for="gm1">Faktor</label><select id="gm1"></select></div></div><div class="gsr" id="gr2"><div id="gx2w"><label for="gx2">2. Übung (optional)</label><select id="gx2"></select></div><div id="gm2w"><label for="gm2">2. Faktor (optional)</label><select id="gm2"></select></div></div><p id="mainhint" class="mut sm hint" style="margin:4px 0 0" hidden>Tipp: Lege im Tab „Einstellungen“ deine Hauptübungen fest. Dann stehen hier nur diese zur Auswahl.</p></div><div class="seg" id="gsep" hidden style="margin-top:10px"><button data-gsep="1">Getrennt</button><button data-gsep="0">Zusammen</button></div>
+  <div id="gsel"><div class="gsr"><div id="gx1w"><label for="gx1">Übung</label><select id="gx1"></select></div><div><label for="gm1">Faktor</label><select id="gm1"></select></div></div><div class="seg vm" id="vm"></div><button class="vcmp" id="vcmp" type="button" aria-expanded="false">Mit 2. Übung vergleichen</button><div class="gsr" id="gr2"><div id="gx2w"><label for="gx2">2. Übung (optional)</label><select id="gx2"></select></div><div id="gm2w"><label for="gm2">2. Faktor (optional)</label><select id="gm2"></select></div></div><p id="mainhint" class="mut sm hint" style="margin:4px 0 0" hidden>Tipp: Lege im Tab „Einstellungen“ deine Hauptübungen fest. Dann stehen hier nur diese zur Auswahl.</p></div><div class="seg" id="gsep" hidden style="margin-top:10px"><button data-gsep="1">Getrennt</button><button data-gsep="0">Zusammen</button></div>
   <div id="gz"><div class="seg" style="margin:10px 0 6px"><button data-gz="a">Alles</button><button data-gz="y">Jahr</button><button data-gz="h">6 Mon.</button><button data-gz="m">Monat</button><button data-gz="w">Woche</button></div></div>
   <div class="cw"></div>
   <div class="gzn" id="gzn" hidden><button data-gzm="-1" aria-label="Zurück">‹</button><button class="gzlb" id="gzl" aria-label="Zeitraum wählen"></button><button data-gzm="1" aria-label="Weiter">›</button></div>
@@ -896,7 +1247,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 168</p>
+ <p class="ver" id="ver">Version 170</p>
 </section>
 </main>
 
@@ -2187,7 +2538,7 @@ const xFmt=(k,span)=>span>300?MON[+k.slice(5,7)-1].slice(0,3)+' '+k.slice(2,4):k
 function svgBars(v,labs,o){o=o||{};const W=320,H=o.h||150,pl=30,pr=8,pt=12,pb=20,ax=niceAx(0,Math.max(...v,o.line||0,1)*1.08),mx=ax.hi,bw=(W-pl-pr)/v.length,tk=ax.ticks.filter((t,i,a)=>a.length<=5||i%2===0);
   let r='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(o.al||'Diagramm')+'">';
   tk.forEach(t=>{const y=pt+(H-pt-pb)*(1-t/mx);r+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)" stroke-width=".6"/><text x="'+(pl-4)+'" y="'+(y+3)+'" text-anchor="end" font-size="8.5" fill="var(--mut)">'+Math.round(t).toLocaleString('de-DE')+'</text>'});
-  v.forEach((x,i)=>{const h=(H-pt-pb)*x/mx,last=i===v.length-1;r+='<rect x="'+(pl+i*bw+bw*.18)+'" y="'+(H-pb-h)+'" width="'+bw*.64+'" height="'+Math.max(0,h)+'" rx="3" fill="'+(o.col||'#2563eb')+'" opacity="'+(last?1:.45)+'"/>';
+  v.forEach((x,i)=>{const h=(H-pt-pb)*x/mx,last=i===v.length-1;r+='<rect x="'+(pl+i*bw+bw*.18)+'" y="'+(H-pb-h)+'" width="'+bw*.64+'" height="'+Math.max(0,h)+'" rx="3" fill="'+(o.cols?o.cols[i]:(o.col||'#2563eb'))+'" opacity="'+(o.cols?(last?.5:1):(last?1:.45))+'"/>';
     if(o.vl&&last&&x>0)r+='<text x="'+(pl+i*bw+bw/2)+'" y="'+(H-pb-h-4)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+(o.col||'#2563eb')+'">'+f1(x)+'</text>';
     if(i%(v.length>8?3:1)===(v.length-1)%(v.length>8?3:1))r+='<text x="'+(pl+i*bw+bw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="8.5" fill="var(--mut)">'+esc(o.xl?o.xl[i]:'')+'</text>'});
   if(o.line!=null&&o.line>0){const y=pt+(H-pt-pb)*(1-o.line/mx);r+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#d97706" stroke-dasharray="4 3" stroke-width="1.3"/><text x="'+(W-pr)+'" y="'+(y-3)+'" text-anchor="end" font-size="8" fill="#d97706">Ø</text>'}
@@ -2260,8 +2611,14 @@ function tfInit(){const el=$('#tfw');if(!el||el.dataset.z)return;el.dataset.z=1;
 function renderOv(){const el=$('#gu'),W=weekLoads(12);
   if(!W.some(x=>x.n)){el.innerHTML='<div class="card"><p class="mut sm" style="margin:0">Sobald du Trainings abgeschlossen hast, siehst du hier deine Wochenbelastung sowie Plateau- und Erholungs-Hinweise.</p></div>';return}
   const cur=W[11],WO=W.map(x=>offIn(x.w,dPlus(x.w,7))),av=Math.round(avg(W.slice(7,11).filter((x,i)=>WO[i+7]<4).map(x=>x.l))||0),est=W.reduce((a,x)=>a+x.est,0),xl=W.map(x=>x.w.slice(8,10)+'.'+x.w.slice(5,7)+'.');
-  let h='<div class="card"><b>Belastungs-Score pro Woche</b><p class="mut sm hint" style="margin:2px 0 6px">Minuten × Anstrengung, angepasst an die Tagesform. Orange = Schnitt der letzten 4 Wochen'+(WO.slice(7,11).some(x=>x>=4)?' (ohne Krankheitswochen)':'')+'.</p>'+svgBars(W.map(x=>x.l),W.map(x=>'Woche ab '+dd(x.w)),{xl,line:av,al:'Belastungs-Score der letzten 12 Wochen',vl:true,tips:W.map(x=>'Woche ab '+dd(x.w)+'\nScore '+x.l.toLocaleString('de-DE')+' · '+x.n+' Training'+(x.n===1?'':'s')+(x.est?'\n'+x.est+' davon ohne Bewertung (geschätzt)':'')+(WO[W.indexOf(x)]?'\n🤒 '+WO[W.indexOf(x)]+' Tage krank / verletzt':'')+(av?'\nØ 4 Wochen davor: '+av.toLocaleString('de-DE'):''))})
-    +'<div class="kv"><span>Diese Woche</span><span>'+cur.l+' ('+cur.n+' Training'+(cur.n===1?'':'s')+')</span></div><div class="kv"><span>Ø der 4 Wochen davor</span><span>'+av+'</span></div>'
+  const BW=(i,n)=>{const P=[];for(let j=Math.max(0,i-n);j<i;j++)if(WO[j]<4&&W[j].l>0)P.push(W[j].l);return P.length?avg(P):0};
+  const amp=(l,a)=>{if(!a)return null;const r=l/a;return r>1.5?['deutlich mehr als üblich','#ff3b30','Sprunghaft mehr erhöht das Verletzungsrisiko. Lieber über mehrere Wochen steigern.']:r>1.3?['mehr als üblich','#ff9500','Okay für eine Woche, aber nicht mehrere hintereinander.']:r<.8?['weniger als üblich','#8e8e93','Gut für eine Erholungswoche. Dauerhaft weniger heißt langsamer Fortschritt.']:['im üblichen Bereich','#34c759','Gleichmäßig. So baust du am sichersten auf.']};
+  const BC=W.map((x,i)=>{if(!x.l)return'#c7c7cc';const z=amp(x.l,BW(i,4));return z?z[1]:'#34c759'}),lw=W[10],aLw=BW(10,4),zL=amp(lw.l,aLw);
+  let h='<div class="card bwk"><b>Belastung pro Woche</b>'
+    +(zL?'<p class="bwk-h">Letzte Woche <b>'+lw.l.toLocaleString('de-DE')+'</b> <span class="bwk-c" style="--c:'+zL[1]+'">'+zL[0]+'</span></p><p class="mut sm" style="margin:0 0 6px">'+zL[2]+'</p>':'<p class="mut sm" style="margin:2px 0 6px">Nach ein paar Wochen Training siehst du hier, ob eine Woche üblich, mehr oder weniger war.</p>')
+    +svgBars(W.map(x=>x.l),W.map(x=>'Woche ab '+dd(x.w)),{xl,line:av,cols:BC,al:'Belastung der letzten 12 Wochen',vl:true,tips:W.map(x=>'Woche ab '+dd(x.w)+'\nScore '+x.l.toLocaleString('de-DE')+' · '+x.n+' Training'+(x.n===1?'':'s')+(x.est?'\n'+x.est+' davon ohne Bewertung (geschätzt)':'')+(WO[W.indexOf(x)]?'\n🤒 '+WO[W.indexOf(x)]+' Tage krank / verletzt':'')+(av?'\nØ 4 Wochen davor: '+av.toLocaleString('de-DE'):''))})
+    +'<div class="kv"><span>Diese Woche bisher</span><span>'+cur.l.toLocaleString('de-DE')+' · '+cur.n+' Training'+(cur.n===1?'':'s')+'</span></div><div class="kv"><span>Ø der letzten 4 Wochen (Linie)</span><span>'+av.toLocaleString('de-DE')+'</span></div>'
+    +'<p class="mut sm xi bwk-l"><span style="--c:#34c759">üblich</span><span style="--c:#ff9500">mehr</span><span style="--c:#ff3b30">deutlich mehr</span><span style="--c:#8e8e93">weniger</span></p><p class="mut sm xi" style="margin:4px 0 0">Belastung = Minuten × Anstrengung (1–10), die du nach dem Training angibst. Die Farbe vergleicht jede Woche mit den 4 Wochen davor. Die aktuelle Woche ist blass, weil sie noch läuft.</p>'
     +(est?'<p class="mut sm xi" style="margin:8px 0 0">'+est+' Training'+(est===1?'':'s')+' ohne Bewertung, daher geschätzt. Bewerte nach dem Training für genauere Werte.</p>':'')+'</div>';
   const{M,pls,pl,ft,many,ln,fl,kEr,kFt}=warnState();
   const tip=(t,w)=>'<div style="margin-top:8px">💡 '+esc(t)+'<br><span class="mut sm xi">Warum: '+esc(w)+'</span></div>';
@@ -2696,6 +3053,25 @@ function tipAt(cx){const svg=$('#hzs'),tip=$('#hztip'),G=svg&&svg._g;if(!G)retur
   tip.innerHTML='<b>'+WDS[dOf(k).getDay()]+', '+ds(k)+'</b><br>Fitness '+nf(Fv(x))+' · Ermüdung '+nf(Ev(x))+'<br>Form '+sg(Math.round(FO(x)))+' · <span style="color:'+ST[s0][2]+'">'+ST[s0][0]+'</span><br>'+(trs.length?trs.map(esc).join(', '):'<span class="mut">kein Training</span>')+(ab?'<br><span style="color:'+ABC[ab.t]+'">'+ABN[ab.t]+(ab.n?' · '+esc(ab.n):'')+'</span>':'')+(re?'<br><span style="color:'+RE+'">Wiedereinstieg</span>':'');
   tip.hidden=false;const pxl=px/400*r.width,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-tw,pxl-tw/2))+'px'}
 function lastSets(ex){for(let j=C.ks.length-1;j>=0;j--){const d=days[C.ks[j]],S=(d.sets||[]).filter(s=>s.ex===ex);if(S.length)return{k:C.ks[j],S}}return null}
+
+let ckOpen=false;
+function loadsBy(){const L={};C.ks.forEach(k=>{const d=days[k];if(!d.ended)return;const q=k.slice(0,10);L[q]=(L[q]||0)+dayLoad(d).l});return L}
+// typisches Training = Median der Trainings der letzten 6 Wochen (sonst aller)
+function typLoad(n1){const g=k=>dayLoad(days[k]).l,R=C.ks.filter(k=>{const n=dn(k.slice(0,10));return n<n1&&n>=n1-42}).map(g).filter(x=>x>0),A=(R.length>=3?R:C.ks.map(g).filter(x=>x>0)).sort((a,b)=>a-b);return A.length?A[Math.floor(A.length/2)]:0}
+// Erholung 0–100: Last der letzten Tage (gestern zählt voll, danach schnell weniger) im Vergleich zu dem, was du gewohnt bist; optional Morgen-Check
+function recov(T){const n1=dn(T),L=loadsBy(),lv=n=>L[kOf(n)]||0;let tr=null;
+  if(C.ks.filter(k=>days[k].ended).length>=3){let c28=0;for(let d=1;d<=28;d++)c28+=lv(n1-d);c28/=28;let cl=0,cn=0;for(let d=1;d<=180&&n1-d>=C.first;d++){cl+=lv(n1-d);cn++}cl=cn?cl/cn:0;const ch=Math.max(c28,cl*.5);
+    let F=0,E=0;for(let d=1;d<=7;d++){const w=Math.exp(-(d-1)/1.5);F+=lv(n1-d)*w;E+=w}const q=ch>0?F/(ch*E):0;tr=Math.max(5,Math.min(99,Math.round(100-40*(q-.5))))}
+  const ck=(cfg.chk||{})[T],full=!!(ck&&ck.s&&ck.m&&ck.e),cv=full?Math.round(((ck.s-1)+(5-ck.m)+(ck.e-1))/12*100):null;
+  return{v:tr==null?cv:cv==null?tr:Math.round((tr+cv)/2),tr,cv,ck:ck||{},full}}
+const rCol=v=>v==null?'var(--mut)':v>=67?'#34c759':v>=34?'#ffb800':'#ff3b30';
+function ring(f,col,val,lab,sub){const r=40,c=2*Math.PI*r,o=c*(1-Math.max(0,Math.min(1,f)));return'<div class="hz-rg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--fill)" stroke-width="9"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 50 50)"/></svg><div class="hz-rv"><b>'+val+'</b></div><span class="hz-rl">'+lab+'</span>'+(sub?'<small class="mut">'+sub+'</small>':'')+'</div>'}
+const CKQ=[['s','Schlaf','schlecht','super'],['m','Muskelkater','keiner','stark'],['e','Energie','leer','voll']];
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hzk],[data-hzck]');if(!b||!b.closest('#h'))return;
+  if(b.dataset.hzk){ckOpen=!ckOpen;render();return}
+  const q=b.dataset.hzck.split(':'),T=today();cfg.chk=cfg.chk||{};const o=cfg.chk[T]=Object.assign({},cfg.chk[T]);o[q[0]]=+q[1];
+  const lim=kOf(dn(T)-120);Object.keys(cfg.chk).forEach(k=>{if(k<lim)delete cfg.chk[k]});
+  if(o.s&&o.m&&o.e)ckOpen=false;saveC();render()});
 function render(){const el=$('#h');if(!el)return;const c=calc();
   if(!c){el.innerHTML='<div class="card"><p class="hz-lbl">Heute</p><h2 class="hz-h">Noch keine Trainings.</h2><p class="mut sm">Sobald du trainierst, zeigt dir der Form-Kompass hier, wo du stehst.</p></div>';return}
   const T=today(),n1=dn(T),last=at(n1),fo=FO(last),st=stOf(fo),pl=planned(T).filter(i=>tpl[i]&&!pDone(T,i)),plK=pl.find(i=>(tpl[i].type||'kraft')==='kraft'),run=curK();
@@ -2704,16 +3080,21 @@ function render(){const el=$('#h');if(!el)return;const c=calc();
   const SEN={frisch:'Du bist ausgeruht. Guter Tag für einen Bestwert.',bereit:'Du bist bereit für ein normales, auch schweres Training.',aufbau:'Du steckst mitten im Aufbau. Trainiere wie geplant, aber ohne Maximalversuche.',muede:'Viel Last in kurzer Zeit. Heute lieber locker oder Mobility.'};
   const offNow=isOff(T),reNow=!offNow&&noBase(T),W=goalWeeks(),cw=monOf(T),G=goalEff(cw),gx=W[cw]||{n:0},GS=gAny(G)?goalSeries(W):null,t0=dOf(T);
   let h='<div class="hz-top"><div><small class="mut">'+WDL[t0.getDay()]+', '+t0.getDate()+'. '+MON[t0.getMonth()]+'</small><h1 class="hz-t">Heute</h1></div>'+(GS?'<div class="hz-stk">🔥 '+GS.n+' <small>'+(GS.n===1?'Woche':'Wochen')+'</small></div>':'')+'</div>';
-  // Form-Kompass
-  h+='<div class="card hz-fk"><p class="hz-lbl">Form-Kompass</p><span class="hz-chip '+ST[st][1]+'"><i></i>'+ST[st][0]+'</span><h2 class="hz-h" style="margin-top:8px">'+(offNow?'Du bist als '+ABN[abD(T).o.t]+' eingetragen. Gute Besserung, Erholung geht vor.':SEN[st]+(plK&&st!=='muede'?' '+esc(tpl[plK].name)+' passt.':''))+'</h2>'
-   +'<p class="mut sm hz-sub">Fitness bei '+nf(Fv(last))+' von 100 (dein Höchststand im letzten Jahr)'+(few?'':', in 6 Wochen '+sg(Math.round(dF)))+'. Die Ermüdung liegt '+(fo>=0?'darunter':'darüber')+'.</p>'
-   +(few?'<p class="hz-hint">Noch wenig Daten: Nach etwa 3 Wochen Training wird der Kompass aussagekräftig.</p>':'')
-   +(reNow?'<p class="hz-hint" style="background:rgba(124,58,237,.1)">Du bist im Wiedereinstieg. Steiger dich langsam, diese Tage zählen nicht als Startwert.</p>':'')
-   +(!offNow&&lf&&lf.v<=2&&n1-dn(lf.k)<=7&&(st==='frisch'||st==='bereit')?'<p class="hz-hint">Deine letzte Tagesform ('+ds(lf.k)+') war nur '+lf.v+' von 5, obwohl die Zahlen gut aussehen. Starte vorsichtig und steiger dich, wenn es sich gut anfühlt.</p>':'')
-   +'<div class="hz-mx"><div><b style="color:var(--acc)">'+nf(Fv(last))+'</b><span>Fitness</span></div><div><b style="color:#d97706">'+nf(Ev(last))+'</b><span>Ermüdung</span></div><div><b>'+sg(Math.round(fo))+'</b><span>Form</span></div></div>'
-   +'<div class="seg hz-seg">'+[[42,'6 Wochen'],[91,'3 Monate'],[365,'1 Jahr']].map(r=>'<button data-hzr="'+r[0]+'"'+(rng===r[0]?' class="on"':'')+'>'+r[1]+'</button>').join('')+'</div>'
-   +'<div class="hz-ch"><svg id="hzs" viewBox="0 0 400 210" role="img" aria-label="Verlauf von Fitness und Ermüdung"></svg><div class="hz-tip" id="hztip" hidden></div></div><div class="hz-lg" id="hzlg"></div>'
-   +'<button class="hz-lnk" data-hzo="calc">Wie rechnet der Form-Kompass?</button></div>';
+  // Erholung & Belastung (wie Whoop, aus deinen eigenen Angaben)
+  {const R=recov(T),typ=typLoad(n1),B=sum(c.ks.filter(k=>k.slice(0,10)===T&&days[k].ended).map(k=>dayLoad(days[k]).l)),v=R.v,cl=rCol(v);
+   const rg=v==null?null:v>=67?[.9,1.3]:v>=34?[.6,1]:[0,.5],rd=x=>Math.round(x*typ/10)*10;
+   const msg=offNow?'Du bist als '+ABN[abD(T).o.t]+' eingetragen. Gute Besserung, Erholung geht vor.':v==null?'Noch zu wenig Daten für deine Erholung.':v>=67?'Gut erholt. Heute geht auch ein hartes Training.'+(plK?' '+esc(tpl[plK].name)+' passt.':''):v>=34?'Mittel erholt. Normal trainieren, ohne Maximalversuche.':'Wenig erholt. Heute lieber locker, Mobility oder Pause.';
+   h+='<div class="card hz-rc"><div class="hz-rings">'+ring(v==null?0:v/100,cl,v==null?'–':v+' %','Erholung',v==null?'':v>=67?'gut':v>=34?'mittel':'wenig')
+     +ring(typ?B/(typ*1.5):0,'var(--acc)',B?nf(B):'0','Belastung heute',typ?'typisch '+nf(rd(1)):'')+'</div>'
+     +'<h2 class="hz-h">'+msg+'</h2>'
+     +(rg&&typ&&!offNow?'<p class="hz-rec"><span>Empfohlene Belastung heute</span><b>'+(rg[0]?nf(rd(rg[0]))+'–':'bis ')+nf(rd(rg[1]))+'</b></p>':'')
+     +(v==null&&!offNow?'<p class="mut sm hz-sub">Trainiere ein paar Mal und bewerte danach die Anstrengung, oder mach unten den Morgen-Check.</p>':'')
+     +(reNow?'<p class="hz-hint" style="background:rgba(124,58,237,.1)">Du bist im Wiedereinstieg. Steiger dich langsam, diese Tage zählen nicht als Startwert.</p>':'')
+     +(!offNow&&lf&&lf.v<=2&&n1-dn(lf.k)<=7&&v!=null&&v>=67?'<p class="hz-hint">Deine letzte Tagesform ('+ds(lf.k)+') war nur '+lf.v+' von 5. Starte vorsichtig und steiger dich, wenn es sich gut anfühlt.</p>':'');
+   if(R.full&&!ckOpen)h+='<button class="hz-ck done" data-hzk="1"><span>✓ Morgen-Check</span><small>Schlaf '+R.ck.s+' · Muskelkater '+R.ck.m+' · Energie '+R.ck.e+'</small><em>ändern</em></button>';
+   else if(!ckOpen)h+='<button class="hz-ck" data-hzk="1"><span>Morgen-Check</span><small>3 kurze Fragen machen die Erholung genauer</small><em>›</em></button>';
+   else h+='<div class="hz-cq">'+CKQ.map(q=>'<div class="hz-q"><div class="hz-row"><b>'+q[1]+'</b><small class="mut">1 = '+q[2]+' · 5 = '+q[3]+'</small></div><div class="seg">'+[1,2,3,4,5].map(n=>'<button data-hzck="'+q[0]+':'+n+'"'+(R.ck[q[0]]===n?' class="on"':'')+'>'+n+'</button>').join('')+'</div></div>').join('')+'<button class="hz-lnk" data-hzk="1">Schließen</button></div>';
+   h+='<button class="hz-lnk" data-hzo="calc">Wie rechnet die App das?</button></div>'}
   // Heute dran
   const step=+cfg.progKg||2.5;
   h+='<div class="card"><p class="hz-lbl">Heute dran</p>'+(run?'<p class="sm" style="margin:0 0 6px">Ein Training läuft gerade.</p>':'')+(pl.length?pl.map(i=>{const t=tpl[i],ty=t.type||'kraft';
@@ -2732,11 +3113,11 @@ function render(){const el=$('#h');if(!el)return;const c=calc();
   const IN=[];
   {const A=(cfg.ab||[]).filter(e=>e.t!=='u'&&e.b<T&&dn(e.a)>c.first).sort((a,b)=>a.a<b.a?1:-1)[0];if(A){const a=dn(A.a),b=dn(A.b),pre=at(a-1);if(pre&&Fv(pre)>0){let mn=Fv(pre);for(let n=a;n<=Math.min(n1,b+(A.re||0)+14);n++){const x=at(n);if(x)mn=Math.min(mn,Fv(x))}
     let rec=null;for(let n=b+1;n<=n1;n++){const x=at(n);if(x&&Fv(x)>=Fv(pre)*.97){rec=n-b;break}}const drop=Math.round((Fv(pre)-mn)/Fv(pre)*100),wer=A.t==='v'?'der Verletzung':'der Krankheit';
-    IN.push({k:'Comeback',c:RE,h:rec?'Nach '+wer+' warst du nach '+rec+' Tagen wieder auf deinem alten Stand.':'Seit '+wer+' baust du wieder auf.',p:(A.n?esc(A.n)+', ':'')+ds(A.a)+'–'+ds(A.b)+': Die Fitness fiel um '+drop+' %. Der Wiedereinstieg zählt nicht als Startwert, deine Verläufe bleiben fair.',go:'Im Kalender ansehen',a:'cal:'+A.a})}}}
+    IN.push({k:'Comeback',c:RE,h:rec?'Nach '+wer+' warst du nach '+rec+' Tagen wieder auf deinem alten Stand.':'Seit '+wer+' baust du wieder auf.',p:(A.n?esc(A.n)+', ':'')+ds(A.a)+'–'+ds(A.b)+': Dein Trainingsstand fiel um '+drop+' %. Der Wiedereinstieg zählt nicht als Startwert, deine Verläufe bleiben fair.',go:'Im Kalender ansehen',a:'cal:'+A.a})}}}
   {const P=(cfg.main||[]).map(e=>{try{const p=plateau(e);return p&&p.plat?{e,p}:null}catch(x){return null}}).filter(Boolean).sort((a,b)=>b.p.tD-a.p.tD)[0];if(P){const t=P.p.tips[0]||[];IN.push({k:'Plateau',c:'#d97706',h:esc(P.e)+': seit '+Math.max(1,Math.round(P.p.tD/7))+' Wochen kein neuer Bestwert.',p:esc((t[1]||'')+' '+(t[0]||'')),go:'Verlauf '+esc(P.e)+' öffnen',a:'ex:'+P.e})}}
   {const pr=[];c.ks.filter(k=>k>=kOf(n1-21)&&isK(days[k])).forEach(k=>{const d=days[k],f=pbFlags(k,d);(d.sets||[]).forEach((s,i)=>{if(f[i])pr.push({k,s})})});if(pr.length){const ex=[...new Set(pr.map(x=>x.s.ex))],b=pr[pr.length-1];
     IN.push({k:'Bestwerte',c:'var(--ok)',h:pr.length+(pr.length===1?' neuer Bestwert':' neue Bestwerte')+' in 3 Wochen.',p:'Bei '+ex.slice(0,3).map(esc).join(', ')+(ex.length>3?' und '+(ex.length-3)+' weiteren':'')+'. Zuletzt '+esc(b.s.ex)+' '+(b.s.secs?b.s.secs+' s':b.s.reps+(+b.s.kg?' × '+(isBW(b.s.ex)?'+':'')+F1(b.s.kg)+' kg':''))+' am '+ds(b.k)+'.',go:'Rekorde ansehen',a:'g:r'})}}
-  if(!few)IN.push({k:'Aufbau',c:'var(--acc)',h:'Deine Fitness ist in 6 Wochen um '+nf(Math.abs(Math.round(dF)))+' Punkte '+(dF>=0?'gestiegen':'gefallen')+'.',p:dF>=0?'So sieht gleichmäßiger Aufbau aus, solange die Ermüdung nicht dauerhaft weit darüber liegt.':'Weniger Last als davor. Plane wieder regelmäßig, um den Stand zu halten.',go:'Überblick ansehen',a:'g:u'});
+  if(!few)IN.push({k:'Aufbau',c:'var(--acc)',h:'Dein Trainingsstand ist in 6 Wochen um '+nf(Math.abs(Math.round(dF/Math.max(1,Fv(f42))*100)))+' % '+(dF>=0?'gestiegen':'gefallen')+'.',p:dF>=0?'So sieht gleichmäßiger Aufbau aus, solange du dir zwischendurch Erholung gönnst.':'Weniger Last als davor. Plane wieder regelmäßig, um den Stand zu halten.',go:'Überblick ansehen',a:'g:u'});
   {const lim=kOf(n1-270),kr=c.ks.filter(k=>k>=lim&&isK(days[k])&&days[k].form),vo=k=>sum((days[k].sets||[]).map(s=>setLoad(days[k],s))),hi=kr.filter(k=>days[k].form>=4).map(vo),lo=kr.filter(k=>days[k].form<=2).map(vo);
     if(hi.length>=3&&lo.length>=3){const H=avg(hi),Lo=avg(lo),d=Math.round((H-Lo)/Math.max(1,Lo)*100);IN.push({k:'Tagesform',c:'var(--mut)',h:Math.abs(d)<12?'Schlechte Tage bremsen dich kaum.':d>0?'An guten Tagen schaffst du '+d+' % mehr.':'An schlechten Tagen trainierst du sogar mehr.',p:'Pro Krafttraining bewegst du bei Tagesform 4–5 im Schnitt '+nf(H)+' kg, bei 1–2 '+nf(Lo)+' kg ('+hi.length+' und '+lo.length+' Trainings).',go:'Tagesform ansehen',a:'g:u'})}}
   if(IN.length)h+='<p class="hz-lbl" style="margin:4px 0 6px">Erkenntnisse aus deinen Daten</p><div class="hz-ins" id="hzins">'+IN.map(x=>'<article class="card hz-ic" data-hza="'+esc(x.a)+'" style="--c:'+x.c+'"><span class="hz-k">'+x.k+'</span><b class="hz-ih">'+x.h+'</b><p>'+x.p+'</p><span class="hz-go">'+x.go+' ›</span></article>').join('')+'</div>'+(IN.length>1?'<div class="hz-dots" id="hzdots">'+IN.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'');
@@ -2766,13 +3147,14 @@ function finHTML(){const k=C.ks.filter(q=>isK(days[q])&&(days[q].sets||[]).lengt
    +'<div class="hz-fins"><div><b>'+d.sets.length+'</b><span>Sätze</span></div><div><b>'+sum(d.sets.map(s=>+s.reps||0))+'</b><span>Wiederholungen</span></div><div><b>'+nf(sum(d.sets.map(s=>setLoad(d,s))))+'</b><span>kg bewegt</span></div></div>'
    +pr.map(s=>'<div class="hz-pr">🏆 <span><b>'+st(s)+'</b><br><span class="mut sm">neuer Bestwert</span></span></div>').join('')
    +'<div class="hz-fx">'+EX.map(x=>'<div class="hz-row"><span>'+esc(x[0])+'</span><span class="mut">'+x[1]+' × · bester Satz '+x[2]+'</span></div>').join('')+'</div>'
-   +'<p class="hz-lbl" style="margin:4px 0 0">Was es bewirkt</p><div class="hz-eff"><div><span class="mut sm">Fitness</span><br><b style="color:var(--acc)">+'+nf(L*C.a1/C.mx*100,1)+'</b></div><div><span class="mut sm">Ermüdung</span><br><b style="color:#d97706">+'+nf(L*C.a7/C.mx*100,1)+'</b></div></div><p class="mut sm hint" style="margin:0">Danach bist du etwas müder, langfristig fitter. Die Ermüdung baut sich in etwa 2 bis 3 Tagen ab.</p>'}
-const CALC='<p class="hz-lbl">So rechnet der Form-Kompass</p><h2 class="hz-h">Eine Kurve für alles, was du trainierst</h2><ul class="hz-ul">'
- +'<li><b>Last</b> eines Trainings = Anstrengung (1–10) × Dauer in Minuten, angepasst an die Tagesform. Fehlt die Anstrengung, schätzt die App sie aus deinem Monatsschnitt. So zählen Kraft, Calisthenics, Boxen, Laufen und Mobility in einer Größe.</li>'
- +'<li><b>Fitness</b> ist deine Last der letzten etwa 6 Wochen. Sie wächst langsam und sinkt langsam.</li><li><b>Ermüdung</b> ist deine Last der letzten etwa 7 Tage. Sie steigt nach harten Tagen schnell und baut schnell ab.</li>'
- +'<li><b>Form</b> = Fitness − Ermüdung. Positiv heißt ausgeruht, leicht negativ ist normales Training, stark negativ heißt zu viel in kurzer Zeit.</li><li><b>100</b> ist dein höchster Fitnesswert im letzten Jahr. Krankheit, Verletzung und Urlaub zählen als Pause und sind farbig markiert.</li></ul>'
- +'<div class="hz-fx">'+Object.keys(ST).map(k=>'<div class="hz-row"><span class="hz-chip '+ST[k][1]+'"><i></i>'+ST[k][0]+'</span><span class="mut">'+{frisch:'Form ab +10',bereit:'−10 bis +10',aufbau:'−25 bis −10',muede:'unter −25'}[k]+'</span></div>').join('')+'</div>'
- +'<p class="mut sm hint" style="margin:0">Eine Schätzung aus dem Leistungssport. Dein Körpergefühl hat Vorrang.</p>';
+   +(()=>{const ty=typLoad(dn(k.slice(0,10))+1);return'<p class="hz-lbl" style="margin:4px 0 0">Belastung</p><div class="hz-eff"><div><span class="mut sm">Dieses Training</span><br><b style="color:var(--acc)">'+nf(L)+'</b></div><div><span class="mut sm">Typisch für dich</span><br><b>'+(ty?nf(Math.round(ty/10)*10):'–')+'</b></div></div><p class="mut sm hint" style="margin:0">'+(ty&&L>ty*1.3?'Härter als sonst. Plane danach 1 bis 2 leichtere Tage ein.':ty&&L<ty*.7?'Lockerer als sonst, gut für die Erholung.':'Ein ganz normales Training für dich.')+'</p>'})()}
+const CALC='<p class="hz-lbl">So rechnet die App</p><h2 class="hz-h">Erholung und Belastung</h2><ul class="hz-ul">'
+ +'<li><b>Belastung</b> eines Trainings = Minuten × Anstrengung (1–10), die du nach dem Training angibst, angepasst an die Tagesform. Fehlt die Anstrengung, schätzt die App sie. So zählen Kraft, Calisthenics, Boxen, Laufen und Mobility in einer Zahl.</li>'
+ +'<li><b>Typisch</b> ist der Mittelwert deiner Trainings der letzten 6 Wochen.</li>'
+ +'<li><b>Erholung</b> vergleicht deine Belastung der letzten Tage mit dem, was du gewohnt bist. Gestern zählt voll, vorgestern etwa halb, danach immer weniger. Viel mehr als gewohnt = wenig erholt.</li>'
+ +'<li>Mit dem <b>Morgen-Check</b> (Schlaf, Muskelkater, Energie) zählt dein Körpergefühl zur Hälfte mit.</li></ul>'
+ +'<div class="hz-fx"><div class="hz-row"><span><b style="color:#34c759">67–100 %</b> gut erholt</span><span class="mut">hart möglich</span></div><div class="hz-row"><span><b style="color:#ffb800">34–66 %</b> mittel</span><span class="mut">normal</span></div><div class="hz-row"><span><b style="color:#ff3b30">0–33 %</b> wenig</span><span class="mut">locker / Pause</span></div></div>'
+ +'<p class="mut sm hint" style="margin:0">Eine Schätzung ohne Pulsmessung. Dein Körpergefühl hat Vorrang.</p>';
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#h'))return;const b=t.closest('[data-hzr],[data-hzo],[data-hzx],[data-hzgo],[data-hza]');
   if(t.id==='hzov'||(b&&b.dataset.hzx)){$('#hzov').hidden=true;return}if(!b)return;const D=b.dataset;
   if(D.hzr){rng=+D.hzr;$$('[data-hzr]').forEach(x=>x.classList.toggle('on',x===b));$('#hztip').hidden=true;draw();return}
@@ -3192,7 +3574,7 @@ async function impBackup(j,inp){
       }
       days[nk]=v;nd++;save(nk);
     });
-    if(j.cfg&&typeof j.cfg==='object'){const la=Array.isArray(cfg.ab)?cfg.ab:[],pmg=cfg.mg||{},pm=cfg.main||[],po=cfg.own||[],pq=cfg.ownM||[],lb=cfg.bwLog||[],ln=cfg.exNote||{},lm=cfg.mxNote||{},lx=cfg.bwEx||[],lk=cfg.lastBk||0;Object.assign(cfg,j.cfg);{const m={};la.forEach(x=>{if(x&&x.id)m[x.id]=x});(Array.isArray(j.cfg.ab)?j.cfg.ab:[]).forEach(x=>{if(x&&x.id)m[x.id]=x});cfg.ab=Object.values(m)}{const m={};lb.forEach(x=>{if(x&&x.d)m[x.d]=x});(Array.isArray(j.cfg.bwLog)?j.cfg.bwLog:[]).forEach(x=>{if(x&&x.d)m[x.d]=x});cfg.bwLog=Object.values(m).sort((a,b)=>a.d<b.d?-1:1);if(cfg.bwLog.length)cfg.bw=num(cfg.bwLog[cfg.bwLog.length-1].kg)||cfg.bw;cfg.exNote=Object.assign({},ln,j.cfg.exNote&&typeof j.cfg.exNote==='object'?j.cfg.exNote:{});cfg.mxNote=Object.assign({},lm,j.cfg.mxNote&&typeof j.cfg.mxNote==='object'?j.cfg.mxNote:{});cfg.bwEx=[...new Set([...(Array.isArray(j.cfg.bwEx)?j.cfg.bwEx:[]),...lx])];cfg.own=[...new Set([...(Array.isArray(j.cfg.own)?j.cfg.own:[]),...po])];cfg.ownM=[...new Set([...(Array.isArray(j.cfg.ownM)?j.cfg.ownM:[]),...pq])];cfg.lastBk=Math.max(lk,+j.cfg.lastBk||0)}cfg.mg=Object.assign({},pmg,(j.cfg.mg&&typeof j.cfg.mg==='object'&&!Array.isArray(j.cfg.mg))?j.cfg.mg:{});cfg.main=[...new Set([...pm,...(Array.isArray(j.cfg.main)?j.cfg.main:[])].map(x=>String(x).trim()).filter(Boolean))];cfg.own=[...new Set([...po,...(Array.isArray(j.cfg.own)?j.cfg.own:[])].map(x=>String(x).trim()).filter(Boolean))];cfg.ownM=[...new Set([...pq,...(Array.isArray(j.cfg.ownM)?j.cfg.ownM:[])].map(x=>String(x).trim()).filter(Boolean))];if(cfg.ownT!=='m')cfg.ownT='k';saveC()}
+    if(j.cfg&&typeof j.cfg==='object'){const la=Array.isArray(cfg.ab)?cfg.ab:[],pmg=cfg.mg||{},pm=cfg.main||[],po=cfg.own||[],pq=cfg.ownM||[],lb=cfg.bwLog||[],ln=cfg.exNote||{},lm=cfg.mxNote||{},lx=cfg.bwEx||[],lk=cfg.lastBk||0,lch=cfg.chk&&typeof cfg.chk==='object'?cfg.chk:{};Object.assign(cfg,j.cfg);cfg.chk=Object.assign({},lch,j.cfg.chk&&typeof j.cfg.chk==='object'?j.cfg.chk:{});{const m={};la.forEach(x=>{if(x&&x.id)m[x.id]=x});(Array.isArray(j.cfg.ab)?j.cfg.ab:[]).forEach(x=>{if(x&&x.id)m[x.id]=x});cfg.ab=Object.values(m)}{const m={};lb.forEach(x=>{if(x&&x.d)m[x.d]=x});(Array.isArray(j.cfg.bwLog)?j.cfg.bwLog:[]).forEach(x=>{if(x&&x.d)m[x.d]=x});cfg.bwLog=Object.values(m).sort((a,b)=>a.d<b.d?-1:1);if(cfg.bwLog.length)cfg.bw=num(cfg.bwLog[cfg.bwLog.length-1].kg)||cfg.bw;cfg.exNote=Object.assign({},ln,j.cfg.exNote&&typeof j.cfg.exNote==='object'?j.cfg.exNote:{});cfg.mxNote=Object.assign({},lm,j.cfg.mxNote&&typeof j.cfg.mxNote==='object'?j.cfg.mxNote:{});cfg.bwEx=[...new Set([...(Array.isArray(j.cfg.bwEx)?j.cfg.bwEx:[]),...lx])];cfg.own=[...new Set([...(Array.isArray(j.cfg.own)?j.cfg.own:[]),...po])];cfg.ownM=[...new Set([...(Array.isArray(j.cfg.ownM)?j.cfg.ownM:[]),...pq])];cfg.lastBk=Math.max(lk,+j.cfg.lastBk||0)}cfg.mg=Object.assign({},pmg,(j.cfg.mg&&typeof j.cfg.mg==='object'&&!Array.isArray(j.cfg.mg))?j.cfg.mg:{});cfg.main=[...new Set([...pm,...(Array.isArray(j.cfg.main)?j.cfg.main:[])].map(x=>String(x).trim()).filter(Boolean))];cfg.own=[...new Set([...po,...(Array.isArray(j.cfg.own)?j.cfg.own:[])].map(x=>String(x).trim()).filter(Boolean))];cfg.ownM=[...new Set([...pq,...(Array.isArray(j.cfg.ownM)?j.cfg.ownM:[])].map(x=>String(x).trim()).filter(Boolean))];if(cfg.ownT!=='m')cfg.ownT='k';saveC()}
     if(j.tpl&&typeof j.tpl==='object'){Object.keys(j.tpl).forEach(k=>{tpl[k]=j.tpl[k];nt++;saveT(k)});Object.keys(j.plan||{}).forEach(k=>{if(Array.isArray(j.plan[k])){plan[k]=[...new Set([...(plan[k]||[]),...j.plan[k]])];saveP(k)}})}
     else if(j.plans){const by={};Object.keys(tpl).forEach(i=>by[tpl[i].name]=i);
       Object.keys(j.plans).forEach(k=>{const p=j.plans[k]||{},nm=p.title||'Training',ex=Array.isArray(p.ex)?p.ex:[];
@@ -4069,6 +4451,21 @@ if(NAT){document.documentElement.classList.add('nat');
   setTimeout(()=>{proInit();nRemSched();nWidget();nBgOff()},0)}
 else setTimeout(()=>{proUI();remUI()},0);
 
+// Verlauf: Chips statt Menüs (die Menüs bleiben im Hintergrund und steuern alles wie bisher)
+(function(){const short=t=>t.replace(/\s*\(.*\)\s*$/,'').replace('Schwerstes Gewicht','Max. kg').replace(/^Effizienz.*/,'Effizienz');let vOpen=false;
+  function sync(){const vm=$('#vm'),gm=$('#gm1'),gs=$('#gsel');if(!vm||!gm)return;
+    const M=[...gm.options].filter(o=>o.value),top=M.slice(0,3),cur=gm.value,inTop=top.some(o=>o.value===cur);
+    vm.innerHTML=top.map(o=>'<button type="button" data-vm="'+esc(o.value)+'"'+(o.value===cur?' class="on"':'')+'>'+esc(short(o.textContent))+'</button>').join('')+(M.length>3?'<button type="button" class="vmm'+(!inTop?' on':'')+'">'+(inTop?'Mehr':esc(short(gm.selectedOptions[0]?gm.selectedOptions[0].textContent:'Mehr')))+' ▾<select class="vmsel" aria-label="Weitere Werte">'+gm.innerHTML+'</select></button>':'');
+    const ms=vm.querySelector('.vmsel');if(ms){ms.value=cur;ms.addEventListener('change',()=>{gm.value=ms.value;gm.dispatchEvent(new Event('change'))})}
+    const cmpOn=!!($('#gx2').value||$('#gm2').value);if(cmpOn)vOpen=true;gs.classList.toggle('vopen',vOpen);$('#vcmp').setAttribute('aria-expanded',vOpen?'true':'false');$('#vcmp').classList.toggle('on',vOpen);$('#vcmp').textContent=$('#gx1w').hidden?'Zweiten Wert zeigen':'Mit 2. Übung vergleichen'}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vm],#vcmp');if(!b)return;
+    if(b.id==='vcmp'){vOpen=!vOpen;if(!vOpen){['gx2','gm2'].forEach(id=>{const x=$('#'+id);if(x.value){x.value='';x.dispatchEvent(new Event('change'))}})}sync();return}
+    const v=b.dataset.vm;
+    const x=$('#gm1');x.value=v;x.dispatchEvent(new Event('change'))});
+  {const mo=new MutationObserver(()=>sync());['gx1','gm1'].forEach(id=>mo.observe(document.getElementById(id),{childList:true}));mo.observe(document.getElementById('gx1w'),{attributes:true,attributeFilter:['hidden']})}
+  ['gx1','gm1','gx2','gm2'].forEach(id=>$('#'+id).addEventListener('change',()=>setTimeout(sync,0)));
+})();
+
 // Start
 function status(){const b=cfg.lastBk?' Letztes Backup: '+dd(fmt(new Date(cfg.lastBk)))+'.':' Noch kein Backup angelegt.';$('#st').textContent=(db?'Speicherort: privat in deinem Claude-Konto, zusätzlich eine Kopie in diesem Browser.':'Speicherort: nur in diesem Browser auf diesem Gerät. Lege regelmäßig ein Backup an.')+b}
 migrate();L();render();
@@ -4100,5 +4497,41 @@ if('serviceWorker' in navigator&&!window.Capacitor&&document.querySelector('link
   status();
 })();
 </script>
-</body>
+<script>/* Design-Vorschau: kleine Umbauten ohne Eingriff in die App-Logik */
+(function(){
+  try{
+    // 1) Legenden hinter ein kleines ⓘ
+    document.querySelectorAll('.tdyw').forEach(function(w){
+      var lg=w.nextElementSibling;
+      if(!lg||lg.tagName!=='P'||!lg.classList.contains('xi'))return;
+      lg.classList.add('lgx');
+      var b=document.createElement('button');b.type='button';b.className='lgi';b.setAttribute('aria-label','Legende');b.setAttribute('aria-expanded','false');
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7.8" r="1.25" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      b.addEventListener('click',function(){var o=lg.classList.toggle('show');b.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false')});
+      w.appendChild(b);
+    });
+    // 2) Heute-Karte: Titel, Notiz, Deload erst auf Wunsch
+    var hc=document.getElementById('hc'),sel=document.getElementById('sel0');
+    if(hc&&sel){
+      var t=document.createElement('button');t.type='button';t.className='hcm';
+      var dl=document.getElementById('dlc');
+      var lab=function(){var on=hc.classList.contains('hcx'),d=dl&&dl.checked,ti=(document.getElementById('ttl')||{}).value,no=(document.getElementById('note')||{}).value;
+        var bits=[];if(ti)bits.push('Titel');if(no)bits.push('Notiz');if(d)bits.push('Deload');
+        t.innerHTML='<span>'+(on?'Weniger anzeigen':'Titel, Notiz & Deload')+'</span>'+(bits.length&&!on?'<em>'+bits.join(' · ')+'</em>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        t.setAttribute('aria-expanded',on?'true':'false')};
+      t.addEventListener('click',function(){hc.classList.toggle('hcx');lab()});
+      ['input','change'].forEach(function(e){hc.addEventListener(e,function(ev){if(ev.target!==t)lab()})});
+      sel.after(t);lab();
+    }
+    // 3) Große Zahlen in den Übersichts-Kacheln passen sich der Breite an
+    var fitKpi=function(){document.querySelectorAll('#msum .kpi>div>b,#ovd .ost b').forEach(function(b){b.style.fontSize='';var i=0;while(b.scrollWidth>b.clientWidth+1&&i++<8){b.style.fontSize=(parseFloat(getComputedStyle(b).fontSize)-1.5)+'px'}})};
+    var ms=document.getElementById('msum'),od=document.getElementById('ovd');
+    if(ms){var mo=new MutationObserver(function(){requestAnimationFrame(fitKpi)});mo.observe(ms,{childList:true,subtree:true});if(od)mo.observe(od,{childList:true,subtree:true});addEventListener('resize',fitKpi);fitKpi()}
+    // 4) Namen in der Tab-Leiste passen immer in ihren Platz
+    var fitNav=function(){var B=[].slice.call(document.querySelectorAll('nav button[data-t]')).filter(function(b){return b.offsetParent}),m=99;B.forEach(function(b){b.style.fontSize=''});B.forEach(function(b){var t=[].slice.call(b.childNodes).filter(function(n){return n.nodeType===3&&n.textContent.trim()})[0];if(!t)return;var r=document.createRange();r.selectNodeContents(t);var f=parseFloat(getComputedStyle(b).fontSize),w=r.getBoundingClientRect().width,av=b.clientWidth-(b.classList.contains('on')?14:4);if(w>av)f=Math.max(7.5,Math.floor(f*av/w*2)/2);m=Math.min(m,f)});if(m<99)B.forEach(function(b){if(m<parseFloat(getComputedStyle(b).fontSize))b.style.fontSize=m+'px'})};
+    var nv=document.querySelector('nav');
+    if(nv){new MutationObserver(function(){setTimeout(fitNav,380)}).observe(nv,{subtree:true,attributes:true,attributeFilter:['class','hidden']});addEventListener('resize',fitNav);setTimeout(fitNav,50)}
+  }catch(e){}
+})();
+</script></body>
 </html>
