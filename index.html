@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Training">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#050507" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#2563eb" id="tcm">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -616,12 +616,12 @@ nav button[data-t=d]{flex:1}
 /* Kalender: ruhige Tage, heute als Kreis */
 .g{gap:2px}
 .g b{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;padding-bottom:4px}
-:where(#cal.g)>.cd{background:transparent}#cal.g>.cd{border-radius:12px;min-height:58px;padding:4px 2px;align-items:center}
-#cal.g>.cd span{font-size:16px;font-weight:500;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;flex:none}
-#cal.g>.cd.td{outline:0!important}
-#cal.g>.cd.td span{background:var(--acc);color:var(--on);font-weight:700}
-#cal.g>.cd.sl{background:var(--fill)!important}
-#cal.g>.cd .pill{font-size:9.5px;padding:1px 5px;border-radius:999px;margin-top:2px;max-width:100%}
+:where(#cal.g,#pcal.g)>.cd{background:transparent}:is(#cal,#pcal).g>.cd{border-radius:12px;min-height:58px;padding:4px 2px;align-items:center}
+:is(#cal,#pcal).g>.cd span{font-size:16px;font-weight:500;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;flex:none}
+:is(#cal,#pcal).g>.cd.td{outline:0!important}
+:is(#cal,#pcal).g>.cd.td span{background:var(--acc);color:var(--on);font-weight:700}
+:is(#cal,#pcal).g>.cd.sl{background:var(--fill)!important}
+:is(#cal,#pcal).g>.cd .pill{font-size:9.5px;padding:1px 5px;border-radius:999px;margin-top:2px;max-width:100%}
 .cm b,.cm span{font-size:17px;font-weight:600;letter-spacing:-.02em}
 
 /* Zahlen rund & kräftig (Fitness-Look) */
@@ -908,6 +908,13 @@ nav button[data-t]::before{-webkit-backdrop-filter:blur(10px) saturate(180%);bac
 nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.48))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}}
 :root[data-theme="dark"] nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06))}
+/* v172: Tage mit Eintrag (Kalender und Plan) als ruhiges graues Feld – auch im Dunkelmodus */
+:is(#cal,#pcal).g>.cd.has,#cal.g>.cd.pn{background:rgba(118,118,128,.11);border:0;box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#cal,#pcal).g>.cd.has,:root:not([data-theme="light"]) #cal.g>.cd.pn{background:rgba(118,118,128,.24)}}
+:root[data-theme="dark"] :is(#cal,#pcal).g>.cd.has,:root[data-theme="dark"] #cal.g>.cd.pn{background:rgba(118,118,128,.24)}
+
+/* v172: oben kein hellerer Streifen mehr – Hintergrund überall gleich */
+body::before{background:var(--bg)!important}
 </style>
 </head>
 <body>
@@ -1261,7 +1268,7 @@ nav button[data-t]::before{background:linear-gradient(180deg,rgba(255,255,255,.8
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 171</p>
+ <p class="ver" id="ver">Version 172</p>
 </section>
 </main>
 
@@ -4545,6 +4552,9 @@ if('serviceWorker' in navigator&&!window.Capacitor&&document.querySelector('link
     var fitNav=function(){var B=[].slice.call(document.querySelectorAll('nav button[data-t]')).filter(function(b){return b.offsetParent}),m=99;B.forEach(function(b){b.style.fontSize=''});B.forEach(function(b){var t=[].slice.call(b.childNodes).filter(function(n){return n.nodeType===3&&n.textContent.trim()})[0];if(!t)return;var r=document.createRange();r.selectNodeContents(t);var f=parseFloat(getComputedStyle(b).fontSize),w=r.getBoundingClientRect().width,av=b.clientWidth-(b.classList.contains('on')?14:4);if(w>av)f=Math.max(7.5,Math.floor(f*av/w*2)/2);m=Math.min(m,f)});if(m<99)B.forEach(function(b){if(m<parseFloat(getComputedStyle(b).fontSize))b.style.fontSize=m+'px'})};
     var nv=document.querySelector('nav');
     if(nv){new MutationObserver(function(){setTimeout(fitNav,380)}).observe(nv,{subtree:true,attributes:true,attributeFilter:['class','hidden']});addEventListener('resize',fitNav);setTimeout(fitNav,50)}
+    // 5) Farbe der Statusleiste = Hintergrund der App (auch beim Umschalten hell/dunkel)
+    var syncTC=function(){var m=document.getElementById('tcm');if(!m)return;var c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||getComputedStyle(document.documentElement).backgroundColor;m.setAttribute('content',c);document.querySelectorAll('meta[name=theme-color][media]').forEach(function(x){x.setAttribute('content',c)})};
+    syncTC();new MutationObserver(syncTC).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style','class']});try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTC)}catch(e){}
   }catch(e){}
 })();
 </script></body>
