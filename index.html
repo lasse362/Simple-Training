@@ -190,9 +190,6 @@ body.srt-body,body.srt-body *{-webkit-user-select:none;user-select:none;-webkit-
 .spf{margin-top:8px}.spf label{margin-top:0}.spf .sbt{display:flex;gap:8px;margin-top:8px}.spf .sbt .btn{flex:1;margin:0}
 .sdet.sed{display:block}.sdet.sed label{margin-top:0;font-size:12px}.sed .sbt{display:flex;gap:8px;margin-top:8px}.sed .sbt .btn{flex:1;margin:0}.sed input,.sed select{font-size:16px}.sed select{margin-bottom:0}
 .tbody{margin-top:8px}.tbody .tex{padding:6px 0;border-top:1px solid var(--bd);font-size:14px}.tbody .tbt{margin-top:8px}
-.texc>summary{display:block;list-style:none;cursor:pointer;position:relative;padding-right:22px}.texc>summary::-webkit-details-marker{display:none}
-.texc>summary::after{content:'';position:absolute;right:4px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s}.texc[open]>summary::after{transform:rotate(-135deg);margin-top:-1px}
-.texb{padding:3px 0 1px}
 #tm{cursor:pointer}.ph .pv2{font:700 28px/1.25 ui-monospace,Menlo,monospace;text-align:center}
 .ph .ps{font-size:13px;opacity:.95;min-height:1.3em}
 .ph .pb{height:8px;background:#ffffff40;border-radius:9px;margin-top:8px;overflow:hidden}.ph .pb i{display:block;height:100%;width:0;background:#fff;border-radius:9px}
@@ -207,6 +204,9 @@ body.srt-body,body.srt-body *{-webkit-user-select:none;user-select:none;-webkit-
 .tbar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;margin:12px 0 6px}.tbar i{display:block;height:100%;min-width:3px}.tleg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}.tleg span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
 .tnote small{display:block;font-size:11px;font-weight:600;color:var(--mut);margin-bottom:2px;white-space:normal}.tnote{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:13.5px;white-space:pre-wrap}
 .trdb .exr{border:1px solid var(--bd);border-radius:14px;padding:11px 12px;margin-top:10px;background:var(--card)}
+.exr.pcol>*:not(.peh){display:none!important}
+.peh{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:0 0 6px;padding:2px 0;border:0;background:none;color:var(--fg);font:inherit;font-size:15px;text-align:left;cursor:pointer}.exr.pcol>.peh{margin-bottom:0}
+.peh>span{flex:1;min-width:0;overflow-wrap:anywhere}.peh>i{flex:none;width:7px;height:7px;margin:0 6px 4px 0;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-135deg);transition:transform .15s}.exr.pcol>.peh>i{transform:rotate(45deg)}
 .exc>summary{display:block;list-style:none;cursor:pointer;position:relative;padding-right:22px}.exc>summary::-webkit-details-marker{display:none}
 .exc>summary::after{content:'';position:absolute;right:3px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s}.exc[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}.exh{display:flex;align-items:baseline;gap:6px}.exh em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.exs{font-size:12px;color:var(--mut);margin-top:2px}.exbw{display:flex;align-items:center;gap:8px;margin:8px 0 2px}.exbw small{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}.exb{display:block;flex:1;height:4px;border-radius:9px;background:var(--bg);overflow:hidden}.exb u{display:block;height:100%;background:var(--acc);border-radius:9px;opacity:.7}
 .trdb .sts{display:grid;grid-template-columns:auto 1fr auto auto;gap:0;margin-top:6px}.trdb .st{display:contents}.trdb .sts>.sth:not(:nth-child(4n)),.trdb .st>:not(:last-child){padding-right:12px}.trdb .sts>.sth{font-size:10.5px;color:var(--mut);font-weight:600;letter-spacing:.03em;padding-bottom:3px}.trdb .sts>.sth:nth-child(4n){text-align:right}.trdb .st>*{padding:6px 0;border-top:1px solid var(--bd);font-variant-numeric:tabular-nums;display:flex;align-items:center}.trdb .st>small{justify-content:flex-end}.trdb .st .sn{font-style:normal;font-size:12px;color:var(--mut)}.trdb .st .sv{font-weight:600;font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}.trdb .st small{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}.trdb .st .pbm{text-align:left}
@@ -2327,8 +2327,7 @@ function renderPlan(){try{renderSh()}catch(e){}
   }
   $('#tl').innerHTML=tplIds().map(i=>{const t=tpl[i],ty=t.type||'kraft',n=(t.ex||[]).length,nS=(t.ex||[]).reduce((a,x)=>a+Math.round(+x.s||0)*(x.lr||x.sd?2:1),0),op=openTm===i;
     return '<div class="tcard '+TY[ty]+(op?' open':'')+'" data-tid="'+i+'"><button class="tsum" data-tmn="'+i+'" aria-expanded="'+op+'"><b>'+esc(t.name)+'</b><span class="mut sm">'+(ty==='sonst'?(t.run?'Laufen':'nur Gesamtzeit'):n+(n===1?' Übung':' Übungen')+(nS?'<br>'+nS+(nS===1?' Satz':' Sätze'):''))+'</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
-      +(op?'<div class="tbody"><div class="mut sm" style="margin-bottom:4px">'+TN[ty]+'</div>'+(ty==='sonst'?'':(t.ex||[]).map((x,xi)=>{const nm=esc(x.n),tg=(x.g&&cfg.fSup?' · Gruppe '+x.g:'')+(x.lr?' · rechts + links':''),full=exTxt(x),body=full.slice(nm.length).replace(tg,'').replace(/^\s*·?\s*/,''),xk=i+'|'+xi;
-          return body?'<details class="tex texc" data-xi="'+xi+'" data-xk="'+esc(xk)+'"'+(tplExOpen.has(xk)?' open':'')+'><summary>'+nm+(tg?'<span class="mut">'+tg+'</span>':'')+'</summary><div class="mut sm texb">'+body+'</div></details>':'<div class="tex" data-xi="'+xi+'">'+full+'</div>'}).join(''))
+      +(op?'<div class="tbody"><div class="mut sm" style="margin-bottom:4px">'+TN[ty]+'</div>'+(ty==='sonst'?'':(t.ex||[]).map((x,xi)=>'<div class="tex" data-xi="'+xi+'">'+exTxt(x)+'</div>').join(''))
         +'<div class="tbt"><button class="btn" data-te="'+i+'">Bearbeiten</button><button class="btn" data-tc="'+i+'">Kopieren</button><button class="btn" data-tx="'+i+'">Löschen</button></div></div>':'')+'</div>'}).join('')||'<div class="card"><p class="mut sm" style="margin:0">Noch kein Training gespeichert.</p></div>';
 }
 function addRow(x,box){box=box&&box.nodeType===1?box:null;
@@ -2365,12 +2364,19 @@ function setEt(t){
   if(t==='kraft'&&!$('#exr').children.length)addRow({s:3,r:8});
   if(t==='mob'&&!$('#mxr').children.length)addMRow({h:30,dm:'stat'});
 }
+// Plan-Editor: Kopfzeile je Übung zum Auf- und Zuklappen
+function peRowX(r){const f=fsOf(r),n=(r.querySelector('.rn')||{value:''}).value.trim(),q=c=>r.querySelector(c)||{value:''};
+  if(r.querySelector('.ms'))return f?{n,s:0,r:0,h:0,dm:'stat',sd:0,...f}:{n,s:+q('.ms').value||0,r:+q('.mr').value||0,h:+q('.mh').value||0,dm:q('.md').value==='dyn'?'dyn':'stat',sd:q('.msd').value==='LR'?1:0};
+  return f?{n,s:0,r:0,kg:0,u:'r',...f}:{n,s:+q('.rs').value||0,r:+q('.rr').value||0,kg:num(q('.rk').value),u:q('.ru').value==='t'?'t':'r',g:q('.rg').value||undefined,lr:q('.rlr').value==='1'?1:undefined,p:pOf(r),...clOf(r)}}
+function peHead(r){if(!r)return;let h=r.querySelector(':scope>.peh');if(!h){h=document.createElement('button');h.type='button';h.className='peh';r.prepend(h)}let t='';try{const x=peRowX(r);t=x.n?exTxt(x):''}catch(e){t=''}h.innerHTML='<span>'+(t||'<span class="mut">Neue Übung</span>')+'</span><i aria-hidden="true"></i>';h.setAttribute('aria-expanded',String(!r.classList.contains('pcol')))}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.peh');if(!h)return;const r=h.parentElement;r.classList.toggle('pcol');h.setAttribute('aria-expanded',String(!r.classList.contains('pcol')))});
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const r=e.target.closest&&e.target.closest('#exr>.exr,#mxr>.exr');if(r&&r.querySelector(':scope>.peh'))setTimeout(()=>peHead(r),0)}));
 function openEd(id){
   edId=id;const t=id?tpl[id]:{name:'',type:'kraft',ex:[]},ty=t.type||'kraft';
   $('#ed').hidden=false;$('#edt').textContent=id?'Training bearbeiten':'Neues Training';$('#enm').value=t.name;$('#emsg2').textContent='';$('#enmsg').hidden=true;
   $('#exr').innerHTML='';$('#mxr').innerHTML='';
   if(ty==='kraft')(t.ex||[]).forEach(addRow);if(ty==='mob')(t.ex||[]).forEach(addMRow);
-  $('#erun').checked=!!t.run;setEt(ty);updPaste();$('#ed').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('#erun').checked=!!t.run;setEt(ty);updPaste();$$('#exr>.exr,#mxr>.exr').forEach(r=>{if(id)r.classList.add('pcol');peHead(r)});$('#ed').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function updPaste(){const b=$('#edpaste'),w=$('#edpw'),c=cfg.tplClip;if(!b||!w)return;w.style.display=(edId==null&&c&&!$('#ed').hidden)?'flex':'none';if(c)b.textContent='Training einfügen: „'+c.name+'“'}
 
@@ -2835,7 +2841,7 @@ document.addEventListener('focusout',e=>{const t=e.target;if(t&&t.dataset&&t.dat
 ['mousedown','pointerdown'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('.sgx .sg'))e.preventDefault()},true));
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sgx .sg');if(!b)return;e.preventDefault();e.stopPropagation();const el=b.parentElement,inp=el&&el._inp;if(!inp)return;inp.value=b.dataset.sgi;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));el.innerHTML=''},true);
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('trd')&&t.dataset.tk){if(t.open)trOpen.add(t.dataset.tk);else trOpen.delete(t.dataset.tk)}},true);
-document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('exc')&&t.dataset.xk){if(t.open)exOpen.add(t.dataset.xk);else exOpen.delete(t.dataset.xk)}if(t&&t.classList&&t.classList.contains('texc')&&t.dataset.xk){if(t.open)tplExOpen.add(t.dataset.xk);else tplExOpen.delete(t.dataset.xk)}},true);
+document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('exc')&&t.dataset.xk){if(t.open)exOpen.add(t.dataset.xk);else exOpen.delete(t.dataset.xk)}},true);
 // Einstellungen: Beim Zuklappen innere Bereiche (von innen nach außen, solange sichtbar) schließen und Eingaben leeren
 document.addEventListener('toggle',e=>{const dt=e.target;if(!dt||dt.tagName!=='DETAILS'||!dt.closest('#d'))return;const ins=[...dt.querySelectorAll('details')];if(!dt.open)ins.forEach(x=>{if(x.open)x.open=false});else ins.forEach(x=>{x.style.display='none';void x.offsetHeight;x.style.display=''})},true);
 // Satz löschen: seine Zeit (Pause davor + Satzzeit) wird zur Pause des nächsten Satzes, damit Arbeit + Pausen stimmig bleiben
@@ -2906,7 +2912,7 @@ function gSetMode(md){const gc=$('#gcard');if(gc){const tgt=md==='l'?$('#glgr'):
 function renderG(){const S=['u','v','m','r','l'];if(gsub==='v'||gsub==='l')gSetMode(gsub==='l'?'l':'k');if(!S.includes(gsub))gsub='u';$$('[data-gs]').forEach(b=>b.classList.toggle('on',b.dataset.gs===gsub));S.forEach(x=>{const e=$('#g'+x);if(e)e.hidden=x!==gsub});
   try{if(gsub==='u')renderOv();else if(gsub==='v'){renderChips();draw()}else if(gsub==='m')renderMu();else if(gsub==='r')renderRec();else{renderLauf();if(Object.values(days).some(d=>isRun(d)&&d.ended)){$('#glgr').hidden=false;$('#glh').hidden=false;renderChips();draw()}else{$('#glgr').hidden=true;$('#glh').hidden=true}}}catch(e){console.error(e)}}
 // Training bewerten
-let trOpen=new Set(),exOpen=new Set(),tplExOpen=new Set();
+let trOpen=new Set(),exOpen=new Set();
 const hhmm=t=>{const x=new Date(t);return pad(x.getHours())+':'+pad(x.getMinutes())};
 // Antippen in Diagrammen (Daten-Tab): Info-Kasten an der Stelle zeigen
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.ch [data-tip]'),ch=h&&h.closest('.ch');
@@ -3412,7 +3418,7 @@ document.addEventListener('click',e=>{
   if(D.tx)arm(b,'Löschen',()=>{const id=D.tx;delete tpl[id];saveT(id);Object.keys(plan).forEach(k=>{if(plan[k].includes(id)){plan[k]=plan[k].filter(x=>x!==id);saveP(k)}});if(selVal==='T:'+D.tx)selVal=null;render()});
   if(D.et)setEt(D.et);
   if(D.ot){cfg.ownT=D.ot==='m'?'m':'k';saveC();render();return}
-  if(D.orm!=null&&b.closest('#ownc')){const mo=cfg.ownT==='m',L=mo?cfg.ownM:cfg.own,n=L[+D.orm];L.splice(+D.orm,1);let mx=false;if(!mo&&cfg.mg&&cfg.mg[n]&&!(cfg.main||[]).some(x=>String(x).toLowerCase()===String(n).toLowerCase())){delete cfg.mg[n];mx=true;if(mgRow&&mgRow.name===n)mgRow=null}saveC();$('#ownmsg').textContent='„'+n+'“ entfernt'+(mx?', samt Muskelzuordnung.':'.');render()}
+  if(D.orm!=null&&b.closest('#ownc')){const L=cfg.ownT==='m'?cfg.ownM:cfg.own,n=L[+D.orm];L.splice(+D.orm,1);saveC();$('#ownmsg').textContent='„'+n+'“ entfernt.';render()}
   if(D.mrm!=null&&b.closest('#mainc')){const n=cfg.main[+D.mrm];cfg.main.splice(+D.mrm,1);saveC();$('#mainmsg').textContent='„'+n+'“ ist keine Hauptübung mehr. Die Trainingsdaten bleiben erhalten.';render()}
   if(D.bw!=null&&b.closest('#bwc')){cfg.bwEx=cfg.bwEx.includes(D.bw)?cfg.bwEx.filter(x=>x!==D.bw):[...cfg.bwEx,D.bw];saveC();render()}
   if(b.classList.contains('rm')){if(b.closest('#eaxw')){$('#eaxw').hidden=true;return}if(b.closest('#axw'))$('#axw').hidden=true;else b.closest('.exr').remove()}
@@ -3619,8 +3625,8 @@ $('#end').onclick=()=>arm($('#end'),'Beenden',endTraining,'Wirklich beenden?');
 
 // Plan-Editor
 $('#newt').onclick=()=>openEd(null);
-$('#addr').onclick=()=>addRow({s:3,r:8});
-$('#addm').onclick=()=>addMRow({h:30,dm:'stat'});
+$('#addr').onclick=()=>peHead(addRow({s:3,r:8}));
+$('#addm').onclick=()=>{addMRow({h:30,dm:'stat'});peHead($('#mxr').lastElementChild)};
 $('#ecn').onclick=()=>{$('#ed').hidden=true;edId=null};
 $('#esv').onclick=()=>{
   const name=$('#enm').value.trim();if(!name){$('#emsg2').textContent='';const em=$('#enmsg');em.textContent='Bitte einen Namen eingeben.';em.hidden=false;const nm=$('#enm');nm.scrollIntoView({block:'center',behavior:'smooth'});nm.classList.remove('flash');void nm.offsetWidth;nm.classList.add('flash');setTimeout(()=>nm.classList.remove('flash'),1700);return}
