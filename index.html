@@ -494,6 +494,7 @@ html{overflow-x:hidden}body{overflow-x:clip;overscroll-behavior-x:none}
 .fdkvt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--mut);text-align:left}.fdkvt em{font-style:normal;color:var(--acc);font-weight:600;white-space:nowrap}
 .fdki .fdkv{display:none}.fdki.open .fdkv{display:grid}.fdki.open .fdkvt em{opacity:.55}
 .fdkopt{display:flex;gap:8px}.fdkopt>*{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}.fdkopt svg{width:20px;height:20px}
+.fdkopt.fdk3{flex-wrap:wrap}.fdkopt.fdk3>#fdkrm{flex-basis:100%}
 .fdpk{margin:4px 0 0}#fdf .fdsec .fdi{border-top:1px solid var(--bd)}#fdf .fdsech+.fdi{border-top:0}
 .fdmeal.empty{padding-bottom:4px}
 .fdhero{background:var(--card);background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 13%,var(--card)) 0%,var(--card) 62%)}
@@ -1316,7 +1317,7 @@ nav{transition:transform .25s ease,opacity .2s ease}
  </details>
  <details class="card dsec"><summary><b>Löschen</b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
   <label for="dwhat" style="margin-top:0">Was möchtest du löschen?</label>
-  <select id="dwhat"><option value="range">Trainings in einem Zeitraum</option><option value="ex">Alle Sätze einer Übung</option><option value="plan">Eingeplante Tage in einem Zeitraum</option><option value="all">Gesamter Trainingsverlauf</option><option value="tpl">Alle Vorlagen und der ganze Plan</option></select>
+  <select id="dwhat"><optgroup label="Training"><option value="range">Trainings in einem Zeitraum</option><option value="ex">Alle Sätze einer Übung</option><option value="plan">Eingeplante Tage in einem Zeitraum</option><option value="all">Gesamter Trainingsverlauf</option><option value="tpl">Alle Vorlagen und der ganze Plan</option></optgroup><optgroup label="Persönliche Daten"><option value="bwr">Körpergewicht-Einträge in einem Zeitraum</option><option value="prof">Profil und Rechner (mit Ernährungszielen)</option><option value="main">Hauptübungen</option><option value="own">Meine Übungen</option><option value="pl">Scheiben</option><option value="fdr">Essen in einem Zeitraum</option><option value="flib">Meine Lebensmittel</option><option value="pers">Alle persönlichen Daten</option></optgroup><optgroup label="Alles"><option value="reset">Alles löschen (App zurücksetzen)</option></optgroup></select>
   <div id="drng"><label for="dfrom">von</label><input type="date" id="dfrom"><label for="dto">bis</label><input type="date" id="dto"></div>
   <div id="dexw"><label for="dex">Übung</label><select id="dex"></select></div>
   <p id="dprev" class="sm" style="margin:10px 0 0"></p>
@@ -1326,7 +1327,7 @@ nav{transition:transform .25s ease,opacity .2s ease}
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 179</p>
+ <p class="ver" id="ver">Version 181</p>
 </section>
 </main>
 
@@ -3818,9 +3819,30 @@ const SWX=56;
     const o=$$('.sww.swo,.mgw.swo,.sww.swe');if(o.length&&!(e.target.closest&&e.target.closest('.swo>.sxb,.swe>.sxe'))){const self=e.target.closest&&e.target.closest('.swo,.swe');closeAll();if(self){e.stopPropagation();e.preventDefault()}}},true);
 })();
 // Gezieltes Löschen mit Vorschau und Rückgängig
-let undoSnap=null;
+let undoSnap=null;const CFG0=()=>({bw:0,bwEx:['Klimmzüge','Dips'],beep:0,mbeep:0,mmode:'man',tmode:'man',smode:'man',sbeep:0,iw:60,ir:0,irn:10,ipr:0,sab:0,lrm:'p',main:[],theme:'system',snd:'mix',fProg:true,fRpe:true,fSup:true,progKg:2.5,bwLog:[],tiles:['n','tt','vol','rest'],lastBk:0});
 function delPlan(){
   const w=$('#dwhat').value,f=$('#dfrom').value||'0000-00-00',t=$('#dto').value||'9999-99-99',ck=curK(),inR=k=>k.slice(0,10)>=f&&k.slice(0,10)<=t,rng=' vom '+dd(f)+' bis '+dd(t),pl=(n,a,b)=>n+' '+(n===1?a:b);
+  const fin=()=>{sanitize();try{fSan()}catch(e){}saveC();fL()},bwL=()=>Array.isArray(cfg.bwLog)?cfg.bwLog:[],fK=()=>Object.keys(food).filter(k=>food[k]&&(food[k].m||[]).length);
+  const bwDel=keep=>{cfg.bwLog=bwL().filter(keep);const l=cfg.bwLog[cfg.bwLog.length-1];cfg.bw=l?num(l.kg):0};
+  const pers=()=>{const ab=(cfg.ab||[]).length,ex=Object.keys(cfg.exNote||{}).length+Object.keys(cfg.mxNote||{}).length,mg=Object.keys(cfg.mg||{}).length,fd=fK().length,fl=Object.keys(flib).length,cr=Object.keys(cfg.cr||{}).length,
+      n=bwL().length+(cfg.bw>0?1:0)+(cfg.main||[]).length+(cfg.own||[]).length+(cfg.ownM||[]).length+ab+ex+mg+fd+fl+cr+((cfg.nut&&cfg.nut.g&&num(cfg.nut.g.k)>0)||(cfg.nut&&cfg.nut.cl&&num(cfg.nut.cl.kg)>0)?1:0);
+    return{n,txt:'Körpergewicht samt Verlauf, Profil und Rechner, Ernährungsziele, Hauptübungen, Meine Übungen mit Muskelzuordnung, Übungsnotizen, Scheiben, Abwesenheiten, Kreatin'+(fd?', Essen an '+pl(fd,'Tag','Tagen'):'')+(fl?', '+pl(fl,'Lebensmittel','Lebensmittel')+' aus „Meine Lebensmittel“':'')+'. Trainings, Vorlagen, Plan und Wochenziele bleiben.',
+      run:()=>{bwDel(()=>false);['nut','pc','pBar','pBelt','pMode','pTot','pcP','pcU','pcV','plates','ab','cr','exNote','mxNote','mg'].forEach(q=>delete cfg[q]);cfg.main=[];cfg.own=[];cfg.ownM=[];
+        Object.keys(food).forEach(k=>delete food[k]);Object.keys(flib).forEach(k=>delete flib[k]);fin()}}};
+  if(w==='bwr'){const n=bwL().filter(x=>inR(x.d)).length;return{n,txt:pl(n,'Körpergewicht-Eintrag','Körpergewicht-Einträge')+rng+'. Dein aktuelles Gewicht ist danach der letzte verbliebene Eintrag.',run:()=>{bwDel(x=>!inR(x.d));fin()}}}
+  if(w==='prof'){const N=cfg.nut||{},c=N.cl||{},n=(num(c.kg)>0||num(c.a)>0||num(c.cm)>0||(N.g&&num(N.g.k)>0)||(N.gh||[]).length)?1:0;return{n,txt:'Deine Angaben im Rechner (Gewicht, Alter, Größe, Aktivität) und deine Ernährungsziele samt Verlauf.',run:()=>{delete cfg.nut;fin()}}}
+  if(w==='main'){const n=(cfg.main||[]).length;return{n,txt:pl(n,'Hauptübung','Hauptübungen')+'. Die Übungen selbst und alle Sätze bleiben.',run:()=>{cfg.main=[];fin()}}}
+  if(w==='own'){const n=(cfg.own||[]).length+(cfg.ownM||[]).length;return{n,txt:pl(n,'Übung','Übungen')+' aus „Meine Übungen“ (Kraft und Mobility). Die Muskelzuordnung und alle Sätze bleiben.',run:()=>{cfg.own=[];cfg.ownM=[];fin()}}}
+  if(w==='pl'){return{n:1,txt:'Deine Scheiben, Stange und Gürtel im Scheibenrechner (zurück auf den Standard).',run:()=>{['pc','pBar','pBelt','pMode','pTot','pcP','pcU','pcV','plates'].forEach(q=>delete cfg[q]);fin()}}}
+  if(w==='fdr'){const ks=fK().filter(inR);return{n:ks.length,txt:'Essen an '+pl(ks.length,'Tag','Tagen')+rng+'. „Meine Lebensmittel“ bleiben.',run:()=>{ks.forEach(k=>delete food[k]);fin()}}}
+  if(w==='flib'){const n=Object.keys(flib).length;return{n,txt:pl(n,'Lebensmittel','Lebensmittel')+' aus „Meine Lebensmittel“ und den zuletzt genutzten. Deine Essens-Einträge bleiben.',run:()=>{Object.keys(flib).forEach(k=>delete flib[k]);fin()}}}
+  if(w==='pers')return pers();
+  if(w==='reset'){const P=pers(),nd=Object.keys(days).filter(k=>k!==ck).length,nt=Object.keys(tpl).length,ak=(()=>{try{return!!localStorage.getItem('ktr_ak')}catch(e){return false}})(),q=(typeof fQ!=='undefined'&&fQ.length)||0;
+    return{n:P.n+nd+nt+Object.keys(plan).length+(ak?1:0)+q,txt:'Alles: '+pl(nd,'Training','Trainings')+', '+pl(nt,'Vorlage','Vorlagen')+' und der Plan, alle persönlichen Daten, Essen, Lebensmittel und alle Einstellungen'+(ak?', dein eigener KI-Schlüssel':'')+(q?', '+pl(q,'wartendes Foto','wartende Fotos')+' (nicht rückgängig machbar)':'')+'. Die App ist danach wie neu installiert. Pro bleibt aktiv. Tipp: Vorher ein Backup machen.',
+      run:()=>{Object.keys(days).forEach(k=>{if(k!==ck){delete days[k];save(k)}});Object.keys(tpl).forEach(k=>{delete tpl[k];saveT(k)});Object.keys(plan).forEach(k=>{delete plan[k];saveP(k)});
+        Object.keys(food).forEach(k=>delete food[k]);Object.keys(flib).forEach(k=>delete flib[k]);try{localStorage.removeItem('ktr_ak')}catch(e){}
+        if(typeof fQ!=='undefined'){fQ.forEach(x=>{try{fQDB.del(x.id).catch(()=>{})}catch(e){}});fQ=[]}
+        Object.keys(cfg).forEach(k=>delete cfg[k]);Object.assign(cfg,CFG0());migrate();saveC();fL();selVal=null;psel=null}}}
   if(w==='range'){const ks=Object.keys(days).filter(k=>k!==ck&&days[k].ended&&inR(k));return{n:ks.length,txt:pl(ks.length,'Training','Trainings')+rng+' (mit allen Sätzen, Zeiten und Notizen).',run:()=>ks.forEach(k=>{delete days[k];save(k)})}}
   if(w==='ex'){const ex=$('#dex').value,ks=Object.keys(days).filter(k=>k!==ck&&(days[k].sets||[]).some(s=>s.ex===ex)),n=sum(ks.map(k=>days[k].sets.filter(s=>s.ex===ex).length));
     return{n,txt:pl(n,'Satz','Sätze')+' „'+ex+'“ in '+pl(ks.length,'Training','Trainings')+'. Die Trainings selbst und alle anderen Übungen bleiben.',run:()=>ks.forEach(k=>{days[k].sets=days[k].sets.filter(s=>s.ex!==ex);save(k)})}}
@@ -3829,17 +3851,19 @@ function delPlan(){
   const A=Object.keys(tpl),B=Object.keys(plan);return{n:A.length+B.length,txt:pl(A.length,'Vorlage','Vorlagen')+' und '+pl(B.length,'eingeplanter Tag','eingeplante Tage')+'. Dein Verlauf bleibt.',run:()=>{A.forEach(k=>{delete tpl[k];saveT(k)});B.forEach(k=>{delete plan[k];saveP(k)});selVal=null;psel=null}};
 }
 function renderDel(){
-  const w=$('#dwhat').value;$('#drng').hidden=!(w==='range'||w==='plan');$('#dexw').hidden=w!=='ex';
+  const w=$('#dwhat').value;$('#drng').hidden=!(w==='range'||w==='plan'||w==='bwr'||w==='fdr');$('#dexw').hidden=w!=='ex';
   if(!$('#dto').value)$('#dto').value=today();if(!$('#dfrom').value)$('#dfrom').value=addD(today(),-30);
   if(w==='ex'){const c={};Object.keys(days).forEach(k=>(days[k].sets||[]).forEach(s=>{c[s.ex]=(c[s.ex]||0)+1}));const cur=$('#dex').value,ks=Object.keys(c).sort((a,b)=>a.localeCompare(b));
     $('#dex').innerHTML=optG(ks,e=>'<option value="'+esc(e)+'">'+esc(e)+' ('+c[e]+')</option>')||'<option value="">Keine Übungen</option>';if(ks.includes(cur))$('#dex').value=cur}
   const P=delPlan();$('#dprev').textContent=P.n?'Betrifft: '+P.txt:'Dafür gibt es nichts zu löschen.';$('#dgo').disabled=!P.n;
 }
 ['#dwhat','#dfrom','#dto','#dex'].forEach(s=>$(s).addEventListener('change',()=>{const b=$('#dgo');delete b.dataset.a;b.textContent='Löschen';renderDel()}));
-$('#dgo').onclick=function(){const P=delPlan();if(!P.n)return;arm(this,'Löschen',()=>{const P2=delPlan();undoSnap={d:JSON.stringify(days),t:JSON.stringify(tpl),p:JSON.stringify(plan)};P2.run();selDay=null;editK=null;render();$('#dmsg').textContent='Gelöscht: '+P2.txt;$('#dundo').hidden=false})};
-$('#dundo').onclick=()=>{if(!undoSnap)return;const D=JSON.parse(undoSnap.d),T=JSON.parse(undoSnap.t),L2=JSON.parse(undoSnap.p),J2=JSON.stringify;
+$('#dgo').onclick=function(){const P=delPlan();if(!P.n)return;arm(this,'Löschen',()=>{const P2=delPlan();undoSnap={d:JSON.stringify(days),t:JSON.stringify(tpl),p:JSON.stringify(plan),c:JSON.stringify(cfg),f:JSON.stringify(food),l:JSON.stringify(flib),ak:(()=>{try{return localStorage.getItem('ktr_ak')}catch(e){return null}})()};BULK=true;try{P2.run()}finally{BULK=false;L()}selDay=null;editK=null;render();$('#dmsg').textContent='Gelöscht: '+P2.txt;$('#dundo').hidden=false})};
+$('#dundo').onclick=()=>{if(!undoSnap)return;BULK=true;try{undoRun()}finally{BULK=false;L()}};function undoRun(){const D=JSON.parse(undoSnap.d),T=JSON.parse(undoSnap.t),L2=JSON.parse(undoSnap.p),J2=JSON.stringify;
   Object.keys(D).forEach(k=>{if(J2(days[k])!==J2(D[k])){days[k]=D[k];save(k)}});Object.keys(T).forEach(k=>{if(J2(tpl[k])!==J2(T[k])){tpl[k]=T[k];saveT(k)}});Object.keys(L2).forEach(k=>{if(J2(plan[k])!==J2(L2[k])){plan[k]=L2[k];saveP(k)}});
-  undoSnap=null;$('#dundo').hidden=true;$('#dmsg').textContent='Wiederhergestellt.';render()};
+  if(undoSnap.c){const C=JSON.parse(undoSnap.c),F=JSON.parse(undoSnap.f),FL=JSON.parse(undoSnap.l);Object.keys(cfg).forEach(k=>delete cfg[k]);Object.assign(cfg,C);
+     Object.keys(food).forEach(k=>delete food[k]);Object.assign(food,F);Object.keys(flib).forEach(k=>delete flib[k]);Object.assign(flib,FL);try{if(undoSnap.ak)localStorage.setItem('ktr_ak',undoSnap.ak)}catch(e){}saveC();fL()}
+   undoSnap=null;$('#dundo').hidden=true;$('#dmsg').textContent='Wiederhergestellt.';render()};
 // Übungen umbenennen / zusammenführen – Kraft und Mobility strikt getrennt
 let rnKind='k',rnUndo=null;
 function rnNames(){const c={};
@@ -3899,7 +3923,7 @@ $('#rnundo').onclick=()=>{if(!rnUndo)return;const D=JSON.parse(rnUndo.d),T=JSON.
 // ---------- Ernährung (Tab „Essen“, Schalter cfg.fEss) ----------
 // Daten: ktr_food {Datum:{u,m:[{id,t,n,g,k,p,c,f,mt,s,code?}]}} = Summen je Eintrag; ktr_flib {Schlüssel:{n,code?,k,p,c,f je 100 g,g,t,s}} = bekannte Lebensmittel.
 // Der API-Schlüssel liegt nur unter ktr_ak (nicht im Backup, nicht synchronisiert).
-const FMT={f:'Frühstück',m:'Mittag',a:'Abend',s:'Snacks'},FIC={ki:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>',bc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg>',man:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'},FMI={s:'claude-sonnet-5-5',h:'claude-haiku-5-5'};
+const FMT={f:'Frühstück',m:'Mittag',a:'Abend',s:'Snacks'},FIC={ki:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>',bc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M20.5 6v12"/></svg>',man:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',gal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9.5" cy="10" r="1.5"/><path d="M20 15.5l-4.5-4.5L7 19"/></svg>'},FMI={s:'claude-sonnet-5-5',h:'claude-haiku-5-5'};
 let fPickMt=null,fExp=new Set(),fMO=new Set(),fView='d',fGoalEd=false,fDay=null,fMode=null,fDraft=null,fKi=null,fCam=null,fArm=null,fMsg='';
 const fdR=x=>Math.round((+x||0)*10)/10,fdN=x=>Math.round(+x||0).toLocaleString('de-DE'),fdG=x=>fdR(x).toLocaleString('de-DE',{maximumFractionDigits:1});
 function fdLoad(k){try{const v=JSON.parse(localStorage.getItem(k)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return{}}}
@@ -4230,7 +4254,7 @@ function fKiForm(){const box=$('#fdf'),K=fKi;
       :'<p class="sm">Nichts erkannt. Versuch ein anderes Foto oder trag es von Hand ein.</p>')
     +(K.edit?'':'<p class="mut sm xi" style="margin:10px 0 0">Schätzung der KI – bitte Mengen prüfen. Gespeichert wird ein Eintrag, die Bestandteile kannst du in der Liste aufklappen.</p>');fKiTot();return}
   box.innerHTML=fHead('Mit KI schätzen')+'<p class="mut sm xi" style="margin:0 0 10px">Foto machen oder beschreiben, was du gegessen hast – oder beides.</p>'+(K.url?'<img class="fdph" src="'+K.url+'" alt="">':'')
-    +'<div class="fdkopt"><label class="btn fdfile" style="margin:0">'+FIC.cam+(K.url?'Anderes Foto':'Foto')+'<input type="file" accept="image/*" id="fdkf" hidden></label>'+(K.url?'<button class="btn" type="button" id="fdkrm" style="margin:0">Foto entfernen</button>':'')+'</div>'
+    +'<div class="fdkopt'+(NPLAT==='android'?' fdk3':'')+'">'+(NPLAT==='android'?'<label class="btn fdfile" style="margin:0">'+FIC.cam+'Kamera<input type="file" accept="image/*" capture="environment" id="fdkf" hidden></label><label class="btn fdfile" style="margin:0">'+FIC.gal+'Galerie<input type="file" accept="image/*" id="fdkg" hidden></label>':'<label class="btn fdfile" style="margin:0">'+FIC.cam+(K.url?'Anderes Foto':'Foto')+'<input type="file" accept="image/*" id="fdkf" hidden></label>')+(K.url?'<button class="btn" type="button" id="fdkrm" style="margin:0">Foto entfernen</button>':'')+'</div>'
     +'<label for="fdkh">'+(K.url?'Hinweis zum Foto (optional)':'Was hast du gegessen?')+'</label><input id="fdkh" autocomplete="off" value="'+esc(K.h||'')+'" placeholder="'+(K.url?'z. B. 200 g Reis, in Öl gebraten':'z. B. Döner mit Knoblauchsoße')+'">'
     +(K.busy?'<p class="sm" style="margin:12px 0 0">KI schätzt …</p><button class="btn" type="button" id="fdkstop" style="width:100%;margin:8px 0 0">Stopp</button>':'<button class="big" type="button" id="fdkgo">Schätzen</button>')
     +(K.err?'<p class="sm fdmsg">'+esc(K.err)+'</p>':'')+(K.nokey?'<p class="sm fdmsg">'+(typeof NAT!=='undefined'&&NAT?'Für die KI brauchst du Pro (Einstellungen › Pro) oder einen eigenen API-Schlüssel unter „KI und Scanner“.':'Für die KI brauchst du einen API-Schlüssel. Trag ihn unter „KI und Scanner“ ein.')+'</p><button class="btn" type="button" id="fdkopen" style="width:100%;margin:8px 0 0">Zu „KI und Scanner“</button>':'')}
@@ -4354,7 +4378,7 @@ $('#e').addEventListener('input',e=>{const t=e.target;if(!t)return;
 $('#e').addEventListener('change',e=>{const t=e.target;if(!t)return;
   if(t.id==='fdcact'){fCalcRead();saveC();fCalcInfo();return}
   if(t.id==='fdcf'&&t.files&&t.files[0]){fScanFile(t.files[0]);t.value=''}
-  if(t.id==='fdkf'&&t.files&&t.files[0]&&fKi){const f=t.files[0];t.value='';fKi.file=f;fKi.prep=null;fKi.err='';fKi.nokey=0;fPrep(f).then(p=>{if(fKi&&fKi.file===f){fKi.prep=p;fKi.url=p.url;fForm()}}).catch(()=>{if(fKi){fKi.err='Das Foto konnte nicht geöffnet werden.';fForm()}})}});
+  if((t.id==='fdkf'||t.id==='fdkg')&&t.files&&t.files[0]&&fKi){const f=t.files[0];t.value='';fKi.file=f;fKi.prep=null;fKi.err='';fKi.nokey=0;fPrep(f).then(p=>{if(fKi&&fKi.file===f){fKi.prep=p;fKi.url=p.url;fForm()}}).catch(()=>{if(fKi){fKi.err='Das Foto konnte nicht geöffnet werden.';fForm()}})}});
 $('#e').addEventListener('keydown',e=>{if(e.key==='Escape'&&fMode){fClose();return}if(e.key==='Enter'&&e.target&&e.target.id==='fdcode'){e.preventDefault();fLookup(e.target.value)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&fCam){fCamStop();const s=$('#fdcs');if(s)s.textContent='Kamera pausiert.';const w=$('#fdcw');if(w)w.hidden=true}});
 $('#fEss').addEventListener('change',()=>{cfg.fEss=$('#fEss').checked;saveC();render()});
