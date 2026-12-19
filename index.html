@@ -1327,7 +1327,7 @@ nav{transition:transform .25s ease,opacity .2s ease}
   <p class="mut sm hint" style="margin:6px 0 0">Löschen erst nach zwei Tipps, danach rückgängig machbar, solange die App offen ist. Ein laufendes Training bleibt.</p>
  </details>
  </details>
- <p class="ver" id="ver">Version 181</p>
+ <p class="ver" id="ver">Version 182</p>
 </section>
 </main>
 
@@ -4312,7 +4312,7 @@ function fGoalUI(){const G=cfg.nut.g,C=cfg.nut.cl,ed=fGoalEd||!(G.k>0),v=$('#fdg
   if(ed)fCalcInfo()}
 function fKiUI(){$$('[data-fdmo]').forEach(b=>b.classList.toggle('on',b.dataset.fdmo===cfg.nut.m));const k=fKey();$('#fdakx').hidden=!k;$('#fdaks').textContent=k?'Schlüssel gespeichert (endet auf …'+k.slice(-4)+'), nur auf diesem Gerät.':'Kein Schlüssel gespeichert.';
   $('#fdkis').textContent=k?'Schlüssel gespeichert':'kein Schlüssel';if(fSmp)$('#fdkis').textContent='über Claude';$('#fdclx').hidden=!fSmp;
-  const pw=$('#fdpro');if(pw&&typeof PRO!=='undefined'){pw.hidden=!PRO.on;if(PRO.on){const pk=proKi();$('#fdprot').textContent=pk?'Pro ist aktiv: Die KI erkennt ohne eigenen Schlüssel bis '+(NCFG.limit||10)+' Fotos und '+(NCFG.limitText||20)+' Text-Anfragen am Tag. Ist ein Limit erreicht, kannst du einmal am Tag 5 weitere freigeben.':'Pro ist aktiv, gerade nutzt du deinen eigenen Schlüssel.';$('#fdkisrc').hidden=!k;$$('[data-kisrc]').forEach(b=>b.classList.toggle('on',b.dataset.kisrc===(pk?'pro':'own')));if(pk)$('#fdkis').textContent='über Pro'}}}
+  const pw=$('#fdpro');if(pw&&typeof PRO!=='undefined'){pw.hidden=!PRO.on;if(PRO.on){const pk=proKi();$('#fdprot').textContent=pk?'Pro ist aktiv: Die KI erkennt ohne eigenen Schlüssel bis '+(NCFG.limit||10)+' Fotos und '+(NCFG.limitText||20)+' Text-Anfragen am Tag, höchstens '+(NCFG.limitMonth||200)+' Fotos im Monat. Ist ein Limit erreicht, kannst du einmal am Tag 5 weitere freigeben.':'Pro ist aktiv, gerade nutzt du deinen eigenen Schlüssel.';$('#fdkisrc').hidden=!k;$$('[data-kisrc]').forEach(b=>b.classList.toggle('on',b.dataset.kisrc===(pk?'pro':'own')));if(pk)$('#fdkis').textContent='über Pro'}}}
 $('#e').addEventListener('click',e=>{if(e.target&&e.target.id==='fdov'){fClose();return}const b=e.target.closest('button');if(!b)return;const D=b.dataset;
   if(D.fdd){const t=today(),k=fDay||t,dir=+D.fdd;let n;
     if(fView==='w')n=addD(k,7*dir);else if(fView==='m'){const y=+k.slice(0,4),m=+k.slice(5,7)-1+dir,dm=new Date(y,m+1,0).getDate();n=fmt(new Date(y,m,Math.min(+k.slice(8,10),dm)))}else n=addD(k,dir);
@@ -4542,7 +4542,7 @@ async function proScan(mid,b64,P,signal,more){let r;
   if(r.status===429&&!more&&j&&j.more>0&&!(signal&&signal.aborted)){
     if(confirm('Dein Tageslimit von '+j.limit+' '+was+' an die KI ist erreicht.\n\nBrauchst du heute noch '+j.more+' weitere?'))return proScan(mid,b64,P,signal,true);
     throw{m:''}}
-  if(!r.ok)throw{m:r.status===402?'Dein Pro-Abo ist nicht aktiv. Unter Einstellungen › Pro kannst du es prüfen.':r.status===429?'Tageslimit erreicht ('+(j&&j.limit||(img?NCFG.limit:NCFG.limitText||20))+' '+was+'). Morgen geht es weiter, oder nutze deinen eigenen Schlüssel.':r.status>=500?'Die KI ist gerade überlastet. Bitte später nochmal.':'Die Anfrage wurde abgelehnt.',...(r.status>=500?{net:1}:{})};
+  if(!r.ok)throw{m:r.status===402?'Dein Pro-Abo ist nicht aktiv. Unter Einstellungen › Pro kannst du es prüfen.':r.status===429&&j&&j.period==='month'?'Monatslimit erreicht ('+j.limit+' Foto-Scans). Ab dem 1. des nächsten Monats geht es weiter. Text-Anfragen gehen weiterhin, oder nutze deinen eigenen Schlüssel.':r.status===429?'Tageslimit erreicht ('+(j&&j.limit||(img?NCFG.limit:NCFG.limitText||20))+' '+was+'). Morgen geht es weiter, oder nutze deinen eigenen Schlüssel.':r.status>=500?'Die KI ist gerade überlastet. Bitte später nochmal.':'Die Anfrage wurde abgelehnt.',...(r.status>=500?{net:1}:{})};
   return((j&&j.content)||[]).filter(c=>c&&c.type==='text').map(c=>c.text).join('')}
 // Vor der ersten KI-Nutzung in der App: Zustimmung, dass Foto/Text an Anthropic geht (Vorgabe der Stores)
 function kiConsent(){if(!NAT||cfg.kiOk)return true;
