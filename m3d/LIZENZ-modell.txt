@@ -1,0 +1,9 @@
+koerper.glb – 3D-Modell der Muskeln und Knochen für ltfi
+
+Grundlage: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+Lizenz: https://creativecommons.org/licenses/by/4.0/deed.de
+
+Änderungen: Netze vereinfacht, Muskeln und Sehnen getrennt, Muskeln kräftiger geformt, Faserverlauf berechnet, rechte Körperseite gespiegelt, Farben vergeben.
+Für ltfi selbst geformt: Latissimus, gerader Bauchmuskel, innere Bauchmuskeln, Lenden- und tiefe Rückenmuskeln, Beckenboden,
+Gesichts- und Kaumuskeln, hintere Zwischenknochenmuskeln und kurzer Zehenstrecker am Fuß, Kniescheibenband, Leistenband.
